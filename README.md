@@ -1,17 +1,25 @@
 # basalto
 
-Línea base de seguridad para proyectos desarrollados con agentes de programación. Ninguna orden
-llama a un LLM. Diseño en `docs/decisiones/` (ADR-0007 y ADR-0009).
+basalto instala una línea base de seguridad en un repositorio que se desarrolla con agentes de
+programación (Claude Code, Codex u otros):
 
-## Órdenes
+- directrices de seguridad en `AGENTS.md`, elegidas según el perfil del proyecto;
+- un control en los hooks de git que bloquea el commit si trae hallazgos nuevos de Opengrep o
+  gitleaks, o dependencias nuevas que no pasan el verificador;
+- hooks del agente que le niegan los intentos de saltarse el control y le avisan de los
+  problemas mientras edita, antes de que llegue al commit.
+
+Ningún comando llama a un modelo de lenguaje: lo que se bloquea lo deciden reglas fijas.
+
+## Comandos
 
 - `basalto init [--carpeta RUTA] --agente claude|codex|generico ...`: instala los hooks de git,
   el bloque de seguridad al final de `AGENTS.md` y, según el agente, sus hooks, reglas deny y
-  skills (`basalto-fix`, `basalto-interview`, `basalto-rule`). El hook `PreToolUse` filtra las
-  órdenes y las instalaciones de paquetes; el `PostToolUse` revisa cada archivo que edita el
-  agente, y los que cambia una orden de shell, con las comprobaciones del gate y le avisa lo
+  skills (`basalto-fix`, `basalto-interview`, `basalto-rule`). El hook `PreToolUse` filtra los
+  comandos y las instalaciones de paquetes; el `PostToolUse` revisa cada archivo que edita el
+  agente, y los que cambia un comando de shell, con las comprobaciones del gate y le avisa lo
   nuevo sin bloquear (ADR-0016 y ADR-0033). En Claude Code el mismo hook va además en
-  `PostToolUseFailure`, el evento de una orden de shell que termina con error. Quita el
+  `PostToolUseFailure`, el evento de un comando de shell que termina con error. Quita el
   hook `SessionStart` que instalaban las versiones anteriores. En Claude Code agrega `@AGENTS.md`
   a `CLAUDE.md`. La carpeta por omisión es la raíz del
   repositorio actual; sin terminal, `--agente` es obligatorio. Informa el tamaño de `AGENTS.md` y
@@ -48,7 +56,7 @@ llama a un LLM. Diseño en `docs/decisiones/` (ADR-0007 y ADR-0009).
   con la aprobación. El filtro se lo niega al agente. Desde que se commitea, el gate la corre con
   las del catálogo; las reglas que un paso agrega, cambia o quita quedan a la vista.
 - `basalto report [--json]`: resume el log local (`.git/basalto/eventos.jsonl`) y lo versionado
-  en HEAD: pasos del gate y sus tiempos, episodios de remediación, órdenes denegadas al agente,
+  en HEAD: pasos del gate y sus tiempos, episodios de remediación, comandos denegados al agente,
   feedback temprano, instalaciones revisadas, excepciones, perfil y última baseline. No escribe
   nada (ADR-0017).
 - `basalto perfil guardar [--archivo RUTA|-] [--borrador]`: valida el perfil y lo escribe en
