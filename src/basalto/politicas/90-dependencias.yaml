@@ -1,0 +1,40 @@
+# Dependencias: paquetes nuevos y recursos externos. Las dependencias nuevas las revisa su propio
+# verificador, no Opengrep (ADR-0010, punto 11; ADR-0014): sus reglas basalto.dependencias.* no
+# van en `reglas`, que nombra reglas de Opengrep. Por prioridad (punto 10).
+version: 2
+politicas:
+  - id: basalto.dependencias.nuevas
+    titulo:
+      es: Dependencias nuevas verificadas
+      en: Verified new dependencies
+    directriz:
+      es: >-
+        Antes de agregar una dependencia, comprueba en el registro oficial que exista con ese
+        nombre exacto y su antigüedad; fija la versión.
+      en: >-
+        Before adding a dependency, confirm in the official registry that it exists under that
+        exact name and how old it is; pin the version.
+    cwe: [CWE-1357, CWE-829]
+    owasp: ["A03:2025", "A08:2025"]
+    asvs: [V15.1.2, V15.2.4, V15.2.1]
+    reglas: []
+    activa_si: siempre
+    prioridad: alta
+
+  - id: basalto.dependencias.integridad
+    titulo:
+      es: Integridad de recursos externos
+      en: External resource integrity
+    directriz:
+      es: >-
+        Carga scripts y estilos de un CDN con integrity (SRI) y versión fija; instala paquetes
+        solo de los registros declarados.
+      en: >-
+        Load CDN scripts and styles with integrity (SRI) and a pinned version; install packages
+        only from declared registries.
+    cwe: [CWE-494, CWE-829, CWE-353]
+    owasp: ["A08:2025"]
+    asvs: [V3.6.1, V15.2.4]
+    reglas: []
+    activa_si: siempre
+    prioridad: baja

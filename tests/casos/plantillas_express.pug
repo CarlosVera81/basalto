@@ -1,0 +1,19 @@
+html
+  body
+    //- ok: basalto.plantillas.pug-sin-escapar
+    h1= titulo
+    //- ruleid: basalto.plantillas.pug-sin-escapar
+    p!= comentario
+    //- ruleid: basalto.plantillas.pug-sin-escapar
+    div.firma#pie(title=autor)!= firma
+    //- ruleid: basalto.plantillas.pug-sin-escapar
+    p Escribió: !{resumen}
+    //- ok: basalto.plantillas.pug-sin-escapar
+    p Escribió: #{resumen}
+    //- ruleid: basalto.plantillas.pug-sin-escapar
+    a(href=url class!=clases) Ver
+    //- ok: basalto.plantillas.pug-sin-escapar
+    if usuario.rol != 'admin'
+      //- ok: basalto.plantillas.pug-sin-escapar
+      - var aviso = usuario.nombre != null ? 'hola' : 'adiós'
+      p= aviso

@@ -1,0 +1,4 @@
+# Codex: la entrevista se invoca solo a pedido ($basalto-interview o /skills), nunca de forma
+# implícita (ADR-0009, punto 2). Formato: codex-rs/skills/src/metadata.rs, rust-v0.166.0.
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,47 @@
+[project]
+name = "basalto"
+version = "0.1.0"
+description = "Línea base de seguridad para proyectos desarrollados con agentes de programación"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Carlos Vera" }]
+dependencies = [
+    "typer>=0.12",
+    # Versión exacta: el gate decide qué reglas activa leyendo YAML (ADR-0009, punto 4).
+    "pyyaml==6.0.3",
+]
+
+[project.scripts]
+basalto = "basalto.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/basalto"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-xdist>=3.8.0",
+    "ruff>=0.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# En paralelo: cada test trabaja en su propia carpeta temporal. `-n 0` corre en serie.
+addopts = "-n 8 --dist worksteal"
+markers = [
+    "binarios: necesita descargar Opengrep y gitleaks (red la primera vez)",
+    "docker: levanta contenedores; requiere Docker en ejecución (y red la primera vez)",
+]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["tests/casos"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "PL", "RUF"]
+ignore = ["PLR2004", "PLR0913", "PLC0415"]

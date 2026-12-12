@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block contenido %}
+{# ruleid: basalto.plantillas.autoescape-apagado #}
+{% autoescape off %}
+<p>{{ articulo.cuerpo }}</p>
+{% endautoescape %}
+{# ok: basalto.plantillas.autoescape-apagado #}
+{% autoescape on %}<p>{{ articulo.cuerpo }}</p>{% endautoescape %}
+{# ruleid: basalto.plantillas.filtro-safe #}
+<p>{{ articulo.resumen|safe }}</p>
+{# ok: basalto.plantillas.filtro-safe #}
+<p>{{ articulo.resumen|linebreaksbr }}</p>
+{% endblock %}

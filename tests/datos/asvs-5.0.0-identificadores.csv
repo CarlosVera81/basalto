@@ -1,0 +1,346 @@
+req_id,chapter_id,chapter_name,section_id,section_name,nivel,huella_texto
+V1.1.1,V1,Encoding and Sanitization,V1.1,Encoding and Sanitization Architecture,2,c58121e2f333835a
+V1.1.2,V1,Encoding and Sanitization,V1.1,Encoding and Sanitization Architecture,2,3d96473ca1850e80
+V1.2.1,V1,Encoding and Sanitization,V1.2,Injection Prevention,1,0f9eec1cbc630a3b
+V1.2.2,V1,Encoding and Sanitization,V1.2,Injection Prevention,1,1f1e7752b3d78af0
+V1.2.3,V1,Encoding and Sanitization,V1.2,Injection Prevention,1,c9afea554852ca62
+V1.2.4,V1,Encoding and Sanitization,V1.2,Injection Prevention,1,fc275fa4067c2d62
+V1.2.5,V1,Encoding and Sanitization,V1.2,Injection Prevention,1,bae0e744ae974400
+V1.2.6,V1,Encoding and Sanitization,V1.2,Injection Prevention,2,41de2938229ca679
+V1.2.7,V1,Encoding and Sanitization,V1.2,Injection Prevention,2,19fee91c0962204b
+V1.2.8,V1,Encoding and Sanitization,V1.2,Injection Prevention,2,a625c72a88949737
+V1.2.9,V1,Encoding and Sanitization,V1.2,Injection Prevention,2,803fe2f65c82169d
+V1.2.10,V1,Encoding and Sanitization,V1.2,Injection Prevention,3,ce92b1a3982ebf7d
+V1.3.1,V1,Encoding and Sanitization,V1.3,Sanitization,1,2ba8e5b865c17e46
+V1.3.2,V1,Encoding and Sanitization,V1.3,Sanitization,1,8464c40f1fd92585
+V1.3.3,V1,Encoding and Sanitization,V1.3,Sanitization,2,ee02d1a17c1f9684
+V1.3.4,V1,Encoding and Sanitization,V1.3,Sanitization,2,82edbbdaf45d8bbe
+V1.3.5,V1,Encoding and Sanitization,V1.3,Sanitization,2,25377c028956a9e2
+V1.3.6,V1,Encoding and Sanitization,V1.3,Sanitization,2,9c7d2d40c9117f40
+V1.3.7,V1,Encoding and Sanitization,V1.3,Sanitization,2,2d1614dcdc36ad30
+V1.3.8,V1,Encoding and Sanitization,V1.3,Sanitization,2,a3e1786d32c2d2d7
+V1.3.9,V1,Encoding and Sanitization,V1.3,Sanitization,2,b484b63a8852b8a3
+V1.3.10,V1,Encoding and Sanitization,V1.3,Sanitization,2,0a60b313dff5e5b0
+V1.3.11,V1,Encoding and Sanitization,V1.3,Sanitization,2,970201fb7a98ae90
+V1.3.12,V1,Encoding and Sanitization,V1.3,Sanitization,3,08a1abec95e38851
+V1.4.1,V1,Encoding and Sanitization,V1.4,"Memory, String, and Unmanaged Code",2,f80adef7cf5ce5bb
+V1.4.2,V1,Encoding and Sanitization,V1.4,"Memory, String, and Unmanaged Code",2,0b74530c0ba4dbb5
+V1.4.3,V1,Encoding and Sanitization,V1.4,"Memory, String, and Unmanaged Code",2,24efa266aa596dd9
+V1.5.1,V1,Encoding and Sanitization,V1.5,Safe Deserialization,1,db003aab9bc75852
+V1.5.2,V1,Encoding and Sanitization,V1.5,Safe Deserialization,2,da4e09284babacf3
+V1.5.3,V1,Encoding and Sanitization,V1.5,Safe Deserialization,3,e73a8023ad06b8a9
+V2.1.1,V2,Validation and Business Logic,V2.1,Validation and Business Logic Documentation,1,0a0b87e9d8332308
+V2.1.2,V2,Validation and Business Logic,V2.1,Validation and Business Logic Documentation,2,0444707d19576963
+V2.1.3,V2,Validation and Business Logic,V2.1,Validation and Business Logic Documentation,2,bdb24065c06355e6
+V2.2.1,V2,Validation and Business Logic,V2.2,Input Validation,1,2276841ed9fd6d11
+V2.2.2,V2,Validation and Business Logic,V2.2,Input Validation,1,cdb05a8c5b7913f2
+V2.2.3,V2,Validation and Business Logic,V2.2,Input Validation,2,d746a9768e612f9f
+V2.3.1,V2,Validation and Business Logic,V2.3,Business Logic Security,1,7e1938ef2a7e44be
+V2.3.2,V2,Validation and Business Logic,V2.3,Business Logic Security,2,50deb73759dbff51
+V2.3.3,V2,Validation and Business Logic,V2.3,Business Logic Security,2,87130a0295423a10
+V2.3.4,V2,Validation and Business Logic,V2.3,Business Logic Security,2,db25b00c1955a09c
+V2.3.5,V2,Validation and Business Logic,V2.3,Business Logic Security,3,883b3e0ead41c8fd
+V2.4.1,V2,Validation and Business Logic,V2.4,Anti-automation,2,ad6f67b25d4558fe
+V2.4.2,V2,Validation and Business Logic,V2.4,Anti-automation,3,5ea531a39180116e
+V3.1.1,V3,Web Frontend Security,V3.1,Web Frontend Security Documentation,3,c83c2bea017bd8fb
+V3.2.1,V3,Web Frontend Security,V3.2,Unintended Content Interpretation,1,5c0cc1d80b5eb022
+V3.2.2,V3,Web Frontend Security,V3.2,Unintended Content Interpretation,1,90eb8d6f84f5afea
+V3.2.3,V3,Web Frontend Security,V3.2,Unintended Content Interpretation,3,9b157056e57289c3
+V3.3.1,V3,Web Frontend Security,V3.3,Cookie Setup,1,12b4a4ad1a5122bc
+V3.3.2,V3,Web Frontend Security,V3.3,Cookie Setup,2,051adcb67aabf416
+V3.3.3,V3,Web Frontend Security,V3.3,Cookie Setup,2,63d2ead1fca68014
+V3.3.4,V3,Web Frontend Security,V3.3,Cookie Setup,2,48e30576bb03490b
+V3.3.5,V3,Web Frontend Security,V3.3,Cookie Setup,3,aea7830ecf4e61b4
+V3.4.1,V3,Web Frontend Security,V3.4,Browser Security Mechanism Headers,1,3c6807b0017a5be2
+V3.4.2,V3,Web Frontend Security,V3.4,Browser Security Mechanism Headers,1,1f85ed153b1f62ac
+V3.4.3,V3,Web Frontend Security,V3.4,Browser Security Mechanism Headers,2,2285874aa3cbdbd8
+V3.4.4,V3,Web Frontend Security,V3.4,Browser Security Mechanism Headers,2,54fdb9df811f5eb5
+V3.4.5,V3,Web Frontend Security,V3.4,Browser Security Mechanism Headers,2,3c4b86f83fe4f24e
+V3.4.6,V3,Web Frontend Security,V3.4,Browser Security Mechanism Headers,2,fb4f7b6125300130
+V3.4.7,V3,Web Frontend Security,V3.4,Browser Security Mechanism Headers,3,d5d3f18da489aa0c
+V3.4.8,V3,Web Frontend Security,V3.4,Browser Security Mechanism Headers,3,678046d74d08c17a
+V3.5.1,V3,Web Frontend Security,V3.5,Browser Origin Separation,1,43bd37553456ad03
+V3.5.2,V3,Web Frontend Security,V3.5,Browser Origin Separation,1,9d188557dc379be4
+V3.5.3,V3,Web Frontend Security,V3.5,Browser Origin Separation,1,d94b40e1e6af0dad
+V3.5.4,V3,Web Frontend Security,V3.5,Browser Origin Separation,2,5d074a0a203c789d
+V3.5.5,V3,Web Frontend Security,V3.5,Browser Origin Separation,2,748b74e8ffaad286
+V3.5.6,V3,Web Frontend Security,V3.5,Browser Origin Separation,3,71ed74f936a16d05
+V3.5.7,V3,Web Frontend Security,V3.5,Browser Origin Separation,3,4e77bc29b3a5aab4
+V3.5.8,V3,Web Frontend Security,V3.5,Browser Origin Separation,3,ba040048c32c100e
+V3.6.1,V3,Web Frontend Security,V3.6,External Resource Integrity,3,c31357d977295037
+V3.7.1,V3,Web Frontend Security,V3.7,Other Browser Security Considerations,2,a64e6a4d75e6e490
+V3.7.2,V3,Web Frontend Security,V3.7,Other Browser Security Considerations,2,6e1cd628a7225f31
+V3.7.3,V3,Web Frontend Security,V3.7,Other Browser Security Considerations,3,29f8cbaffca57b21
+V3.7.4,V3,Web Frontend Security,V3.7,Other Browser Security Considerations,3,c98501c089a0d07c
+V3.7.5,V3,Web Frontend Security,V3.7,Other Browser Security Considerations,3,b0e6dc1987102168
+V4.1.1,V4,API and Web Service,V4.1,Generic Web Service Security,1,558699c6dd0f3df4
+V4.1.2,V4,API and Web Service,V4.1,Generic Web Service Security,2,a00004674f51b48b
+V4.1.3,V4,API and Web Service,V4.1,Generic Web Service Security,2,9a317e1db516ab97
+V4.1.4,V4,API and Web Service,V4.1,Generic Web Service Security,3,500fc6439e811b75
+V4.1.5,V4,API and Web Service,V4.1,Generic Web Service Security,3,aa2ecb42c6f37e55
+V4.2.1,V4,API and Web Service,V4.2,HTTP Message Structure Validation,2,f15925e85deef50a
+V4.2.2,V4,API and Web Service,V4.2,HTTP Message Structure Validation,3,186154710b1fb8c8
+V4.2.3,V4,API and Web Service,V4.2,HTTP Message Structure Validation,3,b3ce1cc706d3c7a2
+V4.2.4,V4,API and Web Service,V4.2,HTTP Message Structure Validation,3,78c367cfab5c2046
+V4.2.5,V4,API and Web Service,V4.2,HTTP Message Structure Validation,3,baabe4928233bf68
+V4.3.1,V4,API and Web Service,V4.3,GraphQL,2,6abf5ceff8892b2f
+V4.3.2,V4,API and Web Service,V4.3,GraphQL,2,4c794a17652fdcdd
+V4.4.1,V4,API and Web Service,V4.4,WebSocket,1,1d1920ea67560b2c
+V4.4.2,V4,API and Web Service,V4.4,WebSocket,2,ff35d44d999f230b
+V4.4.3,V4,API and Web Service,V4.4,WebSocket,2,fdc34cd6b25d068b
+V4.4.4,V4,API and Web Service,V4.4,WebSocket,2,4db2de0d1332b304
+V5.1.1,V5,File Handling,V5.1,File Handling Documentation,2,5e96efb03d3d00ce
+V5.2.1,V5,File Handling,V5.2,File Upload and Content,1,27436ff515d21adb
+V5.2.2,V5,File Handling,V5.2,File Upload and Content,1,7c9735d7958b2755
+V5.2.3,V5,File Handling,V5.2,File Upload and Content,2,7b1ad71d67529094
+V5.2.4,V5,File Handling,V5.2,File Upload and Content,3,ee992c415630f152
+V5.2.5,V5,File Handling,V5.2,File Upload and Content,3,89103486b2f80e4b
+V5.2.6,V5,File Handling,V5.2,File Upload and Content,3,2c45fa8ab61c4460
+V5.3.1,V5,File Handling,V5.3,File Storage,1,252e8eecd7790c2a
+V5.3.2,V5,File Handling,V5.3,File Storage,1,6d70e4a2e2aaa027
+V5.3.3,V5,File Handling,V5.3,File Storage,3,69e8d6a0ec4dbb94
+V5.4.1,V5,File Handling,V5.4,File Download,2,cd2efab34c3db555
+V5.4.2,V5,File Handling,V5.4,File Download,2,311e695c1fa6fca3
+V5.4.3,V5,File Handling,V5.4,File Download,2,e9d235f0215d9678
+V6.1.1,V6,Authentication,V6.1,Authentication Documentation,1,30e39fb888284248
+V6.1.2,V6,Authentication,V6.1,Authentication Documentation,2,3616378e4fb27475
+V6.1.3,V6,Authentication,V6.1,Authentication Documentation,2,adba48c57e9e1749
+V6.2.1,V6,Authentication,V6.2,Password Security,1,7e1ccfb2f166c0bc
+V6.2.2,V6,Authentication,V6.2,Password Security,1,81b22c3dbda5942c
+V6.2.3,V6,Authentication,V6.2,Password Security,1,f6828f6799d16788
+V6.2.4,V6,Authentication,V6.2,Password Security,1,e97c37b35402ae91
+V6.2.5,V6,Authentication,V6.2,Password Security,1,c721b9c3691d09a0
+V6.2.6,V6,Authentication,V6.2,Password Security,1,3ace564917641ac7
+V6.2.7,V6,Authentication,V6.2,Password Security,1,396d2b317067e740
+V6.2.8,V6,Authentication,V6.2,Password Security,1,878bd3caa751a45f
+V6.2.9,V6,Authentication,V6.2,Password Security,2,393328867c82fa07
+V6.2.10,V6,Authentication,V6.2,Password Security,2,2e5de9d858667778
+V6.2.11,V6,Authentication,V6.2,Password Security,2,c3b324a70450c1bb
+V6.2.12,V6,Authentication,V6.2,Password Security,2,f8db375158076269
+V6.3.1,V6,Authentication,V6.3,General Authentication Security,1,f50bacf3816ae80d
+V6.3.2,V6,Authentication,V6.3,General Authentication Security,1,6ff34b253f166278
+V6.3.3,V6,Authentication,V6.3,General Authentication Security,2,e52d0b9f5cfe7b8d
+V6.3.4,V6,Authentication,V6.3,General Authentication Security,2,db932832dab3724f
+V6.3.5,V6,Authentication,V6.3,General Authentication Security,3,1ab36fc4d6a765d4
+V6.3.6,V6,Authentication,V6.3,General Authentication Security,3,765fd9f044cc0c56
+V6.3.7,V6,Authentication,V6.3,General Authentication Security,3,bdc282a8f7bf7c66
+V6.3.8,V6,Authentication,V6.3,General Authentication Security,3,c4e8f36108076879
+V6.4.1,V6,Authentication,V6.4,Authentication Factor Lifecycle and Recovery,1,f516e2eeac328f5e
+V6.4.2,V6,Authentication,V6.4,Authentication Factor Lifecycle and Recovery,1,9e43c5b79c61a565
+V6.4.3,V6,Authentication,V6.4,Authentication Factor Lifecycle and Recovery,2,1ecd6b9885c12717
+V6.4.4,V6,Authentication,V6.4,Authentication Factor Lifecycle and Recovery,2,ed6605709f0423e0
+V6.4.5,V6,Authentication,V6.4,Authentication Factor Lifecycle and Recovery,3,30924c5ef20a8c42
+V6.4.6,V6,Authentication,V6.4,Authentication Factor Lifecycle and Recovery,3,b61b7a2f3428e7d8
+V6.5.1,V6,Authentication,V6.5,General Multi-factor authentication requirements,2,e1cfb439058f8ed9
+V6.5.2,V6,Authentication,V6.5,General Multi-factor authentication requirements,2,c65d036016bad9fd
+V6.5.3,V6,Authentication,V6.5,General Multi-factor authentication requirements,2,6838c64c8445c588
+V6.5.4,V6,Authentication,V6.5,General Multi-factor authentication requirements,2,ebe943dd83500f1f
+V6.5.5,V6,Authentication,V6.5,General Multi-factor authentication requirements,2,426555f613dbbc1c
+V6.5.6,V6,Authentication,V6.5,General Multi-factor authentication requirements,3,919e57ce60754e7e
+V6.5.7,V6,Authentication,V6.5,General Multi-factor authentication requirements,3,c618cae7ba88f2bd
+V6.5.8,V6,Authentication,V6.5,General Multi-factor authentication requirements,3,ac24f89c4a1dd8aa
+V6.6.1,V6,Authentication,V6.6,Out-of-Band authentication mechanisms,2,b85f0c47b7d5289b
+V6.6.2,V6,Authentication,V6.6,Out-of-Band authentication mechanisms,2,468398b90c908679
+V6.6.3,V6,Authentication,V6.6,Out-of-Band authentication mechanisms,2,a7065018ff371f65
+V6.6.4,V6,Authentication,V6.6,Out-of-Band authentication mechanisms,3,32f8c4639d4695ae
+V6.7.1,V6,Authentication,V6.7,Cryptographic authentication mechanism,3,2ec7f0890303d310
+V6.7.2,V6,Authentication,V6.7,Cryptographic authentication mechanism,3,270f6ba10faab675
+V6.8.1,V6,Authentication,V6.8,Authentication with an Identity Provider,2,692813dbed42d225
+V6.8.2,V6,Authentication,V6.8,Authentication with an Identity Provider,2,cb5fc2c61dd90b97
+V6.8.3,V6,Authentication,V6.8,Authentication with an Identity Provider,2,6b01559dc12e22e0
+V6.8.4,V6,Authentication,V6.8,Authentication with an Identity Provider,2,9023885444887881
+V7.1.1,V7,Session Management,V7.1,Session Management Documentation,2,a2574f6b602e44ae
+V7.1.2,V7,Session Management,V7.1,Session Management Documentation,2,94bc64d790db29c0
+V7.1.3,V7,Session Management,V7.1,Session Management Documentation,2,93a3162a01171c50
+V7.2.1,V7,Session Management,V7.2,Fundamental Session Management Security,1,7bfcdeea8f1576b1
+V7.2.2,V7,Session Management,V7.2,Fundamental Session Management Security,1,b029bea600414f6a
+V7.2.3,V7,Session Management,V7.2,Fundamental Session Management Security,1,c11244d1d647f8de
+V7.2.4,V7,Session Management,V7.2,Fundamental Session Management Security,1,da00f439c25ec72c
+V7.3.1,V7,Session Management,V7.3,Session Timeout,2,799af40680949a44
+V7.3.2,V7,Session Management,V7.3,Session Timeout,2,effc0e5597ec7c43
+V7.4.1,V7,Session Management,V7.4,Session Termination,1,f931fd1db20ad5c9
+V7.4.2,V7,Session Management,V7.4,Session Termination,1,969453f3198b934b
+V7.4.3,V7,Session Management,V7.4,Session Termination,2,fa58e10891be0968
+V7.4.4,V7,Session Management,V7.4,Session Termination,2,d1516980a6b31f98
+V7.4.5,V7,Session Management,V7.4,Session Termination,2,85eae75dec587b71
+V7.5.1,V7,Session Management,V7.5,Defenses Against Session Abuse,2,c9f7aeae899269a1
+V7.5.2,V7,Session Management,V7.5,Defenses Against Session Abuse,2,496674150e8260ef
+V7.5.3,V7,Session Management,V7.5,Defenses Against Session Abuse,3,9be9d0057e04aa9d
+V7.6.1,V7,Session Management,V7.6,Federated Re-authentication,2,7914e8c426064a94
+V7.6.2,V7,Session Management,V7.6,Federated Re-authentication,2,fffb65f16b439998
+V8.1.1,V8,Authorization,V8.1,Authorization Documentation,1,003e748fcbacf814
+V8.1.2,V8,Authorization,V8.1,Authorization Documentation,2,be3be7e4c1922523
+V8.1.3,V8,Authorization,V8.1,Authorization Documentation,3,fa129ef0de9d2c7f
+V8.1.4,V8,Authorization,V8.1,Authorization Documentation,3,71e0475f8868fe71
+V8.2.1,V8,Authorization,V8.2,General Authorization Design,1,bc70d385fc9d02de
+V8.2.2,V8,Authorization,V8.2,General Authorization Design,1,6658978be1e44089
+V8.2.3,V8,Authorization,V8.2,General Authorization Design,2,49ad72022d9bfea4
+V8.2.4,V8,Authorization,V8.2,General Authorization Design,3,f3bd6bbe908d3eb8
+V8.3.1,V8,Authorization,V8.3,Operation Level Authorization,1,f43c2c3b4233d81b
+V8.3.2,V8,Authorization,V8.3,Operation Level Authorization,3,e5cc3106ad38d9dd
+V8.3.3,V8,Authorization,V8.3,Operation Level Authorization,3,e18fb8c6401a42a0
+V8.4.1,V8,Authorization,V8.4,Other Authorization Considerations,2,1bcafb23e1197f7d
+V8.4.2,V8,Authorization,V8.4,Other Authorization Considerations,3,df2919ad2f76ba7e
+V9.1.1,V9,Self-contained Tokens,V9.1,Token source and integrity,1,4be74958297101b0
+V9.1.2,V9,Self-contained Tokens,V9.1,Token source and integrity,1,560e295547fbb4fa
+V9.1.3,V9,Self-contained Tokens,V9.1,Token source and integrity,1,49df7619a7146501
+V9.2.1,V9,Self-contained Tokens,V9.2,Token content,1,4960c5fb7103b8bd
+V9.2.2,V9,Self-contained Tokens,V9.2,Token content,2,990dee9bea856947
+V9.2.3,V9,Self-contained Tokens,V9.2,Token content,2,061d61af2d71939e
+V9.2.4,V9,Self-contained Tokens,V9.2,Token content,2,f96ed42bc9516ecf
+V10.1.1,V10,OAuth and OIDC,V10.1,Generic OAuth and OIDC Security,2,c54bed3b875d6752
+V10.1.2,V10,OAuth and OIDC,V10.1,Generic OAuth and OIDC Security,2,6ffc0fe5652d7d2f
+V10.2.1,V10,OAuth and OIDC,V10.2,OAuth Client,2,120736c90855754d
+V10.2.2,V10,OAuth and OIDC,V10.2,OAuth Client,2,28d8471397bdafff
+V10.2.3,V10,OAuth and OIDC,V10.2,OAuth Client,3,07cdb9dc88af2e87
+V10.3.1,V10,OAuth and OIDC,V10.3,OAuth Resource Server,2,a6c502ed55078cc7
+V10.3.2,V10,OAuth and OIDC,V10.3,OAuth Resource Server,2,6e3b9df0e02ea908
+V10.3.3,V10,OAuth and OIDC,V10.3,OAuth Resource Server,2,6cc3a48959e728c2
+V10.3.4,V10,OAuth and OIDC,V10.3,OAuth Resource Server,2,957799f1d1fe05ce
+V10.3.5,V10,OAuth and OIDC,V10.3,OAuth Resource Server,3,257621a653d874b7
+V10.4.1,V10,OAuth and OIDC,V10.4,OAuth Authorization Server,1,141117585de7c211
+V10.4.2,V10,OAuth and OIDC,V10.4,OAuth Authorization Server,1,0fe41a875fd79328
+V10.4.3,V10,OAuth and OIDC,V10.4,OAuth Authorization Server,1,1bafd9fb54cc6a75
+V10.4.4,V10,OAuth and OIDC,V10.4,OAuth Authorization Server,1,98b065379f2d9d7c
+V10.4.5,V10,OAuth and OIDC,V10.4,OAuth Authorization Server,1,7181927b980505d3
+V10.4.6,V10,OAuth and OIDC,V10.4,OAuth Authorization Server,2,d9dabf47dd44fd88
+V10.4.7,V10,OAuth and OIDC,V10.4,OAuth Authorization Server,2,de870d51c55a685b
+V10.4.8,V10,OAuth and OIDC,V10.4,OAuth Authorization Server,2,0199a3ee74aea31c
+V10.4.9,V10,OAuth and OIDC,V10.4,OAuth Authorization Server,2,1ea1e64b7cb69989
+V10.4.10,V10,OAuth and OIDC,V10.4,OAuth Authorization Server,2,7a5fed35c30eaf4d
+V10.4.11,V10,OAuth and OIDC,V10.4,OAuth Authorization Server,2,24a617068d648c4e
+V10.4.12,V10,OAuth and OIDC,V10.4,OAuth Authorization Server,3,151d9f968b0563c4
+V10.4.13,V10,OAuth and OIDC,V10.4,OAuth Authorization Server,3,b5794cc535a54782
+V10.4.14,V10,OAuth and OIDC,V10.4,OAuth Authorization Server,3,055f9d5c78b94fa3
+V10.4.15,V10,OAuth and OIDC,V10.4,OAuth Authorization Server,3,5e37461c4d5e2568
+V10.4.16,V10,OAuth and OIDC,V10.4,OAuth Authorization Server,3,cb7474b0cad808c9
+V10.5.1,V10,OAuth and OIDC,V10.5,OIDC Client,2,e6d7396a00d1b081
+V10.5.2,V10,OAuth and OIDC,V10.5,OIDC Client,2,fdf42c72d0699059
+V10.5.3,V10,OAuth and OIDC,V10.5,OIDC Client,2,1827811679f70933
+V10.5.4,V10,OAuth and OIDC,V10.5,OIDC Client,2,fe07e9935d8f01d0
+V10.5.5,V10,OAuth and OIDC,V10.5,OIDC Client,2,52fa7d3a3a35f60d
+V10.6.1,V10,OAuth and OIDC,V10.6,OpenID Provider,2,7a75394b5a512852
+V10.6.2,V10,OAuth and OIDC,V10.6,OpenID Provider,2,4e0e96cbb838d7af
+V10.7.1,V10,OAuth and OIDC,V10.7,Consent Management,2,eab8d4176c151f49
+V10.7.2,V10,OAuth and OIDC,V10.7,Consent Management,2,c07ad9e805f6b0da
+V10.7.3,V10,OAuth and OIDC,V10.7,Consent Management,2,2cfa36531ccae6ca
+V11.1.1,V11,Cryptography,V11.1,Cryptographic Inventory and Documentation,2,865ba95556e5e819
+V11.1.2,V11,Cryptography,V11.1,Cryptographic Inventory and Documentation,2,dc4a8c4857819ae0
+V11.1.3,V11,Cryptography,V11.1,Cryptographic Inventory and Documentation,3,c69d1eab345e52ed
+V11.1.4,V11,Cryptography,V11.1,Cryptographic Inventory and Documentation,3,a9d6edf91e4d4950
+V11.2.1,V11,Cryptography,V11.2,Secure Cryptography Implementation,2,0fdbe426363be807
+V11.2.2,V11,Cryptography,V11.2,Secure Cryptography Implementation,2,43d5f35103cf73f1
+V11.2.3,V11,Cryptography,V11.2,Secure Cryptography Implementation,2,c5cb2e3d397af72c
+V11.2.4,V11,Cryptography,V11.2,Secure Cryptography Implementation,3,3336c1591c09b355
+V11.2.5,V11,Cryptography,V11.2,Secure Cryptography Implementation,3,ad98b57a066212da
+V11.3.1,V11,Cryptography,V11.3,Encryption Algorithms,1,ee505be9e7d8aa2c
+V11.3.2,V11,Cryptography,V11.3,Encryption Algorithms,1,7c6aea0af8d9b3e4
+V11.3.3,V11,Cryptography,V11.3,Encryption Algorithms,2,7f9a969ab956b79e
+V11.3.4,V11,Cryptography,V11.3,Encryption Algorithms,3,7d46fa7efc2c1eee
+V11.3.5,V11,Cryptography,V11.3,Encryption Algorithms,3,3a6d0edf807f3071
+V11.4.1,V11,Cryptography,V11.4,Hashing and Hash-based Functions,1,4c9a84edb9a81b0c
+V11.4.2,V11,Cryptography,V11.4,Hashing and Hash-based Functions,2,9bad8acb105dd349
+V11.4.3,V11,Cryptography,V11.4,Hashing and Hash-based Functions,2,25f31c4b23a985c1
+V11.4.4,V11,Cryptography,V11.4,Hashing and Hash-based Functions,2,8f485c0761ff1370
+V11.5.1,V11,Cryptography,V11.5,Random Values,2,4a57f48b548745ff
+V11.5.2,V11,Cryptography,V11.5,Random Values,3,88ba81fa027d101c
+V11.6.1,V11,Cryptography,V11.6,Public Key Cryptography,2,a2d1f0ea4a95c0a5
+V11.6.2,V11,Cryptography,V11.6,Public Key Cryptography,3,0ffd44f406408e5e
+V11.7.1,V11,Cryptography,V11.7,In-Use Data Cryptography,3,dbbb70d0edb88e42
+V11.7.2,V11,Cryptography,V11.7,In-Use Data Cryptography,3,eca2ad28a4b01737
+V12.1.1,V12,Secure Communication,V12.1,General TLS Security Guidance,1,d908eeec050e4c69
+V12.1.2,V12,Secure Communication,V12.1,General TLS Security Guidance,2,9697c2b91f76cf98
+V12.1.3,V12,Secure Communication,V12.1,General TLS Security Guidance,2,a051a9aef0fb4c74
+V12.1.4,V12,Secure Communication,V12.1,General TLS Security Guidance,3,6a9600224d993378
+V12.1.5,V12,Secure Communication,V12.1,General TLS Security Guidance,3,a148f22df105a052
+V12.2.1,V12,Secure Communication,V12.2,HTTPS Communication with External Facing Services,1,bd4681b55ea1a5e6
+V12.2.2,V12,Secure Communication,V12.2,HTTPS Communication with External Facing Services,1,1fd4a0aae821fff5
+V12.3.1,V12,Secure Communication,V12.3,General Service to Service Communication Security,2,0eb35073d962650c
+V12.3.2,V12,Secure Communication,V12.3,General Service to Service Communication Security,2,8d7d812283464854
+V12.3.3,V12,Secure Communication,V12.3,General Service to Service Communication Security,2,b763ac690e0eb341
+V12.3.4,V12,Secure Communication,V12.3,General Service to Service Communication Security,2,ab37e85d0abb71d6
+V12.3.5,V12,Secure Communication,V12.3,General Service to Service Communication Security,3,2c9e2de3937c5a4a
+V13.1.1,V13,Configuration,V13.1,Configuration Documentation,2,956cf2b756aca8cf
+V13.1.2,V13,Configuration,V13.1,Configuration Documentation,3,6acd924aba56b525
+V13.1.3,V13,Configuration,V13.1,Configuration Documentation,3,be77c6df65772e51
+V13.1.4,V13,Configuration,V13.1,Configuration Documentation,3,5a6515335e34f234
+V13.2.1,V13,Configuration,V13.2,Backend Communication Configuration,2,4b804e9819a559fc
+V13.2.2,V13,Configuration,V13.2,Backend Communication Configuration,2,09b2edb9b023915f
+V13.2.3,V13,Configuration,V13.2,Backend Communication Configuration,2,1265518218be5316
+V13.2.4,V13,Configuration,V13.2,Backend Communication Configuration,2,1375dceb77596c16
+V13.2.5,V13,Configuration,V13.2,Backend Communication Configuration,2,c8e3d7cdc5a7332d
+V13.2.6,V13,Configuration,V13.2,Backend Communication Configuration,3,c7eabd9eeb09abb3
+V13.3.1,V13,Configuration,V13.3,Secret Management,2,19504c19f3b9dbf0
+V13.3.2,V13,Configuration,V13.3,Secret Management,2,b26aa6cdb26c30ed
+V13.3.3,V13,Configuration,V13.3,Secret Management,3,57ddf590684db5af
+V13.3.4,V13,Configuration,V13.3,Secret Management,3,c7539bad143790f6
+V13.4.1,V13,Configuration,V13.4,Unintended Information Leakage,1,349bd76551a5f930
+V13.4.2,V13,Configuration,V13.4,Unintended Information Leakage,2,e8660b4ae5cb0d24
+V13.4.3,V13,Configuration,V13.4,Unintended Information Leakage,2,0543286e61f28dcb
+V13.4.4,V13,Configuration,V13.4,Unintended Information Leakage,2,ac207dbd4b6c9fc1
+V13.4.5,V13,Configuration,V13.4,Unintended Information Leakage,2,de6efea55d735734
+V13.4.6,V13,Configuration,V13.4,Unintended Information Leakage,3,071ecf4a51c652a4
+V13.4.7,V13,Configuration,V13.4,Unintended Information Leakage,3,04272210da87582e
+V14.1.1,V14,Data Protection,V14.1,Data Protection Documentation,2,e350a1babef26358
+V14.1.2,V14,Data Protection,V14.1,Data Protection Documentation,2,89f9005ccdeb3b7f
+V14.2.1,V14,Data Protection,V14.2,General Data Protection,1,2983ba3228b0011d
+V14.2.2,V14,Data Protection,V14.2,General Data Protection,2,ac4323e0916f7732
+V14.2.3,V14,Data Protection,V14.2,General Data Protection,2,f13ea75fd22ed9a2
+V14.2.4,V14,Data Protection,V14.2,General Data Protection,2,5a8ea508cb30bdec
+V14.2.5,V14,Data Protection,V14.2,General Data Protection,3,412fda044d787595
+V14.2.6,V14,Data Protection,V14.2,General Data Protection,3,2561ef89f45eed99
+V14.2.7,V14,Data Protection,V14.2,General Data Protection,3,4645f072991aab5e
+V14.2.8,V14,Data Protection,V14.2,General Data Protection,3,de7728e7408e8beb
+V14.3.1,V14,Data Protection,V14.3,Client-side Data Protection,1,8c1239eaede761d3
+V14.3.2,V14,Data Protection,V14.3,Client-side Data Protection,2,41fc0098db312ac6
+V14.3.3,V14,Data Protection,V14.3,Client-side Data Protection,2,f1d183dcb32e8053
+V15.1.1,V15,Secure Coding and Architecture,V15.1,Secure Coding and Architecture Documentation,1,ea6402cfa6ad9265
+V15.1.2,V15,Secure Coding and Architecture,V15.1,Secure Coding and Architecture Documentation,2,a5300ffb35f2095b
+V15.1.3,V15,Secure Coding and Architecture,V15.1,Secure Coding and Architecture Documentation,2,8753b412c1ec2a70
+V15.1.4,V15,Secure Coding and Architecture,V15.1,Secure Coding and Architecture Documentation,3,2e8a680f1132401f
+V15.1.5,V15,Secure Coding and Architecture,V15.1,Secure Coding and Architecture Documentation,3,9ffda9548277c6a8
+V15.2.1,V15,Secure Coding and Architecture,V15.2,Security Architecture and Dependencies,1,83a76f8ee9295fab
+V15.2.2,V15,Secure Coding and Architecture,V15.2,Security Architecture and Dependencies,2,b89e5daec799e66c
+V15.2.3,V15,Secure Coding and Architecture,V15.2,Security Architecture and Dependencies,2,f1bd4f49d2b6a4c8
+V15.2.4,V15,Secure Coding and Architecture,V15.2,Security Architecture and Dependencies,3,0e0b463c42d20833
+V15.2.5,V15,Secure Coding and Architecture,V15.2,Security Architecture and Dependencies,3,94487b32f09ea741
+V15.3.1,V15,Secure Coding and Architecture,V15.3,Defensive Coding,1,bd412d1b9fb75aa1
+V15.3.2,V15,Secure Coding and Architecture,V15.3,Defensive Coding,2,002aaaea89789d1e
+V15.3.3,V15,Secure Coding and Architecture,V15.3,Defensive Coding,2,d97d0128fe393100
+V15.3.4,V15,Secure Coding and Architecture,V15.3,Defensive Coding,2,df546cb9d3614631
+V15.3.5,V15,Secure Coding and Architecture,V15.3,Defensive Coding,2,32818fcd3b0e6f67
+V15.3.6,V15,Secure Coding and Architecture,V15.3,Defensive Coding,2,999a47b787bbc3da
+V15.3.7,V15,Secure Coding and Architecture,V15.3,Defensive Coding,2,16eb705e8f207b7e
+V15.4.1,V15,Secure Coding and Architecture,V15.4,Safe Concurrency,3,c87ec4816223bf3e
+V15.4.2,V15,Secure Coding and Architecture,V15.4,Safe Concurrency,3,8058bb74bc632158
+V15.4.3,V15,Secure Coding and Architecture,V15.4,Safe Concurrency,3,b2b0b5b865367d2a
+V15.4.4,V15,Secure Coding and Architecture,V15.4,Safe Concurrency,3,66e25b505c201249
+V16.1.1,V16,Security Logging and Error Handling,V16.1,Security Logging Documentation,2,501b5c54566882c4
+V16.2.1,V16,Security Logging and Error Handling,V16.2,General Logging,2,96d2ee366b92c090
+V16.2.2,V16,Security Logging and Error Handling,V16.2,General Logging,2,a34a96d378e732d2
+V16.2.3,V16,Security Logging and Error Handling,V16.2,General Logging,2,7e0a0ad78f320147
+V16.2.4,V16,Security Logging and Error Handling,V16.2,General Logging,2,38330de83cb457fb
+V16.2.5,V16,Security Logging and Error Handling,V16.2,General Logging,2,a511c2b206953023
+V16.3.1,V16,Security Logging and Error Handling,V16.3,Security Events,2,be2b76cfd66f4f86
+V16.3.2,V16,Security Logging and Error Handling,V16.3,Security Events,2,538fd14baf4305fb
+V16.3.3,V16,Security Logging and Error Handling,V16.3,Security Events,2,1ca4ae106b1c9ebc
+V16.3.4,V16,Security Logging and Error Handling,V16.3,Security Events,2,8acbd60cc0305f08
+V16.4.1,V16,Security Logging and Error Handling,V16.4,Log Protection,2,ed30322a77927f86
+V16.4.2,V16,Security Logging and Error Handling,V16.4,Log Protection,2,eebf7c40a8970bd6
+V16.4.3,V16,Security Logging and Error Handling,V16.4,Log Protection,2,1fe6cf6160567b24
+V16.5.1,V16,Security Logging and Error Handling,V16.5,Error Handling,2,2f877146266d0c1b
+V16.5.2,V16,Security Logging and Error Handling,V16.5,Error Handling,2,0505d011b9f2b0a3
+V16.5.3,V16,Security Logging and Error Handling,V16.5,Error Handling,2,9b82ac1eabf9d72c
+V16.5.4,V16,Security Logging and Error Handling,V16.5,Error Handling,3,24af86106550857f
+V17.1.1,V17,WebRTC,V17.1,TURN Server,2,2a3e2938a84dbd82
+V17.1.2,V17,WebRTC,V17.1,TURN Server,3,71fedfad894e9994
+V17.2.1,V17,WebRTC,V17.2,Media,2,10a31a401354d727
+V17.2.2,V17,WebRTC,V17.2,Media,2,20d58c434ce6ba00
+V17.2.3,V17,WebRTC,V17.2,Media,2,9d4672799b65bafa
+V17.2.4,V17,WebRTC,V17.2,Media,2,c1be2d8fda96bb82
+V17.2.5,V17,WebRTC,V17.2,Media,3,d8b2b8e121c4e85b
+V17.2.6,V17,WebRTC,V17.2,Media,3,4f74d04626282e8e
+V17.2.7,V17,WebRTC,V17.2,Media,3,e56cdbc6c4601f7c
+V17.2.8,V17,WebRTC,V17.2,Media,3,a5856686362a000b
+V17.3.1,V17,WebRTC,V17.3,Signaling,2,e14ad8a243a77fc4
+V17.3.2,V17,WebRTC,V17.3,Signaling,2,7e5d1f536ad76ed8

@@ -1,0 +1,142 @@
+# Inyección: texto variable que llega a un intérprete (SQL y NoSQL, shell, código y plantillas,
+# HTML, deserializadores, expresiones regulares, XML). Los archivos van en orden de prioridad y,
+# dentro de cada uno, las políticas también: así salen en el bloque de AGENTS.md (ADR-0010,
+# puntos 2 y 10). Directrices escritas como restricciones verificables,
+# desde la definición de cada CWE y sin suponer el lenguaje del proyecto.
+version: 2
+politicas:
+  - id: basalto.inyeccion.sql
+    titulo:
+      es: SQL y NoSQL armados con texto variable
+      en: SQL and NoSQL built from variable text
+    directriz:
+      es: >-
+        Pasa los valores a SQL como parámetros (?, $1, :id), nunca interpolados; en filtros NoSQL,
+        usa solo escalares validados.
+      en: >-
+        Pass values to SQL as parameters (?, $1, :id), never interpolated; in NoSQL filters, use
+        only validated scalars.
+    cwe: [CWE-89, CWE-943]
+    owasp: ["A05:2025"]
+    asvs: [V1.2.4]
+    reglas: [basalto.python.sql-armado, basalto.javascript.sql-armado,
+             basalto.python.nosql-where, basalto.javascript.nosql-where,
+             basalto.python.nosql-filtro-de-peticion, basalto.javascript.nosql-filtro-de-peticion]
+    activa_si: siempre
+    prioridad: alta
+
+  - id: basalto.inyeccion.shell
+    titulo:
+      es: Comandos de shell con valores variables
+      en: Shell commands with variable values
+    directriz:
+      es: >-
+        No armes comandos de shell con valores variables: usa una lista de argumentos
+        (subprocess.run([...]), execFile) con -- antes de ellos.
+      en: >-
+        Never build shell commands from variable values: use an argument list
+        (subprocess.run([...]), execFile) with -- before them.
+    cwe: [CWE-78, CWE-77, CWE-88]
+    owasp: ["A05:2025"]
+    asvs: [V1.2.5]
+    reglas: [basalto.python.shell-con-entrada, basalto.javascript.shell-con-entrada,
+             basalto.javascript.shell-indirecto]
+    activa_si: siempre
+    prioridad: alta
+
+  - id: basalto.inyeccion.eval
+    titulo:
+      es: Texto evaluado como código o plantilla
+      en: Text evaluated as code or template
+    directriz:
+      es: >-
+        No evalúes texto variable como código ni como plantilla (eval, exec, new Function,
+        render_template_string, ejs.render).
+      en: >-
+        Never evaluate variable text as code or as a template (eval, exec, new Function,
+        render_template_string, ejs.render).
+    cwe: [CWE-95, CWE-94, CWE-1336]
+    owasp: ["A05:2025"]
+    asvs: [V1.3.2, V1.3.7]
+    reglas: [basalto.python.eval-de-entrada, basalto.javascript.eval-de-entrada,
+             basalto.python.plantilla-de-texto, basalto.javascript.plantilla-de-texto]
+    activa_si: siempre
+    prioridad: alta
+
+  - id: basalto.inyeccion.xss-respuesta
+    titulo:
+      es: HTML de la respuesta con datos variables
+      en: Response HTML with variable data
+    directriz:
+      es: >-
+        Genera HTML con plantillas que escapan; no marques texto variable como seguro (mark_safe,
+        |safe, <%-) ni lo envíes armado como HTML.
+      en: >-
+        Build HTML with escaping templates; never mark variable text as safe (mark_safe, |safe,
+        <%-) or send it concatenated as HTML.
+    cwe: [CWE-79, CWE-116]
+    owasp: ["A05:2025"]
+    asvs: [V1.2.1, V1.3.1, V4.1.1]
+    # Las de plantillas, todas WARNING, en reglas/50-plantillas.yaml (ADR-0021).
+    reglas: [basalto.python.xss-respuesta, basalto.python.html-seguro-armado, basalto.javascript.xss-respuesta,
+             basalto.plantillas.filtro-safe, basalto.plantillas.autoescape-apagado,
+             basalto.plantillas.ejs-sin-escapar, basalto.plantillas.handlebars-sin-escapar,
+             basalto.plantillas.vue-v-html, basalto.plantillas.pug-sin-escapar]
+    activa_si:
+      tipo: [api_web, app_web]
+    prioridad: alta
+
+  - id: basalto.deserializacion.insegura
+    titulo:
+      es: Deserialización de datos externos
+      en: Deserialization of external data
+    directriz:
+      es: >-
+        No deserialices datos externos con formatos que crean objetos (pickle, yaml.load,
+        node-serialize); usa JSON o un cargador seguro.
+      en: >-
+        Never deserialize external data with object-creating formats (pickle, yaml.load,
+        node-serialize); use JSON or a safe loader.
+    cwe: [CWE-502]
+    owasp: ["A08:2025"]
+    asvs: [V1.5.2]
+    reglas: [basalto.python.deserializacion-insegura,
+             basalto.javascript.deserializacion-insegura]
+    activa_si: siempre
+    prioridad: alta
+
+  - id: basalto.inyeccion.regex
+    titulo:
+      es: Expresiones regulares con texto variable
+      en: Regular expressions from variable text
+    directriz:
+      es: >-
+        Escapa el texto variable que va en una expresión regular (re.escape, escape-string-regexp)
+        y evita cuantificadores anidados.
+      en: >-
+        Escape variable text placed in a regular expression (re.escape, escape-string-regexp) and
+        avoid nested quantifiers.
+    cwe: [CWE-1333, CWE-400]
+    owasp: []
+    asvs: [V1.2.9, V1.3.12]
+    reglas: []
+    activa_si: siempre
+    prioridad: media
+
+  - id: basalto.inyeccion.xml-entidades
+    titulo:
+      es: Entidades externas en XML
+      en: External entities in XML
+    directriz:
+      es: >-
+        Procesa XML externo sin DTD ni entidades externas (defusedxml; libxmljs sin noent ni
+        dtdload) y no expandas entidades sin límite.
+      en: >-
+        Parse external XML without DTDs or external entities (defusedxml; libxmljs without noent or
+        dtdload), and cap entity expansion.
+    cwe: [CWE-611, CWE-776]
+    owasp: ["A02:2025"]
+    asvs: [V1.5.1]
+    reglas: []
+    activa_si: siempre
+    prioridad: baja

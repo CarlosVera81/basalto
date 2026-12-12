@@ -1,0 +1,15 @@
+{
+ "basalto_con_cambios": false,
+ "commit_de_basalto": "6238fe8182ea52e28e27cc5f8b165a1352a13dd8",
+ "cpus_visibles": 16,
+ "equipo": "AMD Ryzen 7 5700X3D (8 núcleos, 16 hilos), 32 GB, Windows 11 Pro",
+ "git": "git version 2.52.0.windows.1",
+ "gitleaks": "8.30.1",
+ "inicio": "2026-11-07T11:45:25-0300",
+ "manifiesto_sha256": "2b2816eaea33cda614d27b98d77444fcc4ee408ff337db0772e4a2d536f86858",
+ "opengrep": "1.30.1",
+ "plataforma": "Windows-11-10.0.26300-SP0",
+ "python": "3.12.13",
+ "reglas_del_control": 59,
+ "reglas_owasp_sha256": "5878942efc5da41d2124bbf32a627db594cc63c29c524737c36e54ba677270d1"
+}

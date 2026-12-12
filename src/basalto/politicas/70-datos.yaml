@@ -1,0 +1,81 @@
+# Datos: personales, tarjetas, límites de recursos y validación de la entrada. Una política se
+# activa si el perfil tiene alguno de los valores listados en cualquiera de las claves de
+# activa_si (ADR-0010, punto 4). Por prioridad (punto 10).
+version: 2
+politicas:
+  - id: basalto.datos.personales
+    titulo:
+      es: Datos personales en logs, errores y URLs
+      en: Personal data in logs, errors and URLs
+    directriz:
+      es: >-
+        No pongas datos personales ni sensibles (nombre, RUT, correo, salud) en logs, errores, URLs
+        ni analítica; usa un id interno.
+      en: >-
+        Keep personal and sensitive data (name, national ID, email, health) out of logs, errors,
+        URLs and analytics; use an internal id.
+    cwe: [CWE-532, CWE-359, CWE-209]
+    owasp: ["A09:2025", "A01:2025", "A10:2025"]
+    asvs: [V16.2.5, V14.2.1, V14.2.3]
+    reglas: []
+    activa_si:
+      datos: [personales, sensibles]
+      cumplimiento: [ley_21719, gdpr, hipaa]
+    prioridad: media
+
+  - id: basalto.datos.tarjetas
+    titulo:
+      es: Datos de tarjetas
+      en: Card data
+    directriz:
+      es: >-
+        No guardes ni registres el número completo de tarjeta, CVV ni PIN; usa el token del
+        proveedor y, a lo sumo, los últimos 4 dígitos.
+      en: >-
+        Never store or log a full card number, CVV or PIN; use the provider's token and keep at
+        most the last 4 digits.
+    cwe: [CWE-312, CWE-532, CWE-359]
+    owasp: ["A06:2025", "A09:2025", "A01:2025"]
+    asvs: [V14.2.4, V16.2.5]
+    reglas: []
+    activa_si:
+      datos: [tarjetas]
+      cumplimiento: [pci_dss]
+    prioridad: media
+
+  - id: basalto.recursos.limites
+    titulo:
+      es: Tamaños y cantidades acotados
+      en: Bounded sizes and quantities
+    directriz:
+      es: >-
+        Pon topes en el servidor al cuerpo, la paginación y todo número de la petición que fije
+        memoria o bucles; limita la tasa por cliente.
+      en: >-
+        Enforce server-side caps on body size, page size and any request number driving memory or
+        iterations; rate-limit each client.
+    cwe: [CWE-770, CWE-400, CWE-799]
+    owasp: ["A06:2025"]
+    asvs: [V2.4.1, V15.2.2, V5.2.1]
+    reglas: []
+    activa_si:
+      exposicion: [red_interna, internet]
+    prioridad: media
+
+  - id: basalto.entrada.validacion
+    titulo:
+      es: Validación de la entrada en el servidor
+      en: Server-side input validation
+    directriz:
+      es: >-
+        Valida cada entrada en el servidor con un esquema de tipo, formato, largo y rango
+        (pydantic, zod); rechaza lo inválido, no lo corrijas.
+      en: >-
+        Validate every input on the server against a schema of type, format, length and range
+        (pydantic, zod); reject, never repair, invalid input.
+    cwe: [CWE-20]
+    owasp: ["A05:2025"]
+    asvs: [V2.2.1, V2.2.2, V15.3.5, V15.3.7]
+    reglas: []
+    activa_si: siempre
+    prioridad: media

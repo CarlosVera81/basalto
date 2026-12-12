@@ -1,0 +1,1545 @@
+# Reglas de XSS en la respuesta, CSRF, depuración, errores en la respuesta y CORS (ADR-0010, puntos
+# 1, 3 y 5; ADR-0013). Escritas desde la definición de cada CWE, ASVS 5.0.0 y la documentación
+# oficial de Python, Flask, Flask-WTF, flask-cors, MarkupSafe, FastAPI, Starlette, Django,
+# django-cors-headers, Node, Express, el paquete cors y errorhandler; no desde
+# consultas de CodeQL, reglas de Semgrep ni las fuentes de medición (ADR-0010, punto 6).
+# metadata.mensaje y metadata.directriz son lo que el gate le devuelve al agente, en el idioma del
+# registro (ADR-0010, punto 9); message es el que exige Opengrep y basalto no lo usa.
+#
+# Severidad (ADR-0010, punto 3): ERROR bloquea y se reserva para lo que es inseguro sin importar el
+# contexto: un dato de la petición que llega sin escapar a HTML, texto armado que se marca como HTML
+# seguro, la depuración activada con un literal y la traza de una excepción en la respuesta.
+# WARNING avisa en lo que depende del contexto: CSRF, que solo importa con sesión por cookie, y el
+# texto de una excepción en la respuesta, que a veces es un mensaje deliberado.
+#
+# Etiquetas de taint de las reglas de XSS: ENTRADA marca el dato de la petición; HTML, un literal
+# con una etiqueta (<p, </, <!); RESPUESTA, lo que ya es una respuesta o un dict que el framework
+# serializa como JSON. HTML solo se exige cuando no se sabe si la vista es de Flask (que sirve el
+# texto como text/html) o de FastAPI (que lo serializa como JSON). El taint no cruza
+# funciones: el gate no pasa --taint-intrafile (ADR-0010, punto 5), así que la fuente y el
+# sumidero tienen que estar en la misma función.
+rules:
+  - id: basalto.python.xss-respuesta
+    languages: [python]
+    severity: ERROR
+    message: Dato de la petición en una respuesta HTML sin escapar.
+    metadata:
+      cwe: CWE-79
+      mensaje:
+        es: Un dato de la petición llega sin escapar a una respuesta HTML o se marca como seguro.
+        en: Request data reaches an HTML response unescaped, or is marked as safe.
+      directriz:
+        es: >-
+          Genera el HTML con una plantilla que escapa (render_template, render) o escapa el valor
+          antes de insertarlo (markupsafe.escape, html.escape, format_html("<b>{}</b>", valor)); no
+          lo pases a Markup ni a mark_safe.
+        en: >-
+          Build the HTML with an escaping template (render_template, render) or escape the value
+          before inserting it (markupsafe.escape, html.escape, format_html("<b>{}</b>", value));
+          never pass it to Markup or mark_safe.
+    mode: taint
+    options:
+      taint_assume_safe_indexes: true
+    # Agregar un valor a una lista o a un conjunto los contamina.
+    pattern-propagators:
+      - pattern: $L.append($X)
+        from: $X
+        to: $L
+      - pattern: $L.extend($X)
+        from: $X
+        to: $L
+      - pattern: $L.insert($I, $X)
+        from: $X
+        to: $L
+      - pattern: $L.add($X)
+        from: $X
+        to: $L
+    pattern-sources:
+      # Flask (request.args, form, values, json, get_json(), data, cookies, headers, files, y el
+      # texto de la URL con la consulta: query_string, full_path, url), Django (request.GET, POST,
+      # body, COOKIES, META, headers, get_full_path()) y Starlette/FastAPI (request.query_params,
+      # path_params, headers, cookies, await request.json()/form()/body()).
+      - label: ENTRADA
+        patterns:
+          - pattern-either:
+              - pattern: flask.request.$A
+              - pattern: request.$A
+          - metavariable-regex:
+              metavariable: $A
+              regex: ^(args|form|values|json|get_json|data|get_data|cookies|headers|files|GET|POST|body|COOKIES|META|query_params|path_params|query_string|full_path|url|get_full_path)$
+      # request.path: en una vista, el enrutador la llama solo con su ruta, y las partes variables
+      # ya son parámetros. En un manejador de errores (404 de Flask, handler404 de Django) es la
+      # ruta que pidió el cliente.
+      - label: ENTRADA
+        patterns:
+          - pattern-either:
+              - pattern: flask.request.path
+              - pattern: request.path
+          - pattern-either:
+              - pattern-inside: |
+                  @$APP.errorhandler(...)
+                  def $F(...):
+                    ...
+              - pattern-inside: |
+                  def $F(request, exception, ...):
+                    ...
+      # Recortar un texto no lo sanea, pero Opengrep 1.30.1 pierde el taint en x[:n]. Se recupera
+      # cuando lo recortado se asignó directamente desde la petición.
+      - label: ENTRADA
+        patterns:
+          - pattern-either:
+              - pattern: $X[$I:$F]
+              - pattern: $X[:$F]
+              - pattern: $X[$I:]
+          - pattern-either:
+              - pattern-inside: |
+                  $X = request.$A
+                  ...
+              - pattern-inside: |
+                  $X = request.$A.$M(...)
+                  ...
+              - pattern-inside: |
+                  $X = request.$A[$K]
+                  ...
+              - pattern-inside: |
+                  $X = request.$A(...)
+                  ...
+          - metavariable-regex:
+              metavariable: $A
+              regex: ^(args|form|values|json|get_json|data|get_data|cookies|headers|files|GET|POST|body|COOKIES|META|query_params|path_params|query_string|full_path|url|get_full_path)$
+      # Parámetros de una vista de Flask o FastAPI: las variables de la ruta y, en FastAPI, los
+      # parámetros de consulta y el cuerpo. Quedan fuera los convertidores numéricos de Flask, los
+      # tipos que no son texto y las dependencias de FastAPI.
+      - label: ENTRADA
+        patterns:
+          - pattern-inside: |
+              @$APP.$RUTA(...)
+              def $VISTA(..., $P, ...):
+                ...
+          - metavariable-regex:
+              metavariable: $RUTA
+              regex: ^(route|get|post|put|patch|delete|api_route)$
+          - metavariable-regex:
+              metavariable: $P
+              regex: ^(?!(self|cls|request|req|response|db|session|background_tasks)$)
+          - pattern-not-inside: |
+              @$APP.$RUTA("=~/<(int|float|uuid):/", ...)
+              def $VISTA(...):
+                ...
+          - focus-metavariable: $P
+          - pattern-not-inside: |
+              def $VISTA(..., $P: int, ...):
+                ...
+          - pattern-not-inside: |
+              def $VISTA(..., $P: int = $D, ...):
+                ...
+          - pattern-not-inside: |
+              def $VISTA(..., $P: float, ...):
+                ...
+          - pattern-not-inside: |
+              def $VISTA(..., $P: float = $D, ...):
+                ...
+          - pattern-not-inside: |
+              def $VISTA(..., $P: bool, ...):
+                ...
+          - pattern-not-inside: |
+              def $VISTA(..., $P: bool = $D, ...):
+                ...
+          - pattern-not-inside: |
+              def $VISTA(..., $P: uuid.UUID, ...):
+                ...
+          - pattern-not-inside: |
+              def $VISTA(..., $P: typing.Optional[int] = $D, ...):
+                ...
+          - pattern-not-inside: |
+              def $VISTA(..., $P: int | None = $D, ...):
+                ...
+          - pattern-not-inside: |
+              def $VISTA(..., $P = fastapi.Depends(...), ...):
+                ...
+          - pattern-not-inside: |
+              def $VISTA(..., $P: $T = fastapi.Depends(...), ...):
+                ...
+          - pattern-not-inside: |
+              def $VISTA(..., $P = fastapi.Security(...), ...):
+                ...
+          - pattern-not-inside: |
+              def $VISTA(..., $P: $T = fastapi.Security(...), ...):
+                ...
+      # Parámetros de una vista de Django (los de la URL, después de request). Quedan fuera los
+      # que por nombre son ids, que Django suele convertir con <int:pk>.
+      - label: ENTRADA
+        patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  def $VISTA(request, ..., $P, ...):
+                    ...
+              - pattern-inside: |
+                  def $VISTA(self, request, ..., $P, ...):
+                    ...
+          - metavariable-regex:
+              metavariable: $P
+              regex: ^(?!(pk|id|\w+_id|\w+_pk|args|kwargs)$)
+          - focus-metavariable: $P
+          - pattern-not-inside: |
+              def $VISTA(..., $P: int, ...):
+                ...
+      - label: HTML
+        pattern: '"=~/<[a-zA-Z\/!]/"'
+      - label: HTML
+        patterns:
+          - pattern: f"...{$X}..."
+          - pattern-either:
+              - pattern-regex: (?s)\b[rR]?[fF][rR]?"""(?:(?!""").)*?<[a-zA-Z/!](?:(?!""").)*?"""
+              - pattern-regex: (?s)\b[rR]?[fF][rR]?'''(?:(?!''').)*?<[a-zA-Z/!](?:(?!''').)*?'''
+              - pattern-regex: \b[rR]?[fF][rR]?"[^"\n]*<[a-zA-Z/!][^"\n]*"
+              - pattern-regex: \b[rR]?[fF][rR]?'[^'\n]*<[a-zA-Z/!][^'\n]*'
+      - label: RESPUESTA
+        pattern-either:
+          - pattern: '{...}'
+          - pattern: flask.make_response(...)
+          - pattern: flask.Response(...)
+          - pattern: flask.jsonify(...)
+          - pattern: django.http.HttpResponse(...)
+          - pattern: fastapi.responses.HTMLResponse(...)
+          - pattern: starlette.responses.HTMLResponse(...)
+    pattern-sanitizers:
+      - pattern-either:
+          - pattern: markupsafe.escape(...)
+          - pattern: flask.escape(...)
+          - pattern: markupsafe.Markup.escape(...)
+          - pattern: html.escape(...)
+          - pattern: django.utils.html.escape(...)
+          - pattern: django.utils.html.conditional_escape(...)
+          - pattern: django.utils.html.format_html(...)
+          - pattern: django.utils.html.format_html_join(...)
+          - pattern: bleach.clean(...)
+          # Markup("<b>{}</b>").format(x) y Markup("<b>%s</b>") % x escapan x.
+          - pattern: markupsafe.Markup(...).format(...)
+          - pattern: markupsafe.Markup(...) % $X
+          # Las plantillas de Flask, Django y Starlette escapan por defecto.
+          - pattern: flask.render_template(...)
+          - pattern: flask.render_template_string(...)
+          - pattern: django.shortcuts.render(...)
+          - pattern: django.template.loader.render_to_string(...)
+          - pattern: $T.TemplateResponse(...)
+          - pattern: $T.render(...)
+          - pattern: flask.redirect(...)
+          - pattern: flask.url_for(...)
+          - pattern: flask.send_file(...)
+          - pattern: flask.send_from_directory(...)
+          # request.args.get("pagina", 1, type=int)
+          - pattern: $ARGS.get(..., type=int, ...)
+          - pattern: $ARGS.get(..., type=float, ...)
+          - pattern: int(...)
+          - pattern: float(...)
+          - pattern: bool(...)
+          - pattern: len(...)
+    pattern-sinks:
+      # Flask sirve como text/html el texto que devuelve una vista o un manejador de errores, lleve
+      # o no etiquetas: las pone quien manda el dato. Es de Flask la vista de @x.route, la de
+      # @x.errorhandler y la de get, post... sobre un Flask() o Blueprint() del archivo. FastAPI
+      # serializa el texto como JSON: quedan fuera las vistas de un FastAPI() o APIRouter() del
+      # archivo. (Exigir «from flask import ...» con ... hasta el final del módulo cuesta una región
+      # por nombre importado y crece al cuadrado con el archivo.)
+      - requires: ENTRADA and not RESPUESTA
+        patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  @$APP.route(...)
+                  def $VISTA(...):
+                    ...
+              - pattern-inside: |
+                  @$APP.errorhandler(...)
+                  def $VISTA(...):
+                    ...
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          $APP = flask.Flask(...)
+                          ...
+                      - pattern-inside: |
+                          $APP = flask.Blueprint(...)
+                          ...
+                  - pattern-inside: |
+                      @$APP.$RUTA(...)
+                      def $VISTA(...):
+                        ...
+                  - metavariable-regex:
+                      metavariable: $RUTA
+                      regex: ^(get|post|put|patch|delete)$
+          - pattern-not-inside: |
+              $APP = fastapi.FastAPI(...)
+              ...
+          - pattern-not-inside: |
+              $APP = fastapi.APIRouter(...)
+              ...
+          - pattern: return $VALOR
+          - focus-metavariable: $VALOR
+      # get, post... sobre un objeto que viene de otro módulo: puede ser de Flask o de FastAPI.
+      # Solo cuenta si lleva HTML.
+      - requires: HTML and ENTRADA and not RESPUESTA
+        patterns:
+          - pattern-inside: |
+              @$APP.$RUTA(...)
+              def $VISTA(...):
+                ...
+          - metavariable-regex:
+              metavariable: $RUTA
+              regex: ^(get|post|put|patch|delete)$
+          - pattern-not-inside: |
+              $APP = flask.Flask(...)
+              ...
+          - pattern-not-inside: |
+              $APP = flask.Blueprint(...)
+              ...
+          - pattern-not-inside: |
+              $APP = fastapi.FastAPI(...)
+              ...
+          - pattern-not-inside: |
+              $APP = fastapi.APIRouter(...)
+              ...
+          - pattern: return $VALOR
+          - focus-metavariable: $VALOR
+      # FastAPI con response_class=HTMLResponse: lo que devuelve la vista es HTML.
+      - requires: HTML and ENTRADA and not RESPUESTA
+        patterns:
+          - pattern-inside: |
+              @$APP.$RUTA(..., response_class=$CLASE, ...)
+              def $VISTA(...):
+                ...
+          - metavariable-regex:
+              metavariable: $CLASE
+              regex: HTMLResponse$
+          - pattern: return $VALOR
+          - focus-metavariable: $VALOR
+      # Respuestas text/html: make_response y Response de Flask, HttpResponse de Django y
+      # HTMLResponse de FastAPI y Starlette, salvo con un tipo que no es HTML.
+      - requires: ENTRADA
+        patterns:
+          - pattern-either:
+              - pattern: flask.make_response($CUERPO, ...)
+              - pattern: flask.Response($CUERPO, ...)
+              - pattern: flask.Response(response=$CUERPO, ...)
+              - pattern: django.http.HttpResponse($CUERPO, ...)
+              - pattern: django.http.HttpResponse(content=$CUERPO, ...)
+              - pattern: fastapi.responses.HTMLResponse($CUERPO, ...)
+              - pattern: fastapi.responses.HTMLResponse(content=$CUERPO, ...)
+              - pattern: starlette.responses.HTMLResponse($CUERPO, ...)
+              - pattern: starlette.responses.HTMLResponse(content=$CUERPO, ...)
+          - pattern-not: $RESP(..., content_type="=~/^(?!.*html)/", ...)
+          - pattern-not: $RESP(..., mimetype="=~/^(?!.*html)/", ...)
+          - focus-metavariable: $CUERPO
+      # Texto de la petición marcado como HTML seguro. El texto armado dentro de la llamada lo
+      # marca basalto.python.html-seguro-armado, venga de donde venga.
+      - requires: ENTRADA
+        patterns:
+          - pattern-either:
+              - pattern: markupsafe.Markup($TEXTO, ...)
+              - pattern: flask.Markup($TEXTO, ...)
+              - pattern: jinja2.Markup($TEXTO, ...)
+              - pattern: django.utils.safestring.mark_safe($TEXTO)
+              - pattern: django.utils.safestring.SafeString($TEXTO)
+          # Ni un literal (con %, .format o f-string) ni una suma con un literal.
+          - metavariable-regex:
+              metavariable: $TEXTO
+              regex: ^(?![rRbBuUfF]{0,2}["'])(?!.*\+\s*[rRbBuUfF]{0,2}["'])
+          - focus-metavariable: $TEXTO
+
+  - id: basalto.python.html-seguro-armado
+    languages: [python]
+    severity: ERROR
+    message: Texto armado marcado como HTML seguro.
+    metadata:
+      cwe: CWE-79
+      mensaje:
+        es: Texto armado con valores variables y marcado como HTML seguro, sin escaparlos.
+        en: Text built from variable values and marked as safe HTML, without escaping them.
+      directriz:
+        es: >-
+          Deja que la plantilla escape los valores: Markup("<b>{}</b>").format(valor) o
+          format_html("<b>{}</b>", valor), que escapan cada argumento; no armes el texto con
+          f-strings, +, % ni .format() antes de pasarlo a Markup, mark_safe ni format_html.
+        en: >-
+          Let the template escape the values: Markup("<b>{}</b>").format(value) or
+          format_html("<b>{}</b>", value), which escape each argument; never build the text with
+          f-strings, +, % or .format() before passing it to Markup, mark_safe or format_html.
+    patterns:
+      - pattern-either:
+          - pattern: markupsafe.Markup($TEXTO, ...)
+          - pattern: flask.Markup($TEXTO, ...)
+          - pattern: jinja2.Markup($TEXTO, ...)
+          - pattern: django.utils.safestring.mark_safe($TEXTO)
+          - pattern: django.utils.safestring.SafeString($TEXTO)
+          - pattern: django.utils.html.format_html($TEXTO, ...)
+      - metavariable-pattern:
+          metavariable: $TEXTO
+          pattern-either:
+            - pattern: f"...{$X}..."
+            - pattern: '"..." + $X'
+            - pattern: '$X + "..."'
+            - pattern: '"..." % $X'
+            - pattern: '"...".format(...)'
+
+  # En JS el taint no pasa por llamadas a funciones (taint_assume_safe_functions): el resultado de
+  # buscar un registro con un id de la petición es un objeto que Express envía como JSON, no texto
+  # de la petición. Sí pasa por los métodos de texto del propio valor (trim, toUpperCase, get de
+  # URLSearchParams...) y por String() o new URL() asignados a una variable.
+  - id: basalto.javascript.xss-respuesta
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Dato de la petición en una respuesta HTML sin escapar.
+    metadata:
+      cwe: CWE-79
+      mensaje:
+        es: Un dato de la petición llega sin escapar a una respuesta HTML.
+        en: Request data reaches an HTML response unescaped.
+      directriz:
+        es: >-
+          Genera el HTML con una plantilla que escapa (res.render) o escapa el valor antes de
+          insertarlo (escape-html, he.encode, validator.escape); para datos, responde con
+          res.json().
+        en: >-
+          Build the HTML with an escaping template (res.render) or escape the value before
+          inserting it (escape-html, he.encode, validator.escape); for data, respond with
+          res.json().
+    mode: taint
+    options:
+      taint_assume_safe_functions: true
+      taint_assume_safe_indexes: true
+    pattern-propagators:
+      - pattern: $DESTINO = String($ORIGEN)
+        from: $ORIGEN
+        to: $DESTINO
+      - pattern: $DESTINO = decodeURIComponent($ORIGEN)
+        from: $ORIGEN
+        to: $DESTINO
+      - pattern: $DESTINO = decodeURI($ORIGEN)
+        from: $ORIGEN
+        to: $DESTINO
+      - pattern: $DESTINO = new URL($ORIGEN, ...)
+        from: $ORIGEN
+        to: $DESTINO
+      - pattern: $DESTINO = url.parse($ORIGEN, ...)
+        from: $ORIGEN
+        to: $DESTINO
+      - pattern: $DESTINO = querystring.parse($ORIGEN, ...)
+        from: $ORIGEN
+        to: $DESTINO
+      # Las funciones de path de Node arman rutas con separadores; no escapan HTML. (Anidadas en
+      # otra llamada no se siguen: Opengrep no aplica requires a los argumentos de una función.)
+      - pattern: $DESTINO = path.$FUNCION(..., $ORIGEN, ...)
+        from: $ORIGEN
+        to: $DESTINO
+    pattern-sources:
+      # Express: los campos de req.query, body, params, headers y cookies, y req.get(); Node
+      # http: req.url. Los objetos enteros (req.body) no: Express los envía como JSON.
+      - label: ENTRADA
+        patterns:
+          - pattern-either:
+              - pattern: $REQ.$OBJ.$CAMPO
+              - pattern: $REQ.$OBJ[$CLAVE]
+          - metavariable-regex:
+              metavariable: $REQ
+              regex: ^(req|request)$
+          - metavariable-regex:
+              metavariable: $OBJ
+              regex: ^(query|body|params|headers|cookies|signedCookies)$
+      # const { nombre } = req.query
+      - label: ENTRADA
+        patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  const {..., $CAMPO, ...} = $REQ.$OBJ;
+                  ...
+              - pattern-inside: |
+                  let {..., $CAMPO, ...} = $REQ.$OBJ;
+                  ...
+              - pattern-inside: |
+                  var {..., $CAMPO, ...} = $REQ.$OBJ;
+                  ...
+          - pattern: $CAMPO
+          - metavariable-regex:
+              metavariable: $REQ
+              regex: ^(req|request)$
+          - metavariable-regex:
+              metavariable: $OBJ
+              regex: ^(query|body|params|headers|cookies|signedCookies)$
+      - label: ENTRADA
+        patterns:
+          - pattern: $REQ.$CAMPO
+          - metavariable-regex:
+              metavariable: $REQ
+              regex: ^(req|request)$
+          - metavariable-regex:
+              metavariable: $CAMPO
+              regex: ^(url|originalUrl|path)$
+      - label: ENTRADA
+        patterns:
+          - pattern: $REQ.$METODO(...)
+          - metavariable-regex:
+              metavariable: $REQ
+              regex: ^(req|request)$
+          - metavariable-regex:
+              metavariable: $METODO
+              regex: ^(get|header|param)$
+      # Métodos de texto y de URLSearchParams sobre un valor que ya viene de la petición.
+      - label: ENTRADA
+        requires: ENTRADA
+        patterns:
+          - pattern: $VALOR.$METODO(...)
+          - metavariable-regex:
+              metavariable: $METODO
+              regex: ^(trim|trimStart|trimEnd|toUpperCase|toLowerCase|toLocaleUpperCase|toLocaleLowerCase|toString|replace|replaceAll|slice|substring|substr|concat|padStart|padEnd|normalize|at|charAt|split|join|map|filter|get|getAll)$
+      - label: HTML
+        pattern: '"=~/<[a-zA-Z\/!]/"'
+      - label: HTML
+        patterns:
+          - pattern: "`...`"
+          - pattern-regex: (?s)`[^`]*<[a-zA-Z/!][^`]*`
+      - label: RESPUESTA
+        pattern-either:
+          - pattern: "{...}"
+          - pattern: "[...]"
+    pattern-sanitizers:
+      - pattern-either:
+          - patterns:
+              - pattern-either:
+                  - pattern-inside: |
+                      $ESC = require("escape-html");
+                      ...
+                  - pattern-inside: |
+                      import $ESC from "escape-html";
+                      ...
+              - pattern: $ESC(...)
+          - pattern: he.encode(...)
+          - pattern: he.escape(...)
+          - pattern: validator.escape(...)
+          - pattern: DOMPurify.sanitize(...)
+          - pattern: $PURIFICADOR.sanitize(...)
+          # El largo es un número.
+          - pattern: $VALOR.length
+    pattern-sinks:
+      # Express: res.send() con texto responde text/html.
+      - requires: ENTRADA and not RESPUESTA
+        patterns:
+          - pattern-either:
+              - pattern: $RES.send($CUERPO)
+              - pattern: $RES.status($ESTADO).send($CUERPO)
+          - metavariable-regex:
+              metavariable: $RES
+              regex: ^(res|response)$
+          - pattern-not-inside: $RES.type("=~/^(?!.*html)/").send(...)
+          - pattern-not-inside: |
+              $RES.type("=~/^(?!.*html)/");
+              ...
+          - pattern-not-inside: |
+              $RES.set("=~/(?i)^content-type$/", "=~/^(?!.*html)/");
+              ...
+          - pattern-not-inside: |
+              $RES.setHeader("=~/(?i)^content-type$/", "=~/^(?!.*html)/");
+              ...
+          - focus-metavariable: $CUERPO
+      # Node http (y Express): res.write() y res.end() no fijan el tipo. Solo cuenta si el texto
+      # lleva HTML y no se declaró antes un tipo que no es HTML.
+      - requires: HTML and ENTRADA and not RESPUESTA
+        patterns:
+          - pattern-either:
+              - pattern: $RES.write($CUERPO, ...)
+              - pattern: $RES.end($CUERPO, ...)
+          - metavariable-regex:
+              metavariable: $RES
+              regex: ^(res|response)$
+          - pattern-not-inside: |
+              $RES.writeHead($ESTADO, {..., "Content-Type": "=~/^(?!.*html)/", ...});
+              ...
+          - pattern-not-inside: |
+              $RES.writeHead($ESTADO, {..., "content-type": "=~/^(?!.*html)/", ...});
+              ...
+          - pattern-not-inside: |
+              $RES.setHeader("=~/(?i)^content-type$/", "=~/^(?!.*html)/");
+              ...
+          - focus-metavariable: $CUERPO
+
+  # CSRF: WARNING. Que falte la protección solo es explotable si el navegador manda la sesión sola,
+  # con una cookie; una API que se autentica con un token en una cabecera no la necesita (ADR-0010,
+  # punto 3). Las configuraciones de prueba (clases *Test*, tests/, conftest.py) quedan fuera.
+  - id: basalto.python.csrf-desactivado
+    languages: [python]
+    severity: WARNING
+    message: Protección CSRF desactivada o debilitada.
+    metadata:
+      cwe: CWE-352
+      mensaje:
+        es: >-
+          Protección CSRF desactivada o debilitada (csrf_exempt, CsrfViewMiddleware ausente,
+          WTF_CSRF_ENABLED = False o SameSite=None).
+        en: >-
+          CSRF protection disabled or weakened (csrf_exempt, missing CsrfViewMiddleware,
+          WTF_CSRF_ENABLED = False or SameSite=None).
+      directriz:
+        es: >-
+          Si la vista usa sesión por cookie, deja activa la protección CSRF (CsrfViewMiddleware,
+          CSRFProtect) y manda el token en el formulario; exime solo endpoints que se autentican
+          sin cookies, como un webhook firmado.
+        en: >-
+          If the view relies on a cookie session, keep CSRF protection on (CsrfViewMiddleware,
+          CSRFProtect) and send the token with the form; exempt only endpoints that authenticate
+          without cookies, such as a signed webhook.
+    paths:
+      exclude:
+        - tests/
+        - test/
+        - conftest.py
+        - test_*.py
+        - "*_test.py"
+    pattern-either:
+      # Django: csrf_exempt como decorador o envolviendo una vista en urls.py.
+      - pattern: django.views.decorators.csrf.csrf_exempt
+      # Django: MIDDLEWARE sin CsrfViewMiddleware.
+      - patterns:
+          - pattern: MIDDLEWARE = [...]
+          - pattern-not: MIDDLEWARE = [..., "django.middleware.csrf.CsrfViewMiddleware", ...]
+      # Flask-WTF: una vista o un blueprint eximidos.
+      - patterns:
+          - pattern: $CSRF.exempt
+          - metavariable-regex:
+              metavariable: $CSRF
+              regex: (?i)csrf
+      - pattern: $RESPUESTA.set_cookie(..., samesite="=~/(?i)^none$/", ...)
+      # Flask-WTF: la protección global apagada; Django y Flask: cookies con SameSite=None, que el
+      # navegador manda en peticiones de otros sitios. Fuera de clases de configuración de prueba.
+      - patterns:
+          - pattern-either:
+              - patterns:
+                  - pattern-either:
+                      - pattern: $NOMBRE = $VALOR
+                      - pattern: $APP.config[$NOMBRE] = $VALOR
+                  - pattern-not-inside: |
+                      class $CLASE(...):
+                        ...
+              - patterns:
+                  - pattern-inside: |
+                      class $CLASE(...):
+                        ...
+                  - pattern: $NOMBRE = $VALOR
+                  - metavariable-regex:
+                      metavariable: $CLASE
+                      regex: ^(?!.*(?i:test))
+          - metavariable-regex:
+              metavariable: $NOMBRE
+              regex: ^["']?(WTF_CSRF_ENABLED|WTF_CSRF_CHECK_DEFAULT|SESSION_COOKIE_SAMESITE|CSRF_COOKIE_SAMESITE)["']?$
+          - metavariable-regex:
+              metavariable: $VALOR
+              regex: ^(False|["'](?i:none)["'])$
+      - pattern: $APP.config.update(..., WTF_CSRF_ENABLED=False, ...)
+      - pattern: $APP.config.update(..., WTF_CSRF_CHECK_DEFAULT=False, ...)
+      - pattern: $APP.config.update(..., SESSION_COOKIE_SAMESITE="=~/(?i)^none$/", ...)
+
+  - id: basalto.python.get-cambia-estado
+    languages: [python]
+    severity: WARNING
+    message: Una vista que responde a GET cambia el estado.
+    metadata:
+      cwe: CWE-352
+      mensaje:
+        es: Una vista que responde a GET guarda, borra o confirma cambios en la base de datos.
+        en: A view that answers GET saves, deletes or commits changes to the database.
+      directriz:
+        es: >-
+          Cambia el estado solo en POST, PUT, PATCH o DELETE (methods=["POST"], app.post,
+          require_POST) y protégelos con el token CSRF; un GET solo lee.
+        en: >-
+          Change state only on POST, PUT, PATCH or DELETE (methods=["POST"], app.post,
+          require_POST) and protect them with the CSRF token; a GET only reads.
+    patterns:
+      - pattern-either:
+          # Flask y FastAPI: app.get, o app.route sin methods (solo GET) o con methods=["GET"].
+          - pattern-inside: |
+              @$APP.get(...)
+              def $VISTA(...):
+                ...
+          - patterns:
+              - pattern-inside: |
+                  @$APP.route(...)
+                  def $VISTA(...):
+                    ...
+              - pattern-not-inside: |
+                  @$APP.route(..., methods=$METODOS, ...)
+                  def $VISTA(...):
+                    ...
+          - pattern-inside: |
+              @$APP.route(..., methods=["GET"], ...)
+              def $VISTA(...):
+                ...
+          # Django: vistas limitadas a GET y el método get de una vista de clase.
+          - pattern-inside: |
+              @django.views.decorators.http.require_GET
+              def $VISTA(...):
+                ...
+          - pattern-inside: |
+              @django.views.decorators.http.require_safe
+              def $VISTA(...):
+                ...
+          - pattern-inside: |
+              @django.views.decorators.http.require_http_methods(["GET"])
+              def $VISTA(...):
+                ...
+          - pattern-inside: |
+              def get(self, request, ...):
+                ...
+      - pattern-either:
+          # SQLAlchemy y DB-API: confirmar la transacción.
+          - pattern: $SESION.commit()
+          # ORM (Django, Peewee, MongoEngine): guardar o borrar una instancia o un queryset.
+          - pattern: $OBJETO.save()
+          - pattern: $OBJETO.delete()
+          - pattern: $MODELO.objects.create(...)
+          - pattern: $MODELO.objects.get_or_create(...)
+          - pattern: $MODELO.objects.update_or_create(...)
+          - pattern: $MODELO.objects.bulk_create(...)
+          - pattern: $CONSULTA.filter(...).update(...)
+          - pattern: $CONSULTA.filter_by(...).update(...)
+          - pattern: $CURSOR.execute("=~/(?i)^\s*(insert|update|delete|replace)\b/", ...)
+
+  - id: basalto.javascript.cookie-samesite-none
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Cookie con SameSite=None.
+    metadata:
+      cwe: CWE-352
+      mensaje:
+        es: Cookie con SameSite=None, que el navegador manda también en peticiones de otros sitios.
+        en: Cookie with SameSite=None, which the browser also sends on cross-site requests.
+      directriz:
+        es: >-
+          Usa sameSite: "lax" o "strict" en las cookies de sesión; si de verdad necesitas None,
+          exige además un token anti-CSRF (csrf-csrf, csrf-sync) en las peticiones que cambian
+          estado.
+        en: >-
+          Use sameSite: "lax" or "strict" on session cookies; if you really need None, also
+          require an anti-CSRF token (csrf-csrf, csrf-sync) on state-changing requests.
+    pattern-either:
+      # res.cookie(..., { sameSite: "none" }), session({ cookie: { sameSite: "none" } }).
+      - patterns:
+          - pattern: "{..., sameSite: $VALOR, ...}"
+          - focus-metavariable: $VALOR
+          - metavariable-regex:
+              metavariable: $VALOR
+              regex: ^["'`](?i:none)["'`]$
+      # Node http: res.setHeader("Set-Cookie", "sid=...; SameSite=None; Secure").
+      - pattern: '"=~/(?i)samesite\s*=\s*none/"'
+      - patterns:
+          - pattern: "`...`"
+          - pattern-regex: (?i)`[^`]*samesite\s*=\s*none[^`]*`
+
+  - id: basalto.javascript.get-cambia-estado
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Una ruta GET de Express cambia el estado.
+    metadata:
+      cwe: CWE-352
+      mensaje:
+        es: Una ruta GET de Express guarda, borra o modifica datos, o cierra la sesión.
+        en: An Express GET route saves, deletes or modifies data, or ends the session.
+      directriz:
+        es: >-
+          Cambia el estado solo en app.post, app.put, app.patch o app.delete y protégelos con un
+          token anti-CSRF si usas sesión por cookie; un GET solo lee.
+        en: >-
+          Change state only in app.post, app.put, app.patch or app.delete and protect them with an
+          anti-CSRF token if you use a cookie session; a GET only reads.
+    patterns:
+      - pattern-either:
+          - pattern-inside: $APP.get("=~/^\//", ..., function ($REQ, $RES, ...) {...})
+          - pattern-inside: $APP.get("=~/^\//", ..., ($REQ, $RES, ...) => {...})
+          - pattern-inside: $APP.route("=~/^\//").get(..., function ($REQ, $RES, ...) {...})
+          - pattern-inside: $APP.route("=~/^\//").get(..., ($REQ, $RES, ...) => {...})
+      - pattern-either:
+          # Mongoose, Sequelize, Prisma y Knex.
+          - pattern: $OBJETO.save(...)
+          - patterns:
+              - pattern: $OBJETO.destroy(...)
+              - metavariable-regex:
+                  metavariable: $OBJETO
+                  regex: ^(?!.*(?i:stream|socket))
+          - pattern: "$OBJETO.update({...}, ...)"
+          - pattern: "$OBJETO.delete({...})"
+          - pattern: $OBJETO.delete()
+          - pattern: $OBJETO.del()
+          - patterns:
+              - pattern: "$MODELO.create({...}, ...)"
+              - pattern-not: "Object.create(...)"
+          - patterns:
+              - pattern: $MODELO.$METODO(...)
+              - metavariable-regex:
+                  metavariable: $METODO
+                  regex: ^(deleteOne|deleteMany|findByIdAndDelete|findOneAndDelete|findByIdAndRemove|findOneAndRemove|updateOne|updateMany|findByIdAndUpdate|findOneAndUpdate|insertOne|insertMany|bulkCreate|upsert|increment|decrement)$
+          # SQL que escribe (mysql, pg, sqlite3).
+          - patterns:
+              - pattern: $DB.$METODO("=~/(?i)^\s*(insert|update|delete|replace)\b/", ...)
+              - metavariable-regex:
+                  metavariable: $METODO
+                  regex: ^(query|execute|run|exec)$
+
+  # Depuración: ERROR. Un literal que la activa en el código llega tal cual a producción; leerla
+  # del entorno, o activarla dentro de un if, no se marca.
+  - id: basalto.python.depuracion-activa
+    languages: [python]
+    severity: ERROR
+    message: Modo de depuración activado en el código.
+    metadata:
+      cwe: CWE-489
+      mensaje:
+        es: >-
+          Modo de depuración activado con un literal (debug=True, app.debug = True,
+          config["DEBUG"] = True): muestra trazas y, en Flask, una consola que ejecuta código.
+        en: >-
+          Debug mode enabled with a literal (debug=True, app.debug = True,
+          config["DEBUG"] = True): it shows stack traces and, in Flask, a console that runs code.
+      directriz:
+        es: >-
+          Lee la depuración del entorno y déjala apagada por defecto
+          (debug=os.environ.get("FLASK_DEBUG") == "1", o flask run --debug solo en desarrollo); no
+          la actives con un literal.
+        en: >-
+          Read debug mode from the environment and keep it off by default
+          (debug=os.environ.get("FLASK_DEBUG") == "1", or flask run --debug only in development);
+          never enable it with a literal.
+    patterns:
+      - pattern-either:
+          # Flask (app.run), Flask-SocketIO y otros servidores con run(debug=True). uvicorn.run no
+          # tiene debug y asyncio.run(debug=True) es la depuración de asyncio.
+          - patterns:
+              - pattern: $APP.run(..., debug=True, ...)
+              - pattern-not: asyncio.run(...)
+              - pattern-not: uvicorn.run(...)
+          - pattern: werkzeug.serving.run_simple(..., use_debugger=True, ...)
+          - patterns:
+              - pattern: $APP.debug = True
+              - metavariable-regex:
+                  metavariable: $APP
+                  regex: ^(app|application)$
+          - patterns:
+              - pattern-inside: |
+                  $APP = flask.Flask(...)
+                  ...
+              - pattern: $APP.debug = True
+          - pattern: $APP.config["DEBUG"] = True
+          - pattern: $APP.config.update(..., DEBUG=True, ...)
+          - pattern: $APP.config.from_mapping(..., DEBUG=True, ...)
+          # FastAPI y Starlette devuelven la traza en la respuesta con debug=True.
+          - pattern: fastapi.FastAPI(..., debug=True, ...)
+          - pattern: starlette.applications.Starlette(..., debug=True, ...)
+      - pattern-not-inside: |
+          if <... os.environ ...>:
+            ...
+      - pattern-not-inside: |
+          if <... os.getenv(...) ...>:
+            ...
+
+  # Django: DEBUG = True en el módulo de configuración. Solo en settings.py y en los módulos de
+  # una carpeta settings/ que no son de desarrollo ni de pruebas (dev.py, local.py, test.py).
+  - id: basalto.python.depuracion-django
+    languages: [python]
+    severity: ERROR
+    message: DEBUG = True en la configuración de Django.
+    metadata:
+      cwe: CWE-489
+      mensaje:
+        es: >-
+          DEBUG = True en la configuración de Django: muestra trazas, la configuración y las
+          consultas SQL a quien provoque un error.
+        en: >-
+          DEBUG = True in the Django settings: it shows stack traces, settings and SQL queries to
+          anyone who triggers an error.
+      directriz:
+        es: >-
+          Lee DEBUG del entorno, apagado por defecto (DEBUG = os.environ.get("DJANGO_DEBUG") ==
+          "1"), o actívalo solo en un módulo de desarrollo (settings/dev.py).
+        en: >-
+          Read DEBUG from the environment, off by default (DEBUG = os.environ.get("DJANGO_DEBUG")
+          == "1"), or enable it only in a development module (settings/dev.py).
+    paths:
+      include:
+        - settings.py
+        - "**/settings/*.py"
+      exclude:
+        - "**/settings/dev*.py"
+        - "**/settings/local*.py"
+        - "**/settings/test*.py"
+    patterns:
+      - pattern: DEBUG = True
+      - pattern-not-inside: |
+          if $CONDICION:
+            ...
+      - pattern-not-inside: |
+          def $FUNCION(...):
+            ...
+      - pattern-not-inside: |
+          class $CLASE(...):
+            ...
+
+  - id: basalto.javascript.depuracion-activa
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Modo de depuración de Express activado en el código.
+    metadata:
+      cwe: CWE-489
+      mensaje:
+        es: >-
+          Depuración activada en el código: errorhandler() sin condicionarlo al entorno, o el
+          entorno de Express fijado en development; responde con la traza de cada error.
+        en: >-
+          Debugging enabled in code: errorhandler() not conditioned on the environment, or the
+          Express environment set to development; every error is answered with its stack trace.
+      directriz:
+        es: >-
+          Usa errorhandler() solo dentro de if (process.env.NODE_ENV === "development") y deja que
+          el entorno decida NODE_ENV; en producción, responde con un mensaje genérico.
+        en: >-
+          Use errorhandler() only inside if (process.env.NODE_ENV === "development") and let the
+          environment decide NODE_ENV; in production, respond with a generic message.
+    pattern-either:
+      - patterns:
+          - pattern-either:
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          $MANEJADOR = require("errorhandler");
+                          ...
+                      - pattern-inside: |
+                          import $MANEJADOR from "errorhandler";
+                          ...
+                  - pattern: $APP.use($MANEJADOR(...))
+              - pattern: $APP.use(require("errorhandler")(...))
+          - pattern-not-inside: |
+              if ($CONDICION) {
+                ...
+              }
+          - pattern-not-inside: |
+              if ($CONDICION) {
+                ...
+              } else {
+                ...
+              }
+          - pattern-not-inside: if ($CONDICION) $SENTENCIA;
+          - pattern-not-inside: $CONDICION && $EXPRESION
+          - pattern-not-inside: "$CONDICION ? $SI : $NO"
+      - pattern: $APP.set("env", "development")
+      - pattern: process.env.NODE_ENV = "development"
+
+  # Errores en la respuesta. La traza completa es ERROR: expone rutas, versiones y código, y nunca
+  # es un mensaje para el usuario. El texto de la excepción es WARNING: a veces es deliberado (una
+  # validación) y a veces filtra SQL, rutas o direcciones internas. Mostrar el detalle solo dentro
+  # de un if sobre la depuración o el entorno no se marca.
+  - id: basalto.python.traza-en-respuesta
+    languages: [python]
+    severity: ERROR
+    message: Traza de una excepción en la respuesta.
+    metadata:
+      cwe: CWE-209
+      mensaje:
+        es: La traza de una excepción (traceback.format_exc y similares) llega a la respuesta.
+        en: An exception stack trace (traceback.format_exc and similar) reaches the response.
+      directriz:
+        es: >-
+          Registra la traza en el servidor (logger.exception(...)) y responde un mensaje genérico
+          con un id de error, por ejemplo {"error": "Error interno", "id": id_error}, con estado
+          500.
+        en: >-
+          Log the stack trace on the server (logger.exception(...)) and return a generic message
+          with an error id, such as {"error": "Internal error", "id": error_id}, with status 500.
+    mode: taint
+    options:
+      taint_assume_safe_indexes: true
+    pattern-sources:
+      - label: TRAZA
+        patterns:
+          - pattern-either:
+              - pattern: traceback.format_exc(...)
+              - pattern: traceback.format_exception(...)
+              - pattern: traceback.format_tb(...)
+              - pattern: traceback.format_stack(...)
+              - pattern: traceback.extract_tb(...)
+              - pattern: traceback.TracebackException.from_exception(...)
+          - pattern-not-inside: |
+              if <... $CONFIG.DEBUG ...>:
+                ...
+          - pattern-not-inside: |
+              if <... DEBUG ...>:
+                ...
+          - pattern-not-inside: |
+              if <... $APP.debug ...>:
+                ...
+          - pattern-not-inside: |
+              if <... os.environ ...>:
+                ...
+          - pattern-not-inside: |
+              if <... os.getenv(...) ...>:
+                ...
+      - label: RESPUESTA
+        pattern-either:
+          - pattern: flask.jsonify(...)
+          - pattern: flask.make_response(...)
+          - pattern: flask.Response(...)
+          - pattern: django.http.HttpResponse(...)
+          - pattern: django.http.JsonResponse(...)
+          - pattern: fastapi.responses.$CLASE(...)
+          - pattern: starlette.responses.$CLASE(...)
+          - pattern: rest_framework.response.Response(...)
+    pattern-sinks:
+      # Respuestas de Flask, Django, FastAPI, Starlette y Django REST framework, y el detalle de
+      # HTTPException y abort, que llega al cliente.
+      - requires: TRAZA
+        pattern-either:
+          - pattern: flask.jsonify(...)
+          - pattern: flask.make_response(...)
+          - pattern: flask.Response(...)
+          - pattern: flask.abort(...)
+          - pattern: django.http.HttpResponse(...)
+          - pattern: django.http.JsonResponse(...)
+          - pattern: fastapi.responses.$CLASE(...)
+          - pattern: starlette.responses.$CLASE(...)
+          - pattern: fastapi.HTTPException(...)
+          - pattern: starlette.exceptions.HTTPException(...)
+          - pattern: rest_framework.response.Response(...)
+      # Lo que devuelve una vista de Flask o FastAPI (o su manejador de errores), que el framework
+      # serializa: un dict, un texto o una tupla.
+      - requires: TRAZA and not RESPUESTA
+        patterns:
+          - pattern-inside: |
+              @$APP.$RUTA(...)
+              def $VISTA(...):
+                ...
+          - metavariable-regex:
+              metavariable: $RUTA
+              regex: ^(route|get|post|put|patch|delete|api_route|errorhandler|exception_handler)$
+          - pattern: return $VALOR
+          - focus-metavariable: $VALOR
+
+  - id: basalto.python.excepcion-en-respuesta
+    languages: [python]
+    severity: WARNING
+    message: Texto de una excepción inesperada en la respuesta.
+    metadata:
+      cwe: CWE-209
+      mensaje:
+        es: >-
+          El texto de una excepción genérica o de la base de datos (str(e), repr(e), f"{e}") llega a
+          la respuesta y puede mostrar SQL, rutas o direcciones internas.
+        en: >-
+          The text of a generic or database exception (str(e), repr(e), f"{e}") reaches the
+          response and may expose SQL, paths or internal addresses.
+      directriz:
+        es: >-
+          Registra la excepción (logger.exception(...)) y responde un mensaje genérico; para errores
+          que el usuario debe ver, lanza y captura una excepción propia con un mensaje escrito por
+          ti.
+        en: >-
+          Log the exception (logger.exception(...)) and return a generic message; for errors the
+          user should see, raise and catch your own exception with a message you wrote.
+    mode: taint
+    options:
+      taint_assume_safe_indexes: true
+    pattern-sources:
+      # La variable de un except de Exception, BaseException, OSError o de un error de la base de
+      # datos. Los except de una excepción concreta (ValueError, ValidationError, una propia) no:
+      # su mensaje suele ser deliberado.
+      - label: EXCEPCION
+        patterns:
+          - pattern-inside: |
+              try:
+                ...
+              except $TIPO as $E:
+                ...
+          - metavariable-regex:
+              metavariable: $TIPO
+              regex: ^(Exception|BaseException|OSError|IOError|([\w.]*\.)?\w*(DatabaseError|OperationalError|IntegrityError|ProgrammingError|InterfaceError|DataError|SQLAlchemyError|DBAPIError|PyMongoError))$
+          - pattern: $E
+          - pattern-not-inside: |
+              if <... $CONFIG.DEBUG ...>:
+                ...
+          - pattern-not-inside: |
+              if <... DEBUG ...>:
+                ...
+          - pattern-not-inside: |
+              if <... $APP.debug ...>:
+                ...
+          - pattern-not-inside: |
+              if <... os.environ ...>:
+                ...
+      # El parámetro de un manejador de errores genéricos de Flask o FastAPI.
+      - label: EXCEPCION
+        patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  @$APP.errorhandler($TIPO)
+                  def $MANEJADOR($E):
+                    ...
+              - pattern-inside: |
+                  @$APP.exception_handler($TIPO)
+                  def $MANEJADOR($PETICION, $E):
+                    ...
+          - metavariable-regex:
+              metavariable: $TIPO
+              regex: ^(Exception|BaseException|500|([\w.]*\.)?InternalServerError)$
+          - focus-metavariable: $E
+      - label: RESPUESTA
+        pattern-either:
+          - pattern: flask.jsonify(...)
+          - pattern: flask.make_response(...)
+          - pattern: flask.Response(...)
+          - pattern: django.http.HttpResponse(...)
+          - pattern: django.http.JsonResponse(...)
+          - pattern: fastapi.responses.$CLASE(...)
+          - pattern: starlette.responses.$CLASE(...)
+          - pattern: rest_framework.response.Response(...)
+    pattern-sanitizers:
+      # El nombre de la clase (type(e).__name__) no muestra el mensaje.
+      - pattern-either:
+          - pattern: type(...)
+          - pattern: $E.__class__
+    pattern-sinks:
+      - requires: EXCEPCION
+        pattern-either:
+          - pattern: flask.jsonify(...)
+          - pattern: flask.make_response(...)
+          - pattern: flask.Response(...)
+          - pattern: flask.abort(...)
+          - pattern: django.http.HttpResponse(...)
+          - pattern: django.http.JsonResponse(...)
+          - pattern: fastapi.responses.$CLASE(...)
+          - pattern: starlette.responses.$CLASE(...)
+          - pattern: fastapi.HTTPException(...)
+          - pattern: starlette.exceptions.HTTPException(...)
+          - pattern: rest_framework.response.Response(...)
+      - requires: EXCEPCION and not RESPUESTA
+        patterns:
+          - pattern-inside: |
+              @$APP.$RUTA(...)
+              def $VISTA(...):
+                ...
+          - metavariable-regex:
+              metavariable: $RUTA
+              regex: ^(route|get|post|put|patch|delete|api_route|errorhandler|exception_handler)$
+          - pattern: return $VALOR
+          - focus-metavariable: $VALOR
+
+  - id: basalto.javascript.traza-en-respuesta
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Traza de un error en la respuesta.
+    metadata:
+      cwe: CWE-209
+      mensaje:
+        es: La traza de un error (err.stack, util.inspect(err)) llega a la respuesta.
+        en: An error stack trace (err.stack, util.inspect(err)) reaches the response.
+      directriz:
+        es: >-
+          Registra la traza en el servidor (console.error(err)) y responde un mensaje genérico,
+          por ejemplo res.status(500).json({ error: "Error interno" }).
+        en: >-
+          Log the stack trace on the server (console.error(err)) and return a generic message,
+          such as res.status(500).json({ error: "Internal error" }).
+    mode: taint
+    options:
+      taint_assume_safe_indexes: true
+    pattern-sources:
+      - label: TRAZA
+        patterns:
+          # El error de un catch, de un middleware de errores de Express (err, req, res, next), de
+          # un .catch() o una variable que por nombre es un error.
+          - pattern-either:
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          try {
+                            ...
+                          } catch ($E) {
+                            ...
+                          }
+                      - pattern-inside: |
+                          function $F($E, $REQ, $RES, $NEXT) {
+                            ...
+                          }
+                      - pattern-inside: |
+                          function ($E, $REQ, $RES, $NEXT) {
+                            ...
+                          }
+                      - pattern-inside: |
+                          ($E, $REQ, $RES, $NEXT) => {
+                            ...
+                          }
+                      - pattern-inside: $PROMESA.catch(($E) => $CUERPO)
+                      - pattern-inside: $PROMESA.catch(function ($E) {...})
+                  - pattern-either:
+                      - pattern: $E.stack
+                      - pattern: util.inspect($E, ...)
+              - patterns:
+                  - pattern: $ERROR.stack
+                  - metavariable-regex:
+                      metavariable: $ERROR
+                      regex: ^(e|ex|exc|err|error|excepcion|exception|\w+(Err|Error))$
+          - pattern-not-inside: |
+              if (<... process.env.NODE_ENV ...>) {
+                ...
+              }
+          - pattern-not-inside: |
+              if (<... process.env.NODE_ENV ...>) {
+                ...
+              } else {
+                ...
+              }
+          - pattern-not-inside: |
+              if (<... $APP.get("env") ...>) {
+                ...
+              }
+    pattern-sanitizers:
+      # La traza solo fuera de producción: process.env.NODE_ENV === "production" ? undefined : err.stack
+      - patterns:
+          - pattern: "$CONDICION ? $SI : $NO"
+          - metavariable-pattern:
+              metavariable: $CONDICION
+              pattern-either:
+                - pattern: <... process.env.NODE_ENV ...>
+                - pattern: <... $APP.get("env") ...>
+    pattern-sinks:
+      - requires: TRAZA
+        patterns:
+          - pattern-either:
+              - pattern: $RES.$METODO($CUERPO, ...)
+              - pattern: $RES.status($ESTADO).$METODO($CUERPO, ...)
+          - metavariable-regex:
+              metavariable: $RES
+              regex: ^(res|response)$
+          - metavariable-regex:
+              metavariable: $METODO
+              regex: ^(send|json|jsonp|end|write)$
+          - focus-metavariable: $CUERPO
+
+  - id: basalto.javascript.excepcion-en-respuesta
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Mensaje de un error inesperado en la respuesta.
+    metadata:
+      cwe: CWE-209
+      mensaje:
+        es: >-
+          El mensaje de un error (err.message, String(err), `${err}`) llega a una respuesta que no
+          es de error del cliente (4xx) y puede mostrar SQL, rutas o direcciones internas.
+        en: >-
+          An error message (err.message, String(err), `${err}`) reaches a response that is not a
+          client error (4xx) and may expose SQL, paths or internal addresses.
+      directriz:
+        es: >-
+          Registra el error (console.error(err)) y responde un mensaje genérico con estado 500;
+          muestra el mensaje solo de errores propios del cliente, con estado 4xx.
+        en: >-
+          Log the error (console.error(err)) and return a generic message with status 500; show
+          the message only for the client's own errors, with a 4xx status.
+    mode: taint
+    options:
+      taint_assume_safe_indexes: true
+    pattern-sources:
+      - label: EXCEPCION
+        patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  try {
+                    ...
+                  } catch ($E) {
+                    ...
+                  }
+              - pattern-inside: |
+                  function $F($E, $REQ, $RES, $NEXT) {
+                    ...
+                  }
+              - pattern-inside: |
+                  function ($E, $REQ, $RES, $NEXT) {
+                    ...
+                  }
+              - pattern-inside: |
+                  ($E, $REQ, $RES, $NEXT) => {
+                    ...
+                  }
+              - pattern-inside: $PROMESA.catch(($E) => $CUERPO)
+              - pattern-inside: $PROMESA.catch(function ($E) {...})
+          - pattern-either:
+              - pattern: $E.message
+              - pattern: String($E)
+              - pattern: $E.toString()
+              - pattern: "`...${$E}...`"
+              - pattern: '"..." + $E'
+          - pattern-not-inside: |
+              if (<... process.env.NODE_ENV ...>) {
+                ...
+              }
+          - pattern-not-inside: |
+              if (<... process.env.NODE_ENV ...>) {
+                ...
+              } else {
+                ...
+              }
+    pattern-sanitizers:
+      - patterns:
+          - pattern: "$CONDICION ? $SI : $NO"
+          - metavariable-pattern:
+              metavariable: $CONDICION
+              pattern: <... process.env.NODE_ENV ...>
+    pattern-sinks:
+      # Express: res.send/json, salvo con un estado 4xx literal.
+      - requires: EXCEPCION
+        patterns:
+          - pattern-either:
+              - pattern: $RES.$METODO($CUERPO, ...)
+              - patterns:
+                  - pattern: $RES.status($ESTADO).$METODO($CUERPO, ...)
+                  - metavariable-regex:
+                      metavariable: $ESTADO
+                      regex: ^(?!4\d\d$)
+          - metavariable-regex:
+              metavariable: $RES
+              regex: ^(res|response)$
+          - metavariable-regex:
+              metavariable: $METODO
+              regex: ^(send|json|jsonp|end|write)$
+          - pattern-not-inside: |
+              $RES.statusCode = $CODIGO;
+              ...
+          - pattern-not-inside: |
+              $RES.writeHead($CODIGO, ...);
+              ...
+          - focus-metavariable: $CUERPO
+      # Node http: res.end/write después de fijar un estado que no es 4xx.
+      - requires: EXCEPCION
+        patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  $RES.statusCode = $CODIGO;
+                  ...
+              - pattern-inside: |
+                  $RES.writeHead($CODIGO, ...);
+                  ...
+          - metavariable-regex:
+              metavariable: $CODIGO
+              regex: ^(?!4\d\d$)
+          - pattern: $RES.$METODO($CUERPO, ...)
+          - metavariable-regex:
+              metavariable: $RES
+              regex: ^(res|response)$
+          - metavariable-regex:
+              metavariable: $METODO
+              regex: ^(end|write)$
+          - focus-metavariable: $CUERPO
+
+  # CORS (CWE-942): WARNING. Aceptar cualquier origen, o reflejar el Origin recibido, junto con
+  # credenciales deja que cualquier sitio lea las respuestas con la sesión del usuario; que sea un
+  # problema depende de cómo se autentique la API (ADR-0013, punto 1). Por la firma de la
+  # configuración, sin taint. «Cualquier origen» es el comodín (* o una expresión que acepta todo,
+  # como .* o https://.*) y lo que cada biblioteca hace por defecto según su documentación:
+  # flask-cors usa origins="*" y, sin send_wildcard, responde con el Origin recibido; el paquete
+  # cors de npm usa origin "*", y origin: true refleja el Origin. Starlette y django-cors-headers
+  # no aceptan ningún origen por defecto.
+  - id: basalto.python.cors-flask
+    languages: [python]
+    severity: WARNING
+    message: flask-cors acepta cualquier origen con credenciales.
+    metadata:
+      cwe: CWE-942
+      mensaje:
+        es: >-
+          flask-cors con supports_credentials=True y origins por defecto o comodín: responde con
+          el Origin de cualquier sitio y le deja leer las respuestas con la sesión del usuario.
+        en: >-
+          flask-cors with supports_credentials=True and default or wildcard origins: it echoes any
+          site's Origin and lets it read responses with the user's session.
+      directriz:
+        es: >-
+          Con supports_credentials=True, pasa origins con una lista fija de orígenes
+          (origins=["https://app.ejemplo.com"]); si no necesitas cookies entre sitios, quita
+          supports_credentials.
+        en: >-
+          With supports_credentials=True, pass origins with a fixed list of origins
+          (origins=["https://app.example.com"]); if you do not need cross-site cookies, drop
+          supports_credentials.
+    patterns:
+      - pattern-either:
+          - pattern: flask_cors.CORS(..., supports_credentials=True, ...)
+          - pattern: flask_cors.cross_origin(..., supports_credentials=True, ...)
+      - pattern-either:
+          # Sin origins ni resources: el valor por defecto de origins es "*".
+          - patterns:
+              - pattern: $F(...)
+              - pattern-not: $F(..., origins=$O, ...)
+              - pattern-not: $F(..., resources=$R, ...)
+          # Comodín en origins, también dentro de las opciones de un recurso.
+          - patterns:
+              - pattern-either:
+                  - pattern: $F(..., origins=$O, ...)
+                  - pattern: '$F(..., resources={..., $RUTA: {..., "origins": $O, ...}, ...}, ...)'
+              - metavariable-regex:
+                  metavariable: $O
+                  regex: ^\[?\s*[rR]?["'](\*|\^?\.\*\$?)["']\s*,?\s*\]?$
+
+  # Starlette y FastAPI (que reexporta el mismo CORSMiddleware): add_middleware(CORSMiddleware, ...)
+  # o Middleware(CORSMiddleware, ...).
+  - id: basalto.python.cors-starlette
+    languages: [python]
+    severity: WARNING
+    message: CORSMiddleware acepta cualquier origen con credenciales.
+    metadata:
+      cwe: CWE-942
+      mensaje:
+        es: >-
+          CORSMiddleware con allow_credentials=True y allow_origins=["*"] o un allow_origin_regex
+          que acepta todo: cualquier sitio lee las respuestas con la sesión del usuario.
+        en: >-
+          CORSMiddleware with allow_credentials=True and allow_origins=["*"] or an
+          allow_origin_regex that accepts everything: any site reads responses with the user's
+          session.
+      directriz:
+        es: >-
+          Con allow_credentials=True, pon en allow_origins una lista fija de orígenes
+          (["https://app.ejemplo.com"]), o una allow_origin_regex anclada a tu dominio; nunca "*".
+        en: >-
+          With allow_credentials=True, set allow_origins to a fixed list of origins
+          (["https://app.example.com"]), or an allow_origin_regex anchored to your domain; never
+          "*".
+    patterns:
+      - pattern-either:
+          - pattern: $F(starlette.middleware.cors.CORSMiddleware, ..., allow_credentials=True, ...)
+          - pattern: $F(fastapi.middleware.cors.CORSMiddleware, ..., allow_credentials=True, ...)
+      - pattern-either:
+          - patterns:
+              - pattern: $F(..., allow_origins=$O, ...)
+              - metavariable-regex:
+                  metavariable: $O
+                  regex: ^[\[(]\s*["']\*["']\s*,?\s*[\])]$
+          - patterns:
+              - pattern: $F(..., allow_origin_regex=$RE, ...)
+              - metavariable-regex:
+                  metavariable: $RE
+                  regex: ^[rR]?["']\^?(https?\??://)?\.[*+]\$?["']$
+
+  # django-cors-headers: todos los orígenes (CORS_ALLOW_ALL_ORIGINS o su nombre anterior,
+  # CORS_ORIGIN_ALLOW_ALL, o una expresión que acepta todo) junto con CORS_ALLOW_CREDENTIALS = True
+  # en el mismo módulo de configuración, en cualquier orden.
+  - id: basalto.python.cors-django
+    languages: [python]
+    severity: WARNING
+    message: django-cors-headers acepta cualquier origen con credenciales.
+    metadata:
+      cwe: CWE-942
+      mensaje:
+        es: >-
+          django-cors-headers acepta todos los orígenes junto con CORS_ALLOW_CREDENTIALS = True:
+          cualquier sitio lee las respuestas con la sesión del usuario.
+        en: >-
+          django-cors-headers allows every origin together with CORS_ALLOW_CREDENTIALS = True: any
+          site reads responses with the user's session.
+      directriz:
+        es: >-
+          Con CORS_ALLOW_CREDENTIALS = True, lista los orígenes en CORS_ALLOWED_ORIGINS
+          (["https://app.ejemplo.com"]) y deja CORS_ALLOW_ALL_ORIGINS en False.
+        en: >-
+          With CORS_ALLOW_CREDENTIALS = True, list the origins in CORS_ALLOWED_ORIGINS
+          (["https://app.example.com"]) and keep CORS_ALLOW_ALL_ORIGINS False.
+    patterns:
+      - pattern-either:
+          - pattern-inside: |
+              CORS_ALLOW_CREDENTIALS = True
+              ...
+          - pattern-inside: |
+              $TODOS = $V
+              ...
+              CORS_ALLOW_CREDENTIALS = True
+      - pattern: $TODOS = $V
+      - metavariable-regex:
+          metavariable: $TODOS
+          regex: ^(CORS_ALLOW_ALL_ORIGINS|CORS_ORIGIN_ALLOW_ALL|CORS_ALLOWED_ORIGIN_REGEXES|CORS_ORIGIN_REGEX_WHITELIST)$
+      - metavariable-regex:
+          metavariable: $V
+          regex: ^(True|\[\s*[rR]?["']\^?(https?\??://)?\.[*+]\$?["']\s*,?\s*\])$
+
+  # Opciones de CORS en JS: el objeto de opciones del paquete cors (y de los que usan su formato,
+  # como socket.io o @fastify/cors), pasado directo o en una variable. Una función de origin que
+  # acepta todo es la que solo llama callback(null, true).
+  - id: basalto.javascript.cors-opciones
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: CORS acepta cualquier origen con credenciales.
+    metadata:
+      cwe: CWE-942
+      mensaje:
+        es: >-
+          Opciones de CORS con credentials: true y un origin que acepta cualquier sitio (true, que
+          refleja el Origin, "*", /.*/ o una función que siempre acepta).
+        en: >-
+          CORS options with credentials: true and an origin that accepts any site (true, which
+          echoes the Origin, "*", /.*/ or a function that always accepts).
+      directriz:
+        es: >-
+          Con credentials: true, pon en origin una lista fija (origin: ["https://app.ejemplo.com"])
+          o una función que compare con esa lista; nunca true, "*" ni /.*/.
+        en: >-
+          With credentials: true, set origin to a fixed list (origin: ["https://app.example.com"])
+          or a function that checks that list; never true, "*" or /.*/.
+    pattern-either:
+      - patterns:
+          - pattern: '{..., credentials: true, ...}'
+          - pattern-either:
+              - patterns:
+                  - pattern: '{..., origin: $O, ...}'
+                  - metavariable-regex:
+                      metavariable: $O
+                      regex: ^(true|["'`]\*["'`]|\[\s*["'`]\*["'`]\s*\]|/\^?\.[*+]\$?/[a-z]*)$
+              - pattern: '{..., origin: ($O, $CB) => $CB(null, true), ...}'
+              - pattern: '{..., origin: function ($O, $CB) { $CB(null, true); }, ...}'
+      # cors() con credentials y sin origin: por defecto, "*".
+      - patterns:
+          - pattern: 'cors({..., credentials: true, ...})'
+          - pattern-not: 'cors({..., origin: $O, ...})'
+
+  # Cabeceras puestas a mano (Express: res.set, res.header; Node: res.setHeader): el Origin de la
+  # petición, o "*", en Access-Control-Allow-Origin, y Access-Control-Allow-Credentials: true en el
+  # mismo bloque, en cualquier orden.
+  - id: basalto.javascript.cors-cabeceras
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Access-Control-Allow-Origin refleja el Origin con credenciales.
+    metadata:
+      cwe: CWE-942
+      mensaje:
+        es: >-
+          Access-Control-Allow-Origin con el Origin de la petición (o "*") junto con
+          Access-Control-Allow-Credentials: true: cualquier sitio lee las respuestas con la sesión.
+        en: >-
+          Access-Control-Allow-Origin set to the request's Origin (or "*") together with
+          Access-Control-Allow-Credentials: true: any site reads responses with the session.
+      directriz:
+        es: >-
+          Devuelve en Access-Control-Allow-Origin solo un origen de una lista fija, comprobado con
+          ORIGENES.includes(origen), y agrega Vary: Origin; o usa el paquete cors con esa lista.
+        en: >-
+          Only return an origin from a fixed list in Access-Control-Allow-Origin, checked with
+          ORIGINS.includes(origin), and add Vary: Origin; or use the cors package with that list.
+    patterns:
+      - pattern-either:
+          - pattern-inside: |
+              $RES.$M2("=~/(?i)^access-control-allow-credentials$/", $T);
+              ...
+          - pattern-inside: |
+              $RES.$M1("=~/(?i)^access-control-allow-origin$/", $V);
+              ...
+              $RES.$M2("=~/(?i)^access-control-allow-credentials$/", $T);
+      - pattern: $RES.$M1("=~/(?i)^access-control-allow-origin$/", $V)
+      - metavariable-regex:
+          metavariable: $M1
+          regex: ^(setHeader|header|set)$
+      - metavariable-regex:
+          metavariable: $T
+          regex: ^(true|["'`]true["'`])$
+      - metavariable-regex:
+          metavariable: $V
+          regex: ^(([\w$.]+\.headers(\.origin|\[["'`]origin["'`]\])|[\w$.]+\.(get|header)\(["'`](?i:origin)["'`]\))(\s*(\?\?|\|\|)\s*["'`][^"'`]*["'`])?|["'`]\*["'`])$

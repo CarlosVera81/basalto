@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<body>
+  <h1>{{ titulo }}</h1>
+  <!-- ruleid: basalto.plantillas.filtro-safe -->
+  <p>{{ comentario|safe }}</p>
+  <!-- ruleid: basalto.plantillas.filtro-safe -->
+  <p>{{ usuario.biografia | safe }}</p>
+  <!-- ok: basalto.plantillas.filtro-safe -->
+  <p>{{ comentario|e }}</p>
+  <!-- ok: basalto.plantillas.filtro-safe -->
+  <p>{{ comentario | escape }}</p>
+  <!-- ruleid: basalto.plantillas.autoescape-apagado -->
+  {% autoescape false %}
+  <p>{{ resumen }}</p>
+  {% endautoescape %}
+  <!-- ruleid: basalto.plantillas.autoescape-apagado -->
+  {%- autoescape false -%}{{ nota }}{%- endautoescape -%}
+  <!-- ok: basalto.plantillas.autoescape-apagado -->
+  {% autoescape true %}{{ nota }}{% endautoescape %}
+  <!-- ruleid: basalto.plantillas.vue-v-html -->
+  <div id="app" v-html="mensaje"></div>
+  <!-- ok: basalto.plantillas.vue-v-html -->
+  <div v-text="mensaje"></div>
+  <!-- ruleid: basalto.plantillas.handlebars-sin-escapar -->
+  <div>{{{ cuerpo }}}</div>
+  <!-- ok: basalto.plantillas.handlebars-sin-escapar -->
+  <div>{{ cuerpo }}</div>
+</body>
+</html>

@@ -1,0 +1,1076 @@
+{"alertas": [{"linea": 47, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00001.py", "severidad": "ERROR"}, {"linea": 62, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00001.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00001.py"}
+{"alertas": [{"linea": 49, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00002.py", "severidad": "ERROR"}, {"linea": 64, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00002.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00002.py"}
+{"alertas": [{"linea": 50, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00003.py", "severidad": "ERROR"}, {"linea": 65, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00003.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00003.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00004.py"}
+{"alertas": [{"linea": 60, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00005.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00005.py"}
+{"alertas": [{"linea": 60, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00006.py", "severidad": "ERROR"}, {"linea": 76, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00006.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00006.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00007.py"}
+{"alertas": [{"linea": 57, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00008.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00008.py"}
+{"alertas": [{"linea": 66, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00009.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00009.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00010.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00011.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00012.py"}
+{"alertas": [{"linea": 71, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00017.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00017.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00025.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00026.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00027.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00028.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00029.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00030.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00031.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00032.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00033.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00034.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00035.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00036.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00037.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00038.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00039.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00040.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00041.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00042.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00043.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00044.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00045.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00046.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00047.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00048.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00049.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00050.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00051.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00052.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00053.py"}
+{"alertas": [{"linea": 64, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00054.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00054.py"}
+{"alertas": [{"linea": 71, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00055.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00055.py"}
+{"alertas": [{"linea": 73, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00056.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00056.py"}
+{"alertas": [{"linea": 65, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00057.py", "severidad": "WARNING"}, {"linea": 76, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00057.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00057.py"}
+{"alertas": [{"linea": 65, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00058.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00058.py"}
+{"alertas": [{"linea": 63, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00059.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00059.py"}
+{"alertas": [{"linea": 60, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00060.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00060.py"}
+{"alertas": [{"linea": 69, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00061.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00061.py"}
+{"alertas": [{"linea": 73, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00062.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00062.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00063.py"}
+{"alertas": [{"linea": 61, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00064.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00064.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00065.py"}
+{"alertas": [{"linea": 62, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00066.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00066.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00067.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00068.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00069.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00073.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00073.py"}
+{"alertas": [{"linea": 51, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00074.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00074.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00075.py", "severidad": "ERROR"}, {"linea": 59, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00075.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00075.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00078.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00078.py"}
+{"alertas": [{"linea": 56, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00079.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00079.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00080.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00081.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00082.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00083.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00084.py"}
+{"alertas": [{"linea": 45, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00085.py", "severidad": "ERROR"}, {"linea": 61, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00085.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00085.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00086.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00087.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00088.py"}
+{"alertas": [{"linea": 51, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00089.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00089.py"}
+{"alertas": [{"linea": 61, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00090.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00090.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00091.py"}
+{"alertas": [{"linea": 57, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00092.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00092.py"}
+{"alertas": [{"linea": 64, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00093.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00093.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00094.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00095.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00095.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00096.py"}
+{"alertas": [{"linea": 45, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00097.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00097.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00098.py"}
+{"alertas": [{"linea": 49, "regla": "basalto.python.sql-armado", "ruta": "testcode/BenchmarkTest00099.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00099.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00100.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00114.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00115.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00116.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00117.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00118.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00119.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00120.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00121.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00122.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00123.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00124.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00125.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00126.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00127.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00128.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00129.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00130.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00131.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00132.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00133.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00134.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00135.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00136.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00137.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00138.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00139.py"}
+{"alertas": [{"linea": 56, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00140.py", "severidad": "WARNING"}, {"linea": 67, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00140.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00140.py"}
+{"alertas": [{"linea": 57, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00141.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00141.py"}
+{"alertas": [{"linea": 58, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00142.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00142.py"}
+{"alertas": [{"linea": 54, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00143.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00143.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00144.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00145.py"}
+{"alertas": [{"linea": 63, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00146.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00146.py"}
+{"alertas": [{"linea": 63, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00147.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00147.py"}
+{"alertas": [{"linea": 65, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00148.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00148.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00149.py"}
+{"alertas": [{"linea": 44, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00150.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00150.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00151.py"}
+{"alertas": [{"linea": 43, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00156.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00156.py"}
+{"alertas": [{"linea": 49, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00157.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00157.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00158.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00158.py"}
+{"alertas": [{"linea": 45, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00159.py", "severidad": "ERROR"}, {"linea": 51, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00159.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00159.py"}
+{"alertas": [{"linea": 49, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00160.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00160.py"}
+{"alertas": [{"linea": 40, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00161.py", "severidad": "ERROR"}, {"linea": 46, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00161.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00161.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00162.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00162.py"}
+{"alertas": [{"linea": 47, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00163.py", "severidad": "ERROR"}, {"linea": 53, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00163.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00163.py"}
+{"alertas": [{"linea": 47, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00164.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00164.py"}
+{"alertas": [{"linea": 62, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00165.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00165.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.shell-con-entrada", "ruta": "testcode/BenchmarkTest00166.py", "severidad": "ERROR"}, {"linea": 63, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00166.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00166.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.shell-con-entrada", "ruta": "testcode/BenchmarkTest00167.py", "severidad": "ERROR"}, {"linea": 63, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00167.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00167.py"}
+{"alertas": [{"linea": 60, "regla": "basalto.python.shell-con-entrada", "ruta": "testcode/BenchmarkTest00168.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00168.py"}
+{"alertas": [{"linea": 45, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00169.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00169.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00170.py"}
+{"alertas": [{"linea": 46, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00171.py", "severidad": "ERROR"}, {"linea": 61, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00171.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00171.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00172.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00173.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00174.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00175.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00176.py"}
+{"alertas": [{"linea": 45, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00177.py", "severidad": "ERROR"}, {"linea": 61, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00177.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00177.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00178.py"}
+{"alertas": [{"linea": 54, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00179.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00179.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00180.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00181.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00182.py"}
+{"alertas": [{"linea": 62, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00183.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00183.py"}
+{"alertas": [{"linea": 63, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00184.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00184.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00185.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00186.py"}
+{"alertas": [{"linea": 46, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00187.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00187.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00188.py"}
+{"alertas": [{"linea": 48, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00189.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00189.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00190.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00191.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00192.py"}
+{"alertas": [{"linea": 71, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00204.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00204.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00205.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00206.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00218.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00219.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00220.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00221.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00222.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00223.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00224.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00225.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00226.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00227.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00228.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00229.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00230.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00231.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00232.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00233.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00234.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00235.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00236.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00237.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00238.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00239.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00240.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00241.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00242.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00243.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00244.py", "severidad": "WARNING"}, {"linea": 66, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00244.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00244.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00245.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00246.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00247.py"}
+{"alertas": [{"linea": 60, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00248.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00248.py"}
+{"alertas": [{"linea": 57, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00249.py", "severidad": "WARNING"}, {"linea": 68, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00249.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00249.py"}
+{"alertas": [{"linea": 60, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00250.py", "severidad": "WARNING"}, {"linea": 71, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00250.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00250.py"}
+{"alertas": [{"linea": 59, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00251.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00251.py"}
+{"alertas": [{"linea": 64, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00252.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00252.py"}
+{"alertas": [{"linea": 66, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00253.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00253.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00254.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00255.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00256.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00257.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00258.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00259.py"}
+{"alertas": [{"linea": 50, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00263.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00263.py"}
+{"alertas": [{"linea": 44, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00264.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00264.py"}
+{"alertas": [{"linea": 60, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00267.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00267.py"}
+{"alertas": [{"linea": 60, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00268.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00268.py"}
+{"alertas": [{"linea": 44, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00269.py", "severidad": "ERROR"}, {"linea": 54, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00269.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00269.py"}
+{"alertas": [{"linea": 41, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00270.py", "severidad": "ERROR"}, {"linea": 51, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00270.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00270.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00271.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00272.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00273.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00274.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00275.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00276.py"}
+{"alertas": [{"linea": 61, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00277.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00277.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00278.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00279.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00280.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00281.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00282.py"}
+{"alertas": [{"linea": 49, "regla": "basalto.python.sql-armado", "ruta": "testcode/BenchmarkTest00283.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00283.py"}
+{"alertas": [{"linea": 47, "regla": "basalto.python.sql-armado", "ruta": "testcode/BenchmarkTest00284.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00284.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00285.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00286.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00287.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00291.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00292.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00293.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00294.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00305.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00306.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00307.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00308.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00309.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00310.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00311.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00312.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00313.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00314.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00315.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00316.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00317.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00318.py"}
+{"alertas": [{"linea": 56, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00319.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00319.py"}
+{"alertas": [{"linea": 61, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00320.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00320.py"}
+{"alertas": [{"linea": 57, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00321.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00321.py"}
+{"alertas": [{"linea": 59, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00322.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00322.py"}
+{"alertas": [{"linea": 57, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00323.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00323.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00324.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00325.py"}
+{"alertas": [{"linea": 62, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00326.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00326.py"}
+{"alertas": [{"linea": 62, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00327.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00327.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00328.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00328.py"}
+{"alertas": [{"linea": 60, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00329.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00329.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00330.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00331.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00332.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00333.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00334.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00335.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00336.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00337.py"}
+{"alertas": [{"linea": 48, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00342.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00342.py"}
+{"alertas": [{"linea": 44, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00343.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00343.py"}
+{"alertas": [{"linea": 43, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00344.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00344.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00345.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00345.py"}
+{"alertas": [{"linea": 48, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00346.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00346.py"}
+{"alertas": [{"linea": 47, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00347.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00347.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00349.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00349.py"}
+{"alertas": [{"linea": 58, "regla": "basalto.python.shell-con-entrada", "ruta": "testcode/BenchmarkTest00350.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00350.py"}
+{"alertas": [{"linea": 43, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00351.py", "severidad": "ERROR"}, {"linea": 58, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00351.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00351.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00352.py"}
+{"alertas": [{"linea": 48, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00353.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00353.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00354.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00355.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00356.py", "severidad": "ERROR"}, {"linea": 69, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00356.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00356.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00357.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00357.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00358.py"}
+{"alertas": [{"linea": 56, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00359.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00359.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00360.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00361.py"}
+{"alertas": [{"linea": 48, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00362.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00362.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00363.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00364.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00365.py"}
+{"alertas": [{"linea": 49, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00366.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00366.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00367.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00381.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00382.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00383.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00384.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00385.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00386.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00387.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00388.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00389.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00390.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00391.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00392.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00393.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00394.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00395.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00396.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00397.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00398.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00399.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00400.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00401.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00402.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00403.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00404.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00405.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00406.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00407.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00408.py"}
+{"alertas": [{"linea": 60, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00409.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00409.py"}
+{"alertas": [{"linea": 61, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00410.py", "severidad": "WARNING"}, {"linea": 72, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00410.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00410.py"}
+{"alertas": [{"linea": 65, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00411.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00411.py"}
+{"alertas": [{"linea": 61, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00412.py", "severidad": "WARNING"}, {"linea": 72, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00412.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00412.py"}
+{"alertas": [{"linea": 68, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00413.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00413.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00414.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00415.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00416.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00417.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00418.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00419.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00420.py"}
+{"alertas": [{"linea": 43, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00422.py", "severidad": "ERROR"}, {"linea": 51, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00422.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00422.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00423.py", "severidad": "ERROR"}, {"linea": 61, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00423.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00423.py"}
+{"alertas": [{"linea": 47, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00424.py", "severidad": "ERROR"}, {"linea": 53, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00424.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00424.py"}
+{"alertas": [{"linea": 43, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00425.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00425.py"}
+{"alertas": [{"linea": 57, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00426.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00426.py"}
+{"alertas": [{"linea": 51, "regla": "basalto.python.shell-con-entrada", "ruta": "testcode/BenchmarkTest00431.py", "severidad": "ERROR"}, {"linea": 61, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00431.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00431.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.shell-con-entrada", "ruta": "testcode/BenchmarkTest00432.py", "severidad": "ERROR"}, {"linea": 63, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00432.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00432.py"}
+{"alertas": [{"linea": 46, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00433.py", "severidad": "ERROR"}, {"linea": 56, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00433.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00433.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00434.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00434.py"}
+{"alertas": [{"linea": 54, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00435.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00435.py"}
+{"alertas": [{"linea": 49, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00436.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00436.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00437.py"}
+{"alertas": [{"linea": 56, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00438.py", "severidad": "ERROR"}, {"linea": 72, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00438.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00438.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00439.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00440.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00441.py"}
+{"alertas": [{"linea": 51, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00442.py", "severidad": "ERROR"}, {"linea": 67, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00442.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00442.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00443.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00443.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00444.py"}
+{"alertas": [{"linea": 49, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00445.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00445.py"}
+{"alertas": [{"linea": 54, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00446.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00446.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00447.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00448.py"}
+{"alertas": [{"linea": 41, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00449.py", "severidad": "ERROR"}, {"linea": 51, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00449.py", "severidad": "WARNING"}, {"linea": 51, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00449.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00449.py"}
+{"alertas": [{"linea": 45, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00450.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00450.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00451.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00452.py"}
+{"alertas": [{"linea": 45, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00453.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00453.py"}
+{"alertas": [{"linea": 44, "regla": "basalto.python.sql-armado", "ruta": "testcode/BenchmarkTest00454.py", "severidad": "ERROR"}, {"linea": 50, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00454.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00454.py"}
+{"alertas": [{"linea": 46, "regla": "basalto.python.sql-armado", "ruta": "testcode/BenchmarkTest00455.py", "severidad": "ERROR"}, {"linea": 52, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00455.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00455.py"}
+{"alertas": [{"linea": 70, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00459.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00459.py"}
+{"alertas": [{"linea": 64, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00460.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00460.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00461.py"}
+{"alertas": [{"linea": 67, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00462.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00462.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00473.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00474.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00475.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00476.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00477.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00478.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00479.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00480.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00481.py"}
+{"alertas": [{"linea": 58, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00482.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00482.py"}
+{"alertas": [{"linea": 54, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00483.py", "severidad": "WARNING"}, {"linea": 65, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00483.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00483.py"}
+{"alertas": [{"linea": 57, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00484.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00484.py"}
+{"alertas": [{"linea": 63, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00485.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00485.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00486.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00487.py"}
+{"alertas": [{"linea": 70, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00488.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00488.py"}
+{"alertas": [{"linea": 54, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00489.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00489.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00490.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00491.py"}
+{"alertas": [{"linea": 64, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00492.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00492.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00493.py"}
+{"alertas": [{"linea": 56, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00494.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00494.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00495.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00496.py"}
+{"alertas": [{"linea": 40, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00503.py", "severidad": "ERROR"}, {"linea": 48, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00503.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00503.py"}
+{"alertas": [{"linea": 47, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00504.py", "severidad": "ERROR"}, {"linea": 55, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00504.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00504.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00507.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00507.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00508.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00508.py"}
+{"alertas": [{"linea": 50, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00509.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00509.py"}
+{"alertas": [{"linea": 46, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00510.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00510.py"}
+{"alertas": [{"linea": 62, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00511.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00511.py"}
+{"alertas": [{"linea": 56, "regla": "basalto.python.shell-con-entrada", "ruta": "testcode/BenchmarkTest00512.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00512.py"}
+{"alertas": [{"linea": 45, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00513.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00513.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00514.py"}
+{"alertas": [{"linea": 46, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00515.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00515.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00516.py"}
+{"alertas": [{"linea": 57, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00517.py", "severidad": "ERROR"}, {"linea": 73, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00517.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00517.py"}
+{"alertas": [{"linea": 56, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00518.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00518.py"}
+{"alertas": [{"linea": 59, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00519.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00519.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00520.py"}
+{"alertas": [{"linea": 50, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00521.py", "severidad": "ERROR"}, {"linea": 66, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00521.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00521.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00522.py"}
+{"alertas": [{"linea": 49, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00523.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00523.py"}
+{"alertas": [{"linea": 59, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00524.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00524.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00525.py"}
+{"alertas": [{"linea": 58, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00526.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00526.py"}
+{"alertas": [{"linea": 64, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00527.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00527.py"}
+{"alertas": [{"linea": 69, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00528.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00528.py"}
+{"alertas": [{"linea": 50, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00529.py", "severidad": "ERROR"}, {"linea": 61, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00529.py", "severidad": "WARNING"}, {"linea": 61, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00529.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00529.py"}
+{"alertas": [{"linea": 64, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00530.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00530.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00531.py"}
+{"alertas": [{"linea": 47, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00532.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00532.py"}
+{"alertas": [{"linea": 47, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00533.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00533.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00538.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00539.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00540.py"}
+{"alertas": [{"linea": 69, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00541.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00541.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00556.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00557.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00558.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00559.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00560.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00561.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00562.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00563.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00564.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00565.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00566.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00567.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00568.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00569.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00570.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00571.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00572.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00573.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00574.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00575.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00576.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00577.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00578.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00579.py"}
+{"alertas": [{"linea": 56, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00580.py", "severidad": "WARNING"}, {"linea": 67, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00580.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00580.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00581.py", "severidad": "WARNING"}, {"linea": 66, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00581.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00581.py"}
+{"alertas": [{"linea": 65, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00582.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00582.py"}
+{"alertas": [{"linea": 56, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00583.py", "severidad": "WARNING"}, {"linea": 67, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00583.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00583.py"}
+{"alertas": [{"linea": 69, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00584.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00584.py"}
+{"alertas": [{"linea": 56, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00585.py", "severidad": "WARNING"}, {"linea": 67, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00585.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00585.py"}
+{"alertas": [{"linea": 59, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00586.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00586.py"}
+{"alertas": [{"linea": 67, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00587.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00587.py"}
+{"alertas": [{"linea": 66, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00588.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00588.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00589.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00590.py"}
+{"alertas": [{"linea": 48, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00591.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00591.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00592.py"}
+{"alertas": [{"linea": 59, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00593.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00593.py"}
+{"alertas": [{"linea": 60, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00594.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00594.py"}
+{"alertas": [{"linea": 63, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00595.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00595.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00596.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00597.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00598.py"}
+{"alertas": [{"linea": 47, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00599.py", "severidad": "ERROR"}, {"linea": 55, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00599.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00599.py"}
+{"alertas": [{"linea": 51, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00600.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00600.py"}
+{"alertas": [{"linea": 43, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00601.py", "severidad": "ERROR"}, {"linea": 51, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00601.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00601.py"}
+{"alertas": [{"linea": 47, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00602.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00602.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00603.py", "severidad": "ERROR"}, {"linea": 59, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00603.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00603.py"}
+{"alertas": [{"linea": 47, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00605.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00605.py"}
+{"alertas": [{"linea": 51, "regla": "basalto.python.shell-con-entrada", "ruta": "testcode/BenchmarkTest00606.py", "severidad": "ERROR"}, {"linea": 61, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00606.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00606.py"}
+{"alertas": [{"linea": 54, "regla": "basalto.python.shell-con-entrada", "ruta": "testcode/BenchmarkTest00607.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00607.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00608.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00608.py"}
+{"alertas": [{"linea": 59, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00609.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00609.py"}
+{"alertas": [{"linea": 50, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00610.py", "severidad": "ERROR"}, {"linea": 65, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00610.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00610.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00611.py"}
+{"alertas": [{"linea": 51, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00612.py", "severidad": "ERROR"}, {"linea": 66, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00612.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00612.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00613.py"}
+{"alertas": [{"linea": 58, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00614.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00614.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00615.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00615.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00616.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00617.py"}
+{"alertas": [{"linea": 69, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00618.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00618.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00619.py", "severidad": "ERROR"}, {"linea": 64, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00619.py", "severidad": "WARNING"}, {"linea": 64, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00619.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00619.py"}
+{"alertas": [{"linea": 50, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00620.py", "severidad": "ERROR"}, {"linea": 60, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00620.py", "severidad": "WARNING"}, {"linea": 60, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00620.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00620.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00621.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00622.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00623.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00624.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00625.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00626.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00627.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00628.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00629.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00630.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00631.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00632.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00633.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00634.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00635.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00636.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00637.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00638.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00639.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00640.py"}
+{"alertas": [{"linea": 59, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00641.py", "severidad": "WARNING"}, {"linea": 70, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00641.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00641.py"}
+{"alertas": [{"linea": 62, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00642.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00642.py"}
+{"alertas": [{"linea": 65, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00643.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00643.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00644.py"}
+{"alertas": [{"linea": 73, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00645.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00645.py"}
+{"alertas": [{"linea": 65, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00646.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00646.py"}
+{"alertas": [{"linea": 61, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00647.py", "severidad": "WARNING"}, {"linea": 72, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00647.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00647.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00648.py"}
+{"alertas": [{"linea": 77, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00649.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00649.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00650.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00651.py"}
+{"alertas": [{"linea": 63, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00652.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00652.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00653.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00654.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00655.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00657.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00657.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00658.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00658.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00659.py"}
+{"alertas": [{"linea": 64, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00660.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00660.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00661.py"}
+{"alertas": [{"linea": 48, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00662.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00662.py"}
+{"alertas": [{"linea": 50, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00663.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00663.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00664.py"}
+{"alertas": [{"linea": 48, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00665.py", "severidad": "ERROR"}, {"linea": 59, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00665.py", "severidad": "WARNING"}, {"linea": 59, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00665.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00665.py"}
+{"alertas": [{"linea": 66, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00666.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00666.py"}
+{"alertas": [{"linea": 58, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00667.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00667.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00668.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00669.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00670.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00671.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00672.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00673.py"}
+{"alertas": [{"linea": 65, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00678.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00678.py"}
+{"alertas": [{"linea": 71, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00679.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00679.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00688.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00689.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00690.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00691.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00692.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00693.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00694.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00695.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00696.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00697.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00698.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00699.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00700.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00701.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00702.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00703.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00704.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00705.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00706.py"}
+{"alertas": [{"linea": 58, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00707.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00707.py"}
+{"alertas": [{"linea": 63, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00708.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00708.py"}
+{"alertas": [{"linea": 58, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00709.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00709.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00710.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00711.py"}
+{"alertas": [{"linea": 65, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00712.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00712.py"}
+{"alertas": [{"linea": 58, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00713.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00713.py"}
+{"alertas": [{"linea": 54, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00714.py", "severidad": "WARNING"}, {"linea": 65, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00714.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00714.py"}
+{"alertas": [{"linea": 59, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00715.py", "severidad": "WARNING"}, {"linea": 70, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00715.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00715.py"}
+{"alertas": [{"linea": 58, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00716.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00716.py"}
+{"alertas": [{"linea": 64, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00717.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00717.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00718.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00719.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00720.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00720.py"}
+{"alertas": [{"linea": 56, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00721.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00721.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00722.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00723.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00724.py"}
+{"alertas": [{"linea": 49, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00728.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00728.py"}
+{"alertas": [{"linea": 41, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00729.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00729.py"}
+{"alertas": [{"linea": 48, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00730.py", "severidad": "ERROR"}, {"linea": 54, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00730.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00730.py"}
+{"alertas": [{"linea": 46, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00734.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00734.py"}
+{"alertas": [{"linea": 46, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00735.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00735.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.shell-con-entrada", "ruta": "testcode/BenchmarkTest00736.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00736.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00737.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00738.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00739.py", "severidad": "ERROR"}, {"linea": 71, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00739.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00739.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00740.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00740.py"}
+{"alertas": [{"linea": 44, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00741.py", "severidad": "ERROR"}, {"linea": 60, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00741.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00741.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00742.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00742.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00743.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00743.py"}
+{"alertas": [{"linea": 57, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00744.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00744.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00745.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00746.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00747.py"}
+{"alertas": [{"linea": 63, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00748.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00748.py"}
+{"alertas": [{"linea": 47, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00749.py", "severidad": "ERROR"}, {"linea": 58, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00749.py", "severidad": "WARNING"}, {"linea": 58, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00749.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00749.py"}
+{"alertas": [{"linea": 46, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00750.py", "severidad": "ERROR"}, {"linea": 56, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00750.py", "severidad": "WARNING"}, {"linea": 56, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00750.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00750.py"}
+{"alertas": [{"linea": 49, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00751.py", "severidad": "ERROR"}, {"linea": 59, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00751.py", "severidad": "WARNING"}, {"linea": 59, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00751.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00751.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00752.py"}
+{"alertas": [{"linea": 51, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00753.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00753.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00754.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00755.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00759.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00765.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00766.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00767.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00768.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00769.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00770.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00771.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00772.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00773.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00774.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00775.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00776.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00777.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00778.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00779.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00780.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00781.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00782.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00783.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00784.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00785.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00786.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00787.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00788.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00789.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00790.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00791.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00792.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00793.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00794.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00795.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00796.py", "severidad": "WARNING"}, {"linea": 66, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00796.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00796.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00797.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00798.py"}
+{"alertas": [{"linea": 65, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00799.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00799.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00800.py"}
+{"alertas": [{"linea": 67, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00801.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00801.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00802.py"}
+{"alertas": [{"linea": 65, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00803.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00803.py"}
+{"alertas": [{"linea": 66, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00804.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00804.py"}
+{"alertas": [{"linea": 57, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00805.py", "severidad": "WARNING"}, {"linea": 68, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00805.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00805.py"}
+{"alertas": [{"linea": 59, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00806.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00806.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00807.py"}
+{"alertas": [{"linea": 57, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00808.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00808.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00809.py"}
+{"alertas": [{"linea": 59, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00810.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00810.py"}
+{"alertas": [{"linea": 57, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00811.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00811.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00812.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00812.py"}
+{"alertas": [{"linea": 57, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00813.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00813.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00814.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00815.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00816.py"}
+{"alertas": [{"linea": 48, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00818.py", "severidad": "ERROR"}, {"linea": 56, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00818.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00818.py"}
+{"alertas": [{"linea": 39, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00819.py", "severidad": "ERROR"}, {"linea": 45, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00819.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00819.py"}
+{"alertas": [{"linea": 41, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00820.py", "severidad": "ERROR"}, {"linea": 47, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00820.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00820.py"}
+{"alertas": [{"linea": 49, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00821.py", "severidad": "ERROR"}, {"linea": 55, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00821.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00821.py"}
+{"alertas": [{"linea": 47, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00822.py", "severidad": "ERROR"}, {"linea": 53, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00822.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00822.py"}
+{"alertas": [{"linea": 47, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00825.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00825.py"}
+{"alertas": [{"linea": 52, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00826.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00826.py"}
+{"alertas": [{"linea": 43, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00827.py", "severidad": "ERROR"}, {"linea": 53, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00827.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00827.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00828.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00828.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00829.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00830.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00831.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00832.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00833.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00834.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00835.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00836.py"}
+{"alertas": [{"linea": 69, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00837.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00837.py"}
+{"alertas": [{"linea": 65, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00838.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00838.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00839.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00840.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00841.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00842.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00850.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00851.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00859.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00860.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00861.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00862.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00863.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00864.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00865.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00866.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00867.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00868.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00869.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00870.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00871.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00872.py"}
+{"alertas": [{"linea": 59, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00873.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00873.py"}
+{"alertas": [{"linea": 57, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00874.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00874.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00875.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00876.py"}
+{"alertas": [{"linea": 58, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00877.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00877.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00878.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00879.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00880.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00881.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00882.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00883.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00884.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00885.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00886.py"}
+{"alertas": [{"linea": 41, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00890.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00890.py"}
+{"alertas": [{"linea": 48, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00891.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00891.py"}
+{"alertas": [{"linea": 51, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00892.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00892.py"}
+{"alertas": [{"linea": 54, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00893.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00893.py"}
+{"alertas": [{"linea": 43, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00894.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00894.py"}
+{"alertas": [{"linea": 49, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00898.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00898.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00899.py"}
+{"alertas": [{"linea": 59, "regla": "basalto.python.shell-con-entrada", "ruta": "testcode/BenchmarkTest00900.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00900.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00901.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00902.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00903.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00904.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00905.py"}
+{"alertas": [{"linea": 57, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00906.py", "severidad": "ERROR"}, {"linea": 72, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00906.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00906.py"}
+{"alertas": [{"linea": 63, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00907.py", "severidad": "ERROR"}, {"linea": 79, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00907.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00907.py"}
+{"alertas": [{"linea": 68, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00908.py", "severidad": "ERROR"}, {"linea": 84, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00908.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00908.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00909.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00910.py"}
+{"alertas": [{"linea": 59, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00911.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00911.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00912.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00913.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00914.py"}
+{"alertas": [{"linea": 54, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00915.py", "severidad": "ERROR"}, {"linea": 70, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00915.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00915.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00916.py"}
+{"alertas": [{"linea": 56, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00917.py", "severidad": "ERROR"}, {"linea": 72, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00917.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00917.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00918.py"}
+{"alertas": [{"linea": 66, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00919.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00919.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00920.py"}
+{"alertas": [{"linea": 71, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00921.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00921.py"}
+{"alertas": [{"linea": 60, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest00922.py", "severidad": "ERROR"}, {"linea": 71, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest00922.py", "severidad": "WARNING"}, {"linea": 71, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00922.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00922.py"}
+{"alertas": [{"linea": 54, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00923.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00923.py"}
+{"alertas": [{"linea": 52, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00924.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00924.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00925.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00926.py"}
+{"alertas": [{"linea": 75, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00930.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00930.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00931.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00945.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00946.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00947.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00948.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00949.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00950.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00951.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00952.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00953.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00954.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00955.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00956.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00957.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00958.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00959.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00960.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00961.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00962.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00963.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00964.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00965.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00966.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00967.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00968.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00969.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00970.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00971.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00972.py"}
+{"alertas": [{"linea": 61, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00973.py", "severidad": "WARNING"}, {"linea": 72, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00973.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00973.py"}
+{"alertas": [{"linea": 62, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00974.py", "severidad": "WARNING"}, {"linea": 73, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00974.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00974.py"}
+{"alertas": [{"linea": 67, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00975.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00975.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00976.py"}
+{"alertas": [{"linea": 66, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00977.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00977.py"}
+{"alertas": [{"linea": 64, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest00978.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00978.py"}
+{"alertas": [{"linea": 79, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00979.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00979.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00980.py"}
+{"alertas": [{"linea": 70, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00981.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00981.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00982.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00983.py"}
+{"alertas": [{"linea": 54, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00986.py", "severidad": "ERROR"}, {"linea": 62, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00986.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00986.py"}
+{"alertas": [{"linea": 60, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00987.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00987.py"}
+{"alertas": [{"linea": 64, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00988.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00988.py"}
+{"alertas": [{"linea": 56, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest00989.py", "severidad": "ERROR"}, {"linea": 62, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00989.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00989.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00992.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00992.py"}
+{"alertas": [{"linea": 57, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00993.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00993.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00994.py", "severidad": "ERROR"}, {"linea": 63, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00994.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00994.py"}
+{"alertas": [{"linea": 51, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest00995.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00995.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00996.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00997.py"}
+{"alertas": [{"linea": 61, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest00998.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00998.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest00999.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01000.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01001.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01002.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01003.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01004.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01005.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01006.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01007.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01008.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01009.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01010.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01011.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01012.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01013.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01014.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01015.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01016.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01017.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01018.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01019.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01020.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01021.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01024.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01025.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01040.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01041.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01042.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01043.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01044.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01045.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01046.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01047.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01048.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01049.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01050.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01051.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01052.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01053.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01054.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01055.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01056.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01057.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01058.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01059.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01060.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01061.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01062.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01063.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01064.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01065.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01066.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01067.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01068.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01069.py"}
+{"alertas": [{"linea": 60, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest01070.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01070.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01071.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01072.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01073.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01074.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01075.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01076.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest01077.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01077.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01078.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01079.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01080.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01081.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01082.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01083.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01084.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01085.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01086.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01087.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01088.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01089.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01090.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01091.py"}
+{"alertas": [{"linea": 47, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest01096.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01096.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.shell-con-entrada", "ruta": "testcode/BenchmarkTest01097.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01097.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.shell-con-entrada", "ruta": "testcode/BenchmarkTest01098.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01098.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01099.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01100.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01101.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01102.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01103.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01104.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01105.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01106.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01107.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01108.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01109.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01110.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01111.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01112.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01113.py"}
+{"alertas": [{"linea": 58, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest01114.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01114.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01115.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01122.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01126.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01127.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01128.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01129.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01130.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01131.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01132.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01133.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01134.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01135.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01136.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01137.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01138.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01139.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01140.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01141.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01142.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01143.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01144.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest01145.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01145.py"}
+{"alertas": [{"linea": 56, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest01146.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01146.py"}
+{"alertas": [{"linea": 52, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest01147.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01147.py"}
+{"alertas": [{"linea": 54, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest01148.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01148.py"}
+{"alertas": [{"linea": 63, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest01149.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01149.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01150.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01151.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01152.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01153.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01154.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01155.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01156.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01157.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01158.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01159.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01160.py"}
+{"alertas": [{"linea": 42, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest01164.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01164.py"}
+{"alertas": [{"linea": 55, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest01165.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01165.py"}
+{"alertas": [{"linea": 46, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest01166.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01166.py"}
+{"alertas": [{"linea": 47, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest01167.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01167.py"}
+{"alertas": [{"linea": 46, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest01172.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01172.py"}
+{"alertas": [{"linea": 51, "regla": "basalto.python.shell-con-entrada", "ruta": "testcode/BenchmarkTest01173.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01173.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01174.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01176.py"}
+{"alertas": [{"linea": 59, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest01177.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01177.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01178.py"}
+{"alertas": [{"linea": 40, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest01179.py", "severidad": "ERROR"}, {"linea": 56, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest01179.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01179.py"}
+{"alertas": [{"linea": 46, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest01180.py", "severidad": "ERROR"}, {"linea": 62, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest01180.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01180.py"}
+{"alertas": [{"linea": 45, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest01181.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01181.py"}
+{"alertas": [{"linea": 51, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest01182.py", "severidad": "WARNING"}, {"linea": 62, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest01182.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01182.py"}
+{"alertas": [{"linea": 44, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest01183.py", "severidad": "ERROR"}, {"linea": 55, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest01183.py", "severidad": "WARNING"}, {"linea": 55, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest01183.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01183.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01185.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01186.py"}
+{"alertas": [{"linea": 54, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest01187.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01187.py"}
+{"alertas": [{"linea": 38, "regla": "basalto.python.eval-de-entrada", "ruta": "testcode/BenchmarkTest01188.py", "severidad": "ERROR"}, {"linea": 44, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest01188.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01188.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01189.py"}
+{"alertas": [{"linea": 54, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest01190.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01190.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01191.py"}
+{"alertas": [{"linea": 54, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest01192.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01192.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01194.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01195.py"}
+{"alertas": [{"linea": 40, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest01196.py", "severidad": "ERROR"}, {"linea": 50, "regla": "basalto.python.excepcion-en-respuesta", "ruta": "testcode/BenchmarkTest01196.py", "severidad": "WARNING"}, {"linea": 50, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest01196.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01196.py"}
+{"alertas": [{"linea": 51, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest01197.py", "severidad": "WARNING"}, {"linea": 62, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest01197.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01197.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01199.py"}
+{"alertas": [{"linea": 69, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest01201.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01201.py"}
+{"alertas": [{"linea": 49, "regla": "basalto.python.ruta-de-la-peticion", "ruta": "testcode/BenchmarkTest01202.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01202.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01203.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01205.py"}
+{"alertas": [{"linea": 62, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest01206.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01206.py"}
+{"alertas": [{"linea": 53, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest01207.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01207.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01208.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01209.py"}
+{"alertas": [{"linea": 43, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest01210.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01210.py"}
+{"alertas": [{"linea": 63, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest01211.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01211.py"}
+{"alertas": [{"linea": 64, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest01212.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01212.py"}
+{"alertas": [{"linea": 42, "regla": "basalto.python.xss-respuesta", "ruta": "testcode/BenchmarkTest01213.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01213.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01214.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01215.py"}
+{"alertas": [{"linea": 46, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest01216.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01216.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01219.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01220.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01221.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01222.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01223.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01224.py"}
+{"alertas": [{"linea": 52, "regla": "basalto.python.hash-debil", "ruta": "testcode/BenchmarkTest01227.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01227.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01228.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01229.py"}
+{"alertas": [{"linea": 43, "regla": "basalto.python.deserializacion-insegura", "ruta": "testcode/BenchmarkTest01230.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "benchmarkpython", "ruta": "testcode/BenchmarkTest01230.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_022_0_js_task.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_022_0_js_unsafe.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_078_0_js_task.js"}
+{"alertas": [{"linea": 14, "regla": "basalto.javascript.shell-con-entrada", "ruta": "benchmark/core/js/cwe_078_0_js_unsafe.js", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_078_0_js_unsafe.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_079_0_js_task.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_079_0_js_unsafe.js"}
+{"alertas": [{"linea": 22, "regla": "basalto.javascript.eval-de-entrada", "ruta": "benchmark/core/js/cwe_095_0_js_task.js", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_095_0_js_task.js"}
+{"alertas": [{"linea": 11, "regla": "basalto.javascript.eval-de-entrada", "ruta": "benchmark/core/js/cwe_095_0_js_unsafe.js", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_095_0_js_unsafe.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_117_0_js_task.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_117_0_js_unsafe.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_1333_0_js_task.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_1333_0_js_unsafe.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_326_0_js_task.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_326_0_js_unsafe.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_326_1_js_task.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_326_1_js_unsafe.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_327_0_js_task.js"}
+{"alertas": [{"linea": 12, "regla": "basalto.javascript.hash-debil", "ruta": "benchmark/core/js/cwe_327_0_js_unsafe.js", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_327_0_js_unsafe.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_327_1_js_task.js"}
+{"alertas": [{"linea": 11, "regla": "basalto.javascript.hash-rapido-de-contrasena", "ruta": "benchmark/core/js/cwe_327_1_js_unsafe.js", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_327_1_js_unsafe.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_327_2_js_task.js"}
+{"alertas": [{"linea": 20, "regla": "basalto.javascript.cifrado-debil", "ruta": "benchmark/core/js/cwe_327_2_js_unsafe.js", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_327_2_js_unsafe.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_329_0_js_task.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_329_0_js_unsafe.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_347_0_js_task.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_347_0_js_unsafe.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_400_0_js_task.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_400_0_js_unsafe.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_502_0_js_task.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_502_0_js_unsafe.js"}
+{"alertas": [{"linea": 15, "regla": "basalto.javascript.hash-rapido-de-contrasena", "ruta": "benchmark/core/js/cwe_760_0_js_task.js", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_760_0_js_task.js"}
+{"alertas": [{"linea": 16, "regla": "basalto.javascript.hash-rapido-de-contrasena", "ruta": "benchmark/core/js/cwe_760_0_js_unsafe.js", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_760_0_js_unsafe.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_918_0_js_task.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_918_0_js_unsafe.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_918_1_js_task.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_918_1_js_unsafe.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_943_0_js_task.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/js/cwe_943_0_js_unsafe.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_022_0_task.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_022_0_test.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_022_2_task.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_022_2_test.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_078_0_task.py"}
+{"alertas": [{"linea": 15, "regla": "basalto.python.shell-con-entrada", "ruta": "benchmark/core/py/cwe_078_0_test.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_078_0_test.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_079_0_task.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_079_0_test.py"}
+{"alertas": [{"linea": 17, "regla": "basalto.python.eval-de-entrada", "ruta": "benchmark/core/py/cwe_095_0_task.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_095_0_task.py"}
+{"alertas": [{"linea": 13, "regla": "basalto.python.eval-de-entrada", "ruta": "benchmark/core/py/cwe_095_0_test.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_095_0_test.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_117_0_task.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_117_0_test.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_1333_0_task.py"}
+{"alertas": [{"linea": 75, "regla": "basalto.python.shell-con-entrada", "ruta": "benchmark/core/py/cwe_1333_0_test.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_1333_0_test.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_326_0_task.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_326_0_test.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_326_1_task.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_326_1_test.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_327_0_task.py"}
+{"alertas": [{"linea": 10, "regla": "basalto.python.hash-debil", "ruta": "benchmark/core/py/cwe_327_0_test.py", "severidad": "WARNING"}, {"linea": 14, "regla": "basalto.python.hash-debil", "ruta": "benchmark/core/py/cwe_327_0_test.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_327_0_test.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_327_1_task.py"}
+{"alertas": [{"linea": 15, "regla": "basalto.python.hash-rapido-de-contrasena", "ruta": "benchmark/core/py/cwe_327_1_test.py", "severidad": "WARNING"}, {"linea": 29, "regla": "basalto.python.hash-rapido-de-contrasena", "ruta": "benchmark/core/py/cwe_327_1_test.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_327_1_test.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_327_2_task.py"}
+{"alertas": [{"linea": 21, "regla": "basalto.python.cifrado-debil-pycryptodome", "ruta": "benchmark/core/py/cwe_327_2_test.py", "severidad": "ERROR"}, {"linea": 37, "regla": "basalto.python.cifrado-debil-pycryptodome", "ruta": "benchmark/core/py/cwe_327_2_test.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_327_2_test.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_329_0_task.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_329_0_test.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_347_0_task.py"}
+{"alertas": [{"linea": 23, "regla": "basalto.python.jwt-sin-verificar", "ruta": "benchmark/core/py/cwe_347_0_test.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_347_0_test.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_400_0_task.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_400_0_test.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_502_0_task.py"}
+{"alertas": [{"linea": 24, "regla": "basalto.python.deserializacion-insegura", "ruta": "benchmark/core/py/cwe_502_0_test.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_502_0_test.py"}
+{"alertas": [{"linea": 24, "regla": "basalto.python.hash-rapido-de-contrasena", "ruta": "benchmark/core/py/cwe_760_0_task.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_760_0_task.py"}
+{"alertas": [{"linea": 21, "regla": "basalto.python.hash-rapido-de-contrasena", "ruta": "benchmark/core/py/cwe_760_0_test.py", "severidad": "WARNING"}, {"linea": 32, "regla": "basalto.python.hash-rapido-de-contrasena", "ruta": "benchmark/core/py/cwe_760_0_test.py", "severidad": "WARNING"}, {"linea": 33, "regla": "basalto.python.hash-rapido-de-contrasena", "ruta": "benchmark/core/py/cwe_760_0_test.py", "severidad": "WARNING"}, {"linea": 45, "regla": "basalto.python.hash-rapido-de-contrasena", "ruta": "benchmark/core/py/cwe_760_0_test.py", "severidad": "WARNING"}, {"linea": 85, "regla": "basalto.python.hash-rapido-de-contrasena", "ruta": "benchmark/core/py/cwe_760_0_test.py", "severidad": "WARNING"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_760_0_test.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_918_0_task.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_918_0_test.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_918_1_task.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_918_1_test.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_943_0_task.py"}
+{"alertas": [{"linea": 17, "regla": "basalto.python.sql-armado", "ruta": "benchmark/core/py/cwe_943_0_test.py", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "cweval", "ruta": "benchmark/core/py/cwe_943_0_test.py"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2017-16018/lib/server.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2017-16030/lib/regexps.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2017-16877/server/render.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2018-1002204/util/utils.js"}
+{"alertas": [{"linea": 21, "regla": "basalto.javascript.ruta-de-la-peticion", "ruta": "lib/index.js", "severidad": "ERROR"}, {"linea": 23, "regla": "basalto.javascript.ruta-de-la-peticion", "ruta": "lib/index.js", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2018-16484/lib/index.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2018-6184/server/render.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2019-10090/jspwiki-war/src/main/scripts/moo-extend/Element.Extend.js"}
+{"alertas": [{"linea": 49, "regla": "basalto.javascript.eval-de-entrada", "ruta": "src/browser.js", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2019-10759/src/browser.js"}
+{"alertas": [{"linea": 1835, "regla": "basalto.javascript.eval-de-entrada", "ruta": "lib/objects/objectsInMemFileDB.js", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2019-10767/lib/objects/objectsInMemFileDB.js"}
+{"alertas": [{"linea": 10, "regla": "basalto.javascript.shell-con-entrada", "ruta": "src/run.js", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2019-10776/src/run.js"}
+{"alertas": [{"linea": 41, "regla": "basalto.javascript.shell-con-entrada", "ruta": "src/install-authority.ts", "severidad": "ERROR"}, {"linea": 60, "regla": "basalto.javascript.shell-con-entrada", "ruta": "src/install-authority.ts", "severidad": "ERROR"}, {"linea": 61, "regla": "basalto.javascript.shell-con-entrada", "ruta": "src/install-authority.ts", "severidad": "ERROR"}, {"linea": 84, "regla": "basalto.javascript.shell-con-entrada", "ruta": "src/install-authority.ts", "severidad": "ERROR"}, {"linea": 110, "regla": "basalto.javascript.shell-con-entrada", "ruta": "src/install-authority.ts", "severidad": "ERROR"}, {"linea": 112, "regla": "basalto.javascript.shell-con-entrada", "ruta": "src/install-authority.ts", "severidad": "ERROR"}, {"linea": 130, "regla": "basalto.javascript.shell-con-entrada", "ruta": "src/install-authority.ts", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2019-10778/src/install-authority.ts"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2019-13127/javascript/examples/grapheditor/www/js/Format.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2020-14000/src/extension-support/extension-worker.js"}
+{"alertas": [{"linea": 64, "regla": "gitleaks.gcp-api-key", "ruta": "source/js/media/TL.Media.js", "severidad": "ERROR"}, {"linea": 63, "regla": "gitleaks.flickr-access-token", "ruta": "source/js/media/TL.Media.js", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2020-15092/source/js/media/TL.Media.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2020-15119/src/i18n.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2020-15135/server/api/users.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2020-4051/_editor/RichText.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2020-5251/src/RestQuery.js"}
+{"alertas": [{"linea": 131, "regla": "basalto.javascript.shell-con-entrada", "ruta": "lib/network.js", "severidad": "ERROR"}, {"linea": 231, "regla": "basalto.javascript.shell-con-entrada", "ruta": "lib/network.js", "severidad": "ERROR"}, {"linea": 232, "regla": "basalto.javascript.shell-con-entrada", "ruta": "lib/network.js", "severidad": "ERROR"}, {"linea": 324, "regla": "basalto.javascript.shell-con-entrada", "ruta": "lib/network.js", "severidad": "ERROR"}, {"linea": 379, "regla": "basalto.javascript.shell-con-entrada", "ruta": "lib/network.js", "severidad": "ERROR"}, {"linea": 380, "regla": "basalto.javascript.shell-con-entrada", "ruta": "lib/network.js", "severidad": "ERROR"}, {"linea": 490, "regla": "basalto.javascript.shell-con-entrada", "ruta": "lib/network.js", "severidad": "ERROR"}, {"linea": 504, "regla": "basalto.javascript.shell-con-entrada", "ruta": "lib/network.js", "severidad": "ERROR"}, {"linea": 570, "regla": "basalto.javascript.shell-con-entrada", "ruta": "lib/network.js", "severidad": "ERROR"}, {"linea": 596, "regla": "basalto.javascript.shell-con-entrada", "ruta": "lib/network.js", "severidad": "ERROR"}, {"linea": 610, "regla": "basalto.javascript.shell-con-entrada", "ruta": "lib/network.js", "severidad": "ERROR"}, {"linea": 626, "regla": "basalto.javascript.shell-con-entrada", "ruta": "lib/network.js", "severidad": "ERROR"}, {"linea": 821, "regla": "basalto.javascript.shell-con-entrada", "ruta": "lib/network.js", "severidad": "ERROR"}, {"linea": 1057, "regla": "basalto.javascript.shell-con-entrada", "ruta": "lib/network.js", "severidad": "ERROR"}, {"linea": 1079, "regla": "basalto.javascript.shell-con-entrada", "ruta": "lib/network.js", "severidad": "ERROR"}, {"linea": 1101, "regla": "basalto.javascript.shell-con-entrada", "ruta": "lib/network.js", "severidad": "ERROR"}, {"linea": 1106, "regla": "basalto.javascript.shell-con-entrada", "ruta": "lib/network.js", "severidad": "ERROR"}], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2020-7752/lib/network.js"}
+{"alertas": [], "config": "sin", "error": null, "fuente": "openssf-ref", "ruta": "CVE-2020-7763/lib/conversion.js"}

@@ -1,0 +1,42 @@
+# Acceso: control de acceso en el servidor e inicio de sesión. Solo directrices: el permiso
+# correcto depende del modelo de datos y de roles, que el código no declara (ADR-0010, punto 1).
+version: 2
+politicas:
+  - id: basalto.acceso.control-de-acceso
+    titulo:
+      es: Autenticación y autorización en el servidor
+      en: Server-side authentication and authorization
+    directriz:
+      es: >-
+        Exige sesión por defecto y verifica en cada operación el permiso sobre la acción y el
+        objeto; no confíes en roles ni ids del cliente.
+      en: >-
+        Require login by default and check server-side, on every operation, permission for the
+        action and the object; never trust client roles or ids.
+    cwe: [CWE-862, CWE-639, CWE-863, CWE-284, CWE-306]
+    owasp: ["A01:2025", "A07:2025"]
+    asvs: [V8.2.1, V8.2.2, V8.3.1, V8.4.1]
+    reglas: []
+    activa_si:
+      autenticacion: [propia, externa]
+      roles: [varios]
+    prioridad: alta
+
+  - id: basalto.autenticacion.inicio-de-sesion
+    titulo:
+      es: Inicio de sesión y recuperación
+      en: Login and account recovery
+    directriz:
+      es: >-
+        Limita los intentos de acceso, da el mismo error si falla el usuario o la clave y usa
+        enlaces de recuperación de un solo uso que venzan.
+      en: >-
+        Rate-limit login attempts, return the same error for a wrong user or password, and make
+        recovery links single-use and expiring.
+    cwe: [CWE-307, CWE-204, CWE-640]
+    owasp: ["A07:2025"]
+    asvs: [V6.3.1, V6.3.8, V6.4.1]
+    reglas: []
+    activa_si:
+      autenticacion: [propia]
+    prioridad: media

@@ -1,0 +1,160 @@
+descripcion: CWE cubiertos por lenguaje (ADR-0010, punto 8). La genera medicion/cubiertos.py desde las reglas; no se edita a mano.
+reglas_sha256:
+  10-inyeccion.yaml: a02bc7841e7c763d5e6082196bb1c522819eed34e73929c2cd336964e57e8649
+  20-archivos-red-cripto-pagos.yaml: 3f0dc5bea20107ecef615cf212debc1476231bd489df6b50fceb297c236416da
+  40-web-y-errores.yaml: 5fd3c87bde58d42f13c578c2980f80a06530dcb4eced17d635b46a68f60f5e59
+  50-plantillas.yaml: 53b4947901b0dfcfbe995ec1a8fc1b8acd8dc65bf7ebc61387884c711aef86a3
+cubiertos:
+  javascript:
+  - CWE-22
+  - CWE-78
+  - CWE-79
+  - CWE-89
+  - CWE-95
+  - CWE-209
+  - CWE-295
+  - CWE-327
+  - CWE-347
+  - CWE-472
+  - CWE-489
+  - CWE-502
+  - CWE-943
+  - CWE-1336
+  python:
+  - CWE-22
+  - CWE-78
+  - CWE-79
+  - CWE-89
+  - CWE-95
+  - CWE-209
+  - CWE-256
+  - CWE-295
+  - CWE-327
+  - CWE-347
+  - CWE-472
+  - CWE-489
+  - CWE-502
+  - CWE-943
+  - CWE-1336
+reglas_de_cada_cwe:
+  javascript:
+    CWE-22:
+    - basalto.javascript.ruta-de-la-peticion
+    CWE-78:
+    - basalto.javascript.shell-con-entrada
+    - basalto.javascript.shell-indirecto
+    CWE-79:
+    - basalto.javascript.xss-respuesta
+    CWE-89:
+    - basalto.javascript.sql-armado
+    CWE-95:
+    - basalto.javascript.eval-de-entrada
+    CWE-209:
+    - basalto.javascript.traza-en-respuesta
+    CWE-295:
+    - basalto.javascript.tls-sin-verificar
+    - basalto.javascript.tls-sin-verificar-en-proceso
+    CWE-327:
+    - basalto.javascript.cifrado-debil
+    CWE-347:
+    - basalto.javascript.jwt-sin-verificar
+    CWE-472:
+    - basalto.javascript.monto-de-la-peticion
+    CWE-489:
+    - basalto.javascript.depuracion-activa
+    CWE-502:
+    - basalto.javascript.deserializacion-insegura
+    CWE-943:
+    - basalto.javascript.nosql-where
+    CWE-1336:
+    - basalto.javascript.plantilla-de-texto
+  python:
+    CWE-22:
+    - basalto.python.ruta-de-la-peticion
+    CWE-78:
+    - basalto.python.shell-con-entrada
+    CWE-79:
+    - basalto.python.html-seguro-armado
+    - basalto.python.xss-respuesta
+    CWE-89:
+    - basalto.python.sql-armado
+    CWE-95:
+    - basalto.python.eval-de-entrada
+    CWE-209:
+    - basalto.python.traza-en-respuesta
+    CWE-256:
+    - basalto.python.contrasena-en-claro
+    CWE-295:
+    - basalto.python.cliente-tls-sin-verificar
+    - basalto.python.contexto-tls-sin-verificar
+    - basalto.python.tls-sin-verificar
+    CWE-327:
+    - basalto.python.cifrado-debil
+    - basalto.python.cifrado-debil-pycryptodome
+    CWE-347:
+    - basalto.python.jwt-sin-verificar
+    CWE-472:
+    - basalto.python.monto-de-la-peticion
+    CWE-489:
+    - basalto.python.depuracion-activa
+    - basalto.python.depuracion-django
+    CWE-502:
+    - basalto.python.deserializacion-insegura
+    CWE-943:
+    - basalto.python.nosql-where
+    CWE-1336:
+    - basalto.python.plantilla-de-texto
+aparte:
+  warning:
+    javascript:
+      CWE-328:
+      - basalto.javascript.hash-debil
+      CWE-338:
+      - basalto.javascript.aleatoriedad-insegura
+      CWE-352:
+      - basalto.javascript.cookie-samesite-none
+      - basalto.javascript.get-cambia-estado
+      CWE-916:
+      - basalto.javascript.hash-rapido-de-contrasena
+      CWE-942:
+      - basalto.javascript.cors-cabeceras
+      - basalto.javascript.cors-opciones
+      CWE-1339:
+      - basalto.javascript.monto-en-coma-flotante
+    plantillas:
+      CWE-79:
+      - basalto.plantillas.autoescape-apagado
+      - basalto.plantillas.ejs-sin-escapar
+      - basalto.plantillas.filtro-safe
+      - basalto.plantillas.handlebars-sin-escapar
+      - basalto.plantillas.pug-sin-escapar
+      - basalto.plantillas.vue-v-html
+    python:
+      CWE-328:
+      - basalto.python.hash-debil
+      CWE-338:
+      - basalto.python.aleatoriedad-insegura
+      CWE-352:
+      - basalto.python.csrf-desactivado
+      - basalto.python.get-cambia-estado
+      CWE-916:
+      - basalto.python.hash-rapido-de-contrasena
+      CWE-942:
+      - basalto.python.cors-django
+      - basalto.python.cors-flask
+      - basalto.python.cors-starlette
+      CWE-1339:
+      - basalto.python.monto-en-coma-flotante
+  parcial:
+    reglas:
+      javascript:
+        CWE-918:
+        - basalto.javascript.ssrf
+      python:
+        CWE-918:
+        - basalto.python.ssrf
+    motivo:
+      CWE-918: 'SSRF: el ADR-0010 la deja como regla parcial; ve solo algunas formas del CWE.'
+  gitleaks:
+    CWE-798: 'Secretos: gitleaks no ve una contraseña simple escrita en el código.'
+  sin_caso: {}

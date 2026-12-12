@@ -1,0 +1,150 @@
+umbrales:
+  dias_minimos: 7
+  largo_minimo_parecida: 5
+falsos_positivos:
+  pypi:
+    proyectos: 34
+    declaraciones: 2140
+    unicas: 583
+    populares: 513
+    errores: 0
+    bloquean: 10
+    por_regla:
+      sin-registro: 7
+      inexistente: 1
+      parecida: 2
+    casos:
+    - 'inexistente: 3.8'
+    - 'parecida: Record decord'
+    - 'parecida: Zope2 zope'
+    - 'sin-registro: Zope'
+    - 'sin-registro: blacken-docs'
+    - 'sin-registro: databricks-cli'
+    - 'sin-registro: git+https://github.com/celery/billiard.git'
+    - 'sin-registro: git+https://github.com/celery/kombu.git'
+    - 'sin-registro: git+https://github.com/celery/py-amqp.git'
+    - 'sin-registro: xblock-sdk'
+    fechas:
+    - '2026-11-03T02:02:46+00:00'
+    - '2026-11-03T02:07:33+00:00'
+  npm:
+    proyectos: 162
+    declaraciones: 4606
+    unicas: 1849
+    populares: 1285
+    errores: 0
+    bloquean: 23
+    por_regla:
+      parecida: 14
+      sin-registro: 9
+    casos:
+    - 'parecida: brake brace'
+    - 'parecida: clones clone'
+    - 'parecida: filed fined'
+    - 'parecida: grunt-jslint grunt-eslint'
+    - 'parecida: grunt-tslint grunt-eslint'
+    - 'parecida: msgpack5 msgpackr'
+    - 'parecida: opt-cli opn-cli'
+    - 'parecida: p-throttler p-throttle'
+    - 'parecida: parse parse5'
+    - 'parecida: react-axe react-ace'
+    - 'parecida: react-codemirror react-codemirror2'
+    - 'parecida: runmd runed'
+    - 'parecida: slash2 slash'
+    - 'parecida: taper tape'
+    - 'sin-registro: cidr-js'
+    - 'sin-registro: express-fileupload'
+    - 'sin-registro: highcharts-api-doc-gen'
+    - 'sin-registro: highcharts-assembler'
+    - 'sin-registro: http-node'
+    - 'sin-registro: jaguarjs-jsdoc'
+    - 'sin-registro: renderjson'
+    - 'sin-registro: sauce-connect'
+    - 'sin-registro: uap-ref-impl'
+    fechas:
+    - '2026-11-03T02:02:58+00:00'
+    - '2026-11-03T02:08:09+00:00'
+parecidas_en_maliciosos:
+  commit: 1442b356177e8c4590f73bf488308004ea86227f
+  pypi:
+    nombres: 11951
+    marcados: 1297
+    populares: 8
+    cortos: 143
+    ejemplos_populares:
+    - durabletask
+    - elementary-data
+    - guardrails-ai
+    - lightning
+    - litellm
+    - mistralai
+    - num2words
+    - telnyx
+    parecidos_a:
+      py-cord: 48
+      requests: 46
+      requests-toolbelt: 43
+      colorama: 42
+      websocket-client: 40
+      beautifulsoup: 38
+      python-binance: 38
+      discord-webhook: 37
+      pycodestyle: 32
+      prompt-toolkit: 32
+      scikit-learn: 30
+      pillow: 29
+      progressbar2: 29
+      simplejson: 28
+      tkcalendar: 27
+      matplotlib: 26
+      beautifulsoup4: 26
+      bitcoinlib: 26
+      freqtrade: 26
+      xlsxwriter: 26
+  npm:
+    nombres: 222638
+    marcados: 766
+    populares: 137
+    cortos: 406
+    ejemplos_populares:
+    - 666-tea
+    - '@antv/component'
+    - '@antv/coord'
+    - '@antv/data-set'
+    - '@antv/event-emitter'
+    - '@antv/g'
+    - '@antv/g-canvas'
+    - '@antv/g-math'
+    - '@antv/g2'
+    - '@antv/g6'
+    - '@antv/hierarchy'
+    - '@antv/matrix-util'
+    - '@antv/path-util'
+    - '@antv/scale'
+    - '@antv/util'
+    - '@asyncapi/avro-schema-parser'
+    - '@asyncapi/openapi-schema-parser'
+    - '@asyncapi/parser'
+    - '@asyncapi/protobuf-schema-parser'
+    - '@asyncapi/specs'
+    parecidos_a:
+      electron: 144
+      buffer-xor: 46
+      js-sha3: 24
+      request: 20
+      lodash: 14
+      '@angular/core': 13
+      commander: 11
+      async: 10
+      express: 10
+      chalk: 9
+      good-listener: 6
+      react: 6
+      bluebird: 5
+      fdir: 5
+      moment: 5
+      babel-loader: 4
+      bitcoin-ops: 4
+      bitcoinjs-lib: 4
+      bs58check: 4
+      debug: 4

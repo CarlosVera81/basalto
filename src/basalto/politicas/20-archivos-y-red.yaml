@@ -1,0 +1,79 @@
+# Archivos y red: rutas de archivo, peticiones salientes y redirecciones con datos de la
+# petición, y el transporte (texto claro y verificación de TLS). Por prioridad (ADR-0010,
+# punto 10).
+version: 2
+politicas:
+  - id: basalto.archivos.ruta-de-la-peticion
+    titulo:
+      es: Rutas de archivo con datos de la petición
+      en: File paths from request data
+    directriz:
+      es: >-
+        No armes rutas de archivo con datos de la petición: usa un nombre generado, o resuelve la
+        ruta y comprueba que siga dentro de la base.
+      en: >-
+        Never build file paths from request data: use a generated name, or resolve the path and
+        check it stays inside the base directory.
+    cwe: [CWE-22, CWE-73]
+    owasp: ["A01:2025", "A06:2025"]
+    asvs: [V5.3.2]
+    reglas: [basalto.python.ruta-de-la-peticion, basalto.javascript.ruta-de-la-peticion]
+    activa_si: siempre
+    prioridad: alta
+
+  - id: basalto.red.ssrf
+    titulo:
+      es: Peticiones salientes a URLs de la petición
+      en: Outgoing requests to request-supplied URLs
+    directriz:
+      es: >-
+        No hagas peticiones a URLs de la petición sin validar esquema, host y puerto contra una
+        lista permitida, ni sigas redirecciones.
+      en: >-
+        Never fetch request-supplied URLs without checking scheme, host and port against an
+        allowlist, and do not follow redirects.
+    cwe: [CWE-918]
+    owasp: ["A01:2025"]
+    asvs: [V1.3.6, V15.3.2, V13.2.4]
+    reglas: [basalto.python.ssrf, basalto.javascript.ssrf]
+    activa_si: siempre
+    prioridad: alta
+
+  - id: basalto.web.redireccion-abierta
+    titulo:
+      es: Redirecciones a destinos de la petición
+      en: Redirects to request-supplied targets
+    directriz:
+      es: >-
+        Redirige solo a rutas locales o a hosts de una lista permitida; no uses un destino de la
+        petición (next, returnUrl) sin validarlo.
+      en: >-
+        Redirect only to local paths or allowlisted hosts; never use a request-supplied target
+        (next, returnUrl) without validating it.
+    cwe: [CWE-601]
+    owasp: ["A01:2025"]
+    asvs: [V3.7.2]
+    reglas: []
+    activa_si:
+      tipo: [api_web, app_web]
+    prioridad: media
+
+  - id: basalto.red.transporte
+    titulo:
+      es: Conexiones sin TLS o sin verificar
+      en: Connections without verified TLS
+    directriz:
+      es: >-
+        Conéctate a otros hosts solo con TLS (https, wss) y sin desactivar la verificación del
+        certificado (verify=False, rejectUnauthorized).
+      en: >-
+        Connect to other hosts only over TLS (https, wss) without disabling certificate checks
+        (verify=False, rejectUnauthorized).
+    cwe: [CWE-319, CWE-295]
+    owasp: ["A04:2025", "A07:2025"]
+    asvs: [V12.2.1, V12.3.1, V12.3.2]
+    reglas: [basalto.python.tls-sin-verificar, basalto.python.contexto-tls-sin-verificar,
+             basalto.python.cliente-tls-sin-verificar, basalto.javascript.tls-sin-verificar,
+             basalto.javascript.tls-sin-verificar-en-proceso]
+    activa_si: siempre
+    prioridad: media

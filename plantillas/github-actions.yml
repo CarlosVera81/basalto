@@ -1,0 +1,53 @@
+# Plantilla opcional de basalto para GitHub Actions (ADR-0018). Cópiala a
+# .github/workflows/basalto.yml.
+#
+# El gate de basalto corre en los hooks de git de cada máquina, y `git -c core.hooksPath=...` los
+# desactiva. Esta CI es la última línea: analiza lo que llega a la rama principal contra una base
+# confiable, sin depender de lo instalado en la máquina de quien hizo el commit.
+#
+# Recomendado: exige la revisión de un humano para `.basalto/` con CODEOWNERS (por ejemplo, la
+# línea `/.basalto/ @tu-usuario`). Una excepción nueva no hace fallar esta CI: queda a la vista en
+# su salida y en el pull request, y la revisa el humano.
+
+name: basalto
+
+on:
+  pull_request:
+  push:
+    branches: [main]  # la rama principal del repositorio
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    env:
+      # Dónde basalto guarda Opengrep y gitleaks, que baja con versión y hash fijados.
+      BASALTO_CACHE: ${{ github.workspace }}/.cache-basalto
+      # Cómo se instala basalto: completa con la fuente que uses (una ruta, un repositorio git o
+      # un índice de paquetes), en el formato que acepta `uv tool install`.
+      BASALTO_FUENTE: ""
+    steps:
+      # En un pull_request, el checkout por omisión es el commit de merge de la rama con la base.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # basalto falla cerrado si la base no está en el historial
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/.cache-basalto
+          key: basalto-binarios-${{ runner.os }}
+      - name: Instalar basalto
+        run: |
+          if [ -z "$BASALTO_FUENTE" ]; then
+            echo "Completa BASALTO_FUENTE en la plantilla de basalto." >&2
+            exit 1
+          fi
+          uv tool install "$BASALTO_FUENTE"
+      - name: Gate de basalto
+        # Los valores del evento van por variables de entorno, no dentro de la orden.
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: basalto check --ci --base "$BASE"

@@ -1,0 +1,83 @@
+# Superficies que declara el perfil: pagos, subida y extracción de archivos, LLM y webhooks (con
+# la comparación de secretos en tiempo constante). Una política se activa si el perfil tiene
+# alguno de los valores listados en cualquiera de las claves de activa_si (ADR-0010, punto 4).
+version: 2
+politicas:
+  - id: basalto.superficie.pagos
+    titulo:
+      es: Montos, estado y concurrencia de los pagos
+      en: Payment amounts, status and concurrency
+    directriz:
+      es: >-
+        Calcula montos en el servidor desde el pedido, sin coma flotante; acepta pagos solo
+        confirmados por el proveedor y cambia saldos atómicamente.
+      en: >-
+        Compute amounts server-side from the order, without floats; mark payments paid only on
+        provider confirmation and update balances atomically.
+    cwe: [CWE-472, CWE-602, CWE-362, CWE-1339]
+    owasp: ["A06:2025"]
+    asvs: [V2.2.2, V2.3.1, V2.3.3, V2.3.4, V15.4.2]
+    reglas: [basalto.python.monto-de-la-peticion, basalto.javascript.monto-de-la-peticion,
+             basalto.python.monto-en-coma-flotante, basalto.javascript.monto-en-coma-flotante]
+    activa_si:
+      superficies: [pagos]
+      datos: [financieros]
+    prioridad: alta
+
+  - id: basalto.superficie.subida-archivos
+    titulo:
+      es: Subida y extracción de archivos
+      en: File uploads and extraction
+    directriz:
+      es: >-
+        Limita el tamaño, verifica el tipo por contenido, guarda con nombre generado fuera de la
+        raíz web y, al extraer, acota tamaño y no salgas del destino.
+      en: >-
+        Limit size, check type by content and store under a generated name outside the web root;
+        when extracting, cap size and stay in the target.
+    cwe: [CWE-434, CWE-22, CWE-770, CWE-409]
+    owasp: ["A06:2025", "A01:2025"]
+    asvs: [V5.2.1, V5.2.2, V5.3.1, V5.3.2, V5.3.3, V5.2.3]
+    reglas: []
+    activa_si:
+      superficies: [subida_archivos]
+    prioridad: media
+
+  - id: basalto.superficie.llm
+    titulo:
+      es: Entrada y salida de un LLM
+      en: LLM input and output
+    directriz:
+      es: >-
+        No pases salida de un LLM sin validar a eval, shell, SQL ni HTML, ni pongas texto del
+        usuario en el prompt de sistema o secretos en prompts.
+      en: >-
+        Never pass unvalidated LLM output to eval, shell, SQL or HTML; keep user text out of system
+        prompts and secrets out of all prompts.
+    cwe: [CWE-1427, CWE-94, CWE-79, CWE-77]
+    owasp: ["A05:2025"]
+    asvs: [V1.3.2, V1.2.1]
+    reglas: []
+    activa_si:
+      superficies: [llm]
+    prioridad: media
+
+  - id: basalto.superficie.webhooks
+    titulo:
+      es: Webhooks y comparación de secretos
+      en: Webhooks and secret comparison
+    directriz:
+      es: >-
+        Verifica la firma de cada webhook sobre el cuerpo crudo antes de procesarlo; compara
+        secretos en tiempo constante y rechaza eventos viejos.
+      en: >-
+        Verify each webhook's signature over the raw body before processing it; compare secrets in
+        constant time and reject stale events.
+    cwe: [CWE-347, CWE-208, CWE-345, CWE-294]
+    owasp: ["A04:2025", "A08:2025", "A07:2025"]
+    asvs: [V4.1.5, V11.2.4]
+    reglas: []
+    activa_si:
+      superficies: [webhooks]
+      autenticacion: [propia, externa]
+    prioridad: media

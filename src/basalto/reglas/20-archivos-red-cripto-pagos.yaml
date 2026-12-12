@@ -1,0 +1,1947 @@
+# Reglas de archivos, red, aleatoriedad, contraseñas, cifrado y hash, y pagos (ADR-0010, puntos 1,
+# 3 y 5; ADR-0013). Escritas
+# desde la definición de cada CWE, ASVS 5.0.0 y la documentación oficial de cada framework, no
+# desde consultas de CodeQL ni reglas de Semgrep (ADR-0010, punto 6). metadata.mensaje y
+# metadata.directriz son lo que el gate le devuelve al agente, en el idioma del registro
+# (ADR-0010, punto 9); message es el que exige Opengrep y basalto no lo usa. severity ERROR
+# bloquea y WARNING avisa (ADR-0010, punto 3).
+#
+# Taint desde la petición (punto 5): las fuentes son los datos del cliente según la documentación
+# de Flask, Django, FastAPI (Starlette), Express y el módulo http de Node. El gate no pasa
+# --taint-intrafile: el dato se sigue dentro de una función. Como el cargador no acepta alias de
+# YAML, cada regla repite sus fuentes.
+rules:
+  # ---------------------------------------------------------------------------------------------
+  # Rutas de archivo con datos de la petición (CWE-22)
+  # ---------------------------------------------------------------------------------------------
+  - id: basalto.python.ruta-de-la-peticion
+    languages: [python]
+    severity: ERROR
+    message: Ruta de archivo armada con datos de la petición.
+    metadata:
+      cwe: CWE-22
+      mensaje:
+        es: Ruta de archivo armada con datos de la petición.
+        en: File path built from request data.
+      directriz:
+        es: >-
+          Guarda con un nombre generado (uuid4) o deja solo el nombre con
+          os.path.basename/secure_filename; si necesitas subcarpetas, resuelve con
+          os.path.realpath y comprueba que la ruta empiece por la base antes de abrirla.
+        en: >-
+          Save under a generated name (uuid4) or keep only the file name with
+          os.path.basename/secure_filename; if you need subfolders, resolve with os.path.realpath
+          and check the path starts with the base before opening it.
+    mode: taint
+    # Agregar un valor a una lista o a un conjunto los contamina.
+    pattern-propagators:
+      - pattern: $L.append($X)
+        from: $X
+        to: $L
+      - pattern: $L.extend($X)
+        from: $X
+        to: $L
+      - pattern: $L.insert($I, $X)
+        from: $X
+        to: $L
+      - pattern: $L.add($X)
+        from: $X
+        to: $L
+    pattern-sources:
+      # Flask (request, con el texto de la URL: query_string, full_path, url), Django
+      # (HttpRequest, get_full_path()) y Starlette/FastAPI (Request).
+      - patterns:
+          - pattern-either:
+              - pattern: flask.request.$A
+              - pattern: request.$A
+              - pattern: req.$A
+              - pattern: self.request.$A
+          - metavariable-regex:
+              metavariable: $A
+              regex: ^(args|form|values|json|get_json|data|get_data|files|view_args|cookies|headers|GET|POST|FILES|COOKIES|body|query_params|path_params|query_string|full_path|url|get_full_path)$
+      # Recortar un texto no lo sanea, pero Opengrep 1.30.1 pierde el taint en x[:n]. Se recupera
+      # cuando lo recortado se asignó directamente desde la petición.
+      - patterns:
+          - pattern-either:
+              - pattern: $X[$I:$F]
+              - pattern: $X[:$F]
+              - pattern: $X[$I:]
+          - pattern-either:
+              - pattern-inside: |
+                  $X = request.$A
+                  ...
+              - pattern-inside: |
+                  $X = request.$A.$M(...)
+                  ...
+              - pattern-inside: |
+                  $X = request.$A[$K]
+                  ...
+              - pattern-inside: |
+                  $X = request.$A(...)
+                  ...
+          - metavariable-regex:
+              metavariable: $A
+              regex: ^(args|form|values|json|get_json|data|get_data|files|view_args|cookies|headers|GET|POST|FILES|COOKIES|body|query_params|path_params|query_string|full_path|url|get_full_path)$
+      - patterns:
+          - pattern: $X.$A
+          - metavariable-regex:
+              metavariable: $A
+              regex: ^(GET|POST|FILES|COOKIES|query_params|path_params|view_args)$
+      # Parámetros de una función de ruta de Flask o FastAPI sin tipo (en Flask, salvo rutas con
+      # solo conversores numéricos).
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  @$APP.$M($RUTA, ...)
+                  def $F(..., $P, ...):
+                    ...
+              - pattern-inside: |
+                  @$APP.$M($RUTA, ...)
+                  async def $F(..., $P, ...):
+                    ...
+          - metavariable-regex:
+              metavariable: $M
+              regex: ^(route|get|post|put|patch|delete|api_route)$
+          - metavariable-regex:
+              metavariable: $APP
+              regex: ^(?!(mock|unittest\.mock)$)
+          - metavariable-regex:
+              metavariable: $RUTA
+              regex: ^(?!["'][^<]*(<(int|float|uuid):\w+>[^<]*)+["']$)
+          - pattern-not-inside: |
+              def $F(..., $P: $T, ...):
+                ...
+          - pattern-not-inside: |
+              async def $F(..., $P: $T, ...):
+                ...
+          - pattern-not-inside: |
+              def $F(..., $P=Depends(...), ...):
+                ...
+          - pattern-not-inside: |
+              async def $F(..., $P=Depends(...), ...):
+                ...
+          - focus-metavariable: $P
+      # Parámetros con tipo de una función de ruta de FastAPI: los de tipo numérico, fecha, los
+      # objetos del framework y las dependencias (Depends, Security) no los elige el cliente como
+      # texto.
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  @$APP.$M($RUTA, ...)
+                  def $F(..., $P: $T, ...):
+                    ...
+              - pattern-inside: |
+                  @$APP.$M($RUTA, ...)
+                  async def $F(..., $P: $T, ...):
+                    ...
+          - metavariable-regex:
+              metavariable: $M
+              regex: ^(route|get|post|put|patch|delete|api_route)$
+          - metavariable-regex:
+              metavariable: $T
+              regex: ^(?!(Optional\[)?(int|float|bool|complex|Decimal|decimal\.Decimal|UUID|uuid\.UUID|date|datetime|time|timedelta|datetime\.\w+|Request|Response|WebSocket|BackgroundTasks|HTTPConnection|SecurityScopes|Session|AsyncSession|fastapi\.Request|starlette\.requests\.Request)\]?(\s*\|\s*None)?$)(?!Annotated\[\s*(Optional\[)?(int|float|bool|Decimal|UUID|date|datetime)\b)(?!.*\b(Depends|Security)\()(?!\w*Deps?$)
+          - pattern-not-inside: |
+              def $F(..., $P: $T = Depends(...), ...):
+                ...
+          - pattern-not-inside: |
+              async def $F(..., $P: $T = Depends(...), ...):
+                ...
+          - pattern-not-inside: |
+              def $F(..., $P: $T = Security(...), ...):
+                ...
+          - pattern-not-inside: |
+              async def $F(..., $P: $T = Security(...), ...):
+                ...
+          - focus-metavariable: $P
+      # Parámetros de ruta de una vista de Django: los que siguen a request.
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  def $V(request, ..., $P, ...):
+                    ...
+              - pattern-inside: |
+                  async def $V(request, ..., $P, ...):
+                    ...
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          def $V(self, request, ..., $P, ...):
+                            ...
+                      - pattern-inside: |
+                          async def $V(self, request, ..., $P, ...):
+                            ...
+                  - metavariable-regex:
+                      metavariable: $V
+                      regex: ^(get|post|put|patch|delete)$
+          - metavariable-regex:
+              metavariable: $V
+              regex: ^(?!test_)
+          - pattern-not-inside: |
+              @$D.$N(...)
+              def $V(...):
+                ...
+          - pattern-not-inside: |
+              @$D.$N(...)
+              async def $V(...):
+                ...
+          - pattern-not-inside: |
+              @pytest.fixture
+              def $V(...):
+                ...
+          - pattern-not-inside: |
+              @pytest.fixture(...)
+              def $V(...):
+                ...
+          - focus-metavariable: $P
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: open($X, ...)
+              - pattern: io.open($X, ...)
+              - pattern: codecs.open($X, ...)
+              - pattern: os.open($X, ...)
+              - pattern: aiofiles.open($X, ...)
+              - pattern: os.remove($X, ...)
+              - pattern: os.unlink($X, ...)
+              - pattern: os.rmdir($X, ...)
+              - pattern: os.removedirs($X, ...)
+              - pattern: os.rename($X, ...)
+              - pattern: os.rename($O, $X, ...)
+              - pattern: os.replace($X, ...)
+              - pattern: os.replace($O, $X, ...)
+              - patterns:
+                  - pattern-either:
+                      - pattern: shutil.$SH($X, ...)
+                      - pattern: shutil.$SH($O, $X, ...)
+                  - metavariable-regex:
+                      metavariable: $SH
+                      regex: ^(copy|copy2|copyfile|copytree|move|rmtree)$
+              - pattern: flask.send_file($X, ...)
+              - pattern: flask.send_file(..., path_or_file=$X, ...)
+              # send_from_directory valida el segundo argumento con safe_join; el primero, la
+              # carpeta, nunca puede venir del cliente (documentación de Werkzeug).
+              - pattern: flask.send_from_directory($X, ...)
+              - pattern: werkzeug.utils.send_from_directory($X, ...)
+              - pattern: fastapi.responses.FileResponse($X, ...)
+              - pattern: fastapi.responses.FileResponse(..., path=$X, ...)
+              - pattern: starlette.responses.FileResponse($X, ...)
+              - pattern: starlette.responses.FileResponse(..., path=$X, ...)
+              # pathlib.Path: métodos que leen, escriben o borran sobre la ruta.
+              - patterns:
+                  - pattern: $X.$PM(...)
+                  - metavariable-regex:
+                      metavariable: $PM
+                      regex: ^(read_text|read_bytes|write_text|write_bytes|unlink|rmdir|touch|symlink_to|hardlink_to)$
+              - pattern: $X.open()
+              - patterns:
+                  - pattern: $X.open($MODO, ...)
+                  - metavariable-regex:
+                      metavariable: $MODO
+                      regex: ^["'][rwaxbt+]{1,3}["']$
+              - pattern: $X.open(mode=$MODO, ...)
+              # FileStorage.save de Werkzeug: el destino de un archivo subido.
+              - patterns:
+                  - pattern-either:
+                      - pattern: flask.request.files[$K].save($X, ...)
+                      - pattern: flask.request.files.get(...).save($X, ...)
+                      - patterns:
+                          - pattern-either:
+                              - pattern-inside: |
+                                  $FS = flask.request.files[$K]
+                                  ...
+                              - pattern-inside: |
+                                  $FS = flask.request.files.get(...)
+                                  ...
+                              - pattern-inside: |
+                                  for $FS in flask.request.files.getlist(...):
+                                    ...
+                          - pattern: $FS.save($X, ...)
+          - focus-metavariable: $X
+    pattern-sanitizers:
+      - pattern: os.path.basename(...)
+      - pattern: werkzeug.utils.secure_filename(...)
+      - pattern: werkzeug.security.safe_join(...)
+      - pattern: werkzeug.utils.safe_join(...)
+      - pattern: django.utils._os.safe_join(...)
+      - pattern: pathlib.Path(...).name
+      - pattern: pathlib.PurePath(...).name
+      - pattern: int(...)
+      - pattern: uuid.UUID(...)
+      # Django ya deja solo el nombre de un archivo subido (UploadedFile.name usa basename).
+      - pattern: $R.FILES[$K].name
+      - pattern: $R.FILES.get(...).name
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  $UF = $R.FILES[$K]
+                  ...
+              - pattern-inside: |
+                  $UF = $R.FILES.get(...)
+                  ...
+              - pattern-inside: |
+                  for $UF in $R.FILES.getlist(...):
+                    ...
+          - pattern: $UF.name
+      # Comprobación de prefijo tras resolver la ruta: lo que sigue a la comprobación queda limpio.
+      - by-side-effect: true
+        patterns:
+          - pattern-either:
+              - pattern: os.path.realpath($X).startswith(...)
+              - pattern: os.path.abspath($X).startswith(...)
+              - pattern: os.path.normpath($X).startswith(...)
+              - pattern: pathlib.Path($X).resolve().is_relative_to(...)
+              - pattern: pathlib.Path($X).resolve().relative_to(...)
+              - pattern: $X.resolve().is_relative_to(...)
+              - pattern: $X.resolve().relative_to(...)
+          - focus-metavariable: $X
+      - by-side-effect: true
+        patterns:
+          - pattern-either:
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          $X = os.path.realpath(...)
+                          ...
+                      - pattern-inside: |
+                          $X = os.path.abspath(...)
+                          ...
+                      - pattern-inside: |
+                          $X = os.path.normpath(...)
+                          ...
+                  - pattern: $X.startswith(...)
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          $X = $Y.resolve()
+                          ...
+                      - pattern-inside: |
+                          $X = ($Y).resolve()
+                          ...
+                  - pattern-either:
+                      - pattern: $X.is_relative_to(...)
+                      - pattern: $X.relative_to(...)
+          - focus-metavariable: $X
+
+  - id: basalto.javascript.ruta-de-la-peticion
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Ruta de archivo armada con datos de la petición.
+    metadata:
+      cwe: CWE-22
+      mensaje:
+        es: Ruta de archivo armada con datos de la petición.
+        en: File path built from request data.
+      directriz:
+        es: >-
+          Usa un nombre generado (crypto.randomUUID()) o deja solo el nombre con path.basename;
+          para servir archivos, res.sendFile(nombre, { root: BASE }); si armas la ruta, resuélvela
+          con path.resolve y comprueba que empiece por la base.
+        en: >-
+          Use a generated name (crypto.randomUUID()) or keep only the file name with
+          path.basename; to serve files, res.sendFile(name, { root: BASE }); if you build the path,
+          resolve it with path.resolve and check it starts with the base.
+    mode: taint
+    pattern-sources:
+      # Express (req.query, body, params, headers, cookies, files/file de multer) y http de Node
+      # (req.url, sin parsear o con new URL o url.parse).
+      - patterns:
+          - pattern-either:
+              - pattern: req.$A
+              - pattern: request.$A
+          - metavariable-regex:
+              metavariable: $A
+              regex: ^(query|body|params|headers|cookies|signedCookies|files|file|url|originalUrl|path)$
+    pattern-sinks:
+      # fs y fs/promises: el primer argumento (y el destino de copiar o renombrar). El módulo se
+      # reconoce por el nombre con que se usa (fs, fsp, fsPromises, fse, fs.promises,
+      # require("fs")), no por una región desde el require hasta el final del archivo, que
+      # encarecía la regla. Una función de fs importada sola (const { readFileSync } =
+      # require("fs")) se reconoce por su nombre, salvo los que chocan con otras APIs (open, rm,
+      # cp, rename, truncate).
+      - patterns:
+          - pattern-either:
+              - patterns:
+                  - pattern: $FS.$F($X, ...)
+                  - metavariable-regex:
+                      metavariable: $FS
+                      regex: ^(fs|fsp|fsPromises|fse|fsExtra|fs\.promises|require\(["'`](node:)?fs(/promises)?["'`]\)(\.promises)?)$
+                  - metavariable-regex:
+                      metavariable: $F
+                      regex: ^(readFile|readFileSync|createReadStream|createWriteStream|writeFile|writeFileSync|appendFile|appendFileSync|open|openSync|unlink|unlinkSync|rm|rmSync|rmdir|rmdirSync|copyFile|copyFileSync|cp|cpSync|rename|renameSync|truncate|truncateSync|readdir|readdirSync|opendir|opendirSync)$
+              - patterns:
+                  - pattern: $F($X, ...)
+                  - metavariable-regex:
+                      metavariable: $F
+                      regex: ^(readFile|readFileSync|createReadStream|createWriteStream|writeFile|writeFileSync|appendFile|appendFileSync|openSync|unlink|unlinkSync|rmSync|rmdir|rmdirSync|copyFile|copyFileSync|cpSync|renameSync|truncateSync|readdirSync|opendirSync)$
+          - focus-metavariable: $X
+      - patterns:
+          - pattern: $FS.$F($O, $X, ...)
+          - metavariable-regex:
+              metavariable: $FS
+              regex: ^(fs|fsp|fsPromises|fse|fsExtra|fs\.promises|require\(["'`](node:)?fs(/promises)?["'`]\)(\.promises)?)$
+          - metavariable-regex:
+              metavariable: $F
+              regex: ^(copyFile|copyFileSync|cp|cpSync|rename|renameSync|symlink|symlinkSync|link|linkSync)$
+          - focus-metavariable: $X
+      # res.sendFile y res.download sin la opción root: sin root, Express no acota la ruta.
+      - patterns:
+          - pattern-either:
+              - pattern: $RES.sendFile($X, ...)
+              - patterns:
+                  - pattern: $RES.download($X, ...)
+                  - metavariable-regex:
+                      metavariable: $RES
+                      regex: ^(res|response)$
+          - pattern-not: '$RES.sendFile($X, {..., root: $ROOT, ...}, ...)'
+          - pattern-not: '$RES.download($X, {..., root: $ROOT, ...}, ...)'
+          - pattern-not: '$RES.download($X, $NOMBRE, {..., root: $ROOT, ...}, ...)'
+          - focus-metavariable: $X
+    pattern-sanitizers:
+      - pattern: path.basename(...)
+      - pattern: require("path").basename(...)
+      - pattern: parseInt(...)
+      - pattern: Number(...)
+      # Comprobación de prefijo tras resolver o normalizar la ruta. X.indexOf(p) === 0 es la misma
+      # comprobación que X.startsWith(p); indexOf(p) > -1 no, porque solo dice que p aparece.
+      - by-side-effect: true
+        patterns:
+          - pattern-either:
+              - pattern: path.resolve(..., $X).startsWith(...)
+              - pattern: path.join(..., $X).startsWith(...)
+              - pattern: path.normalize($X).startsWith(...)
+          - focus-metavariable: $X
+      - by-side-effect: true
+        patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  $X = path.resolve(...)
+                  ...
+              - pattern-inside: |
+                  $X = path.join(...)
+                  ...
+              - pattern-inside: |
+                  $X = path.normalize(...)
+                  ...
+          - pattern-either:
+              - pattern: $X.startsWith(...)
+              - pattern: $X.indexOf(...) === 0
+              - pattern: $X.indexOf(...) !== 0
+              - pattern: $X.indexOf(...) == 0
+              - pattern: $X.indexOf(...) != 0
+          - focus-metavariable: $X
+      # La misma comprobación hecha sobre otra variable que guarda la ruta resuelta de X.
+      - by-side-effect: true
+        patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  $R = path.resolve(..., $X);
+                  ...
+                  if ($COND) $CUERPO
+              - pattern-inside: |
+                  $R = path.normalize($X);
+                  ...
+                  if ($COND) $CUERPO
+          - metavariable-pattern:
+              metavariable: $COND
+              pattern-either:
+                - pattern: <... $R.startsWith(...) ...>
+                - pattern: <... $R.indexOf(...) === 0 ...>
+                - pattern: <... $R.indexOf(...) !== 0 ...>
+                - pattern: <... $R.indexOf(...) == 0 ...>
+                - pattern: <... $R.indexOf(...) != 0 ...>
+          - pattern-either:
+              - pattern: path.resolve(..., $X)
+              - pattern: path.normalize($X)
+          - focus-metavariable: $X
+      # path.relative(base, X) empieza con ".." cuando X queda fuera de base (documentación de
+      # path de Node): comprobarlo deja limpia X.
+      - by-side-effect: true
+        patterns:
+          - pattern-either:
+              - patterns:
+                  - pattern: path.relative($BASE, $X).startsWith($P)
+                  - metavariable-regex:
+                      metavariable: $P
+                      regex: ^["'`]\.\.
+              - patterns:
+                  - pattern-inside: |
+                      $R = path.relative($BASE, $X);
+                      ...
+                      if (<... $R.startsWith($P) ...>) $CUERPO
+                  - pattern: path.relative($BASE, $X)
+                  - metavariable-regex:
+                      metavariable: $P
+                      regex: ^["'`]\.\.
+          - focus-metavariable: $X
+
+  # ---------------------------------------------------------------------------------------------
+  # Peticiones salientes a URLs de la petición (CWE-918)
+  # ---------------------------------------------------------------------------------------------
+  # Una URL con esquema y host fijos en el texto (f"https://api.ejemplo.com/{x}", o una constante
+  # en mayúsculas seguida de "/") no deja elegir el host: no se marca. Tampoco una ruta relativa
+  # que empieza con "/" y un carácter fijo, para un cliente con base_url.
+  - id: basalto.python.ssrf
+    languages: [python]
+    severity: ERROR
+    message: Petición saliente a una URL de la petición.
+    metadata:
+      cwe: CWE-918
+      mensaje:
+        es: Petición saliente a una URL que viene de la petición.
+        en: Outgoing request to a URL that comes from the request.
+      directriz:
+        es: >-
+          Fija esquema y host en el código y pon solo el identificador en la ruta
+          (f"https://api.ejemplo.com/items/{id}"); si el destino lo elige el usuario, compara
+          urlparse(url).hostname contra una lista permitida antes de la petición.
+        en: >-
+          Fix the scheme and host in code and put only the identifier in the path
+          (f"https://api.example.com/items/{id}"); if the user picks the target, check
+          urlparse(url).hostname against an allowlist before the request.
+    mode: taint
+    pattern-sources:
+      # Flask (request), Django (HttpRequest) y Starlette/FastAPI (Request).
+      - patterns:
+          - pattern-either:
+              - pattern: flask.request.$A
+              - pattern: request.$A
+              - pattern: req.$A
+              - pattern: self.request.$A
+          - metavariable-regex:
+              metavariable: $A
+              regex: ^(args|form|values|json|get_json|data|get_data|files|view_args|cookies|headers|GET|POST|FILES|COOKIES|body|query_params|path_params)$
+      - patterns:
+          - pattern: $X.$A
+          - metavariable-regex:
+              metavariable: $A
+              regex: ^(GET|POST|FILES|COOKIES|query_params|path_params|view_args)$
+      # Parámetros de una función de ruta de Flask o FastAPI sin tipo (en Flask, salvo rutas con
+      # solo conversores numéricos).
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  @$APP.$M($RUTA, ...)
+                  def $F(..., $P, ...):
+                    ...
+              - pattern-inside: |
+                  @$APP.$M($RUTA, ...)
+                  async def $F(..., $P, ...):
+                    ...
+          - metavariable-regex:
+              metavariable: $M
+              regex: ^(route|get|post|put|patch|delete|api_route)$
+          - metavariable-regex:
+              metavariable: $APP
+              regex: ^(?!(mock|unittest\.mock)$)
+          - metavariable-regex:
+              metavariable: $RUTA
+              regex: ^(?!["'][^<]*(<(int|float|uuid):\w+>[^<]*)+["']$)
+          - pattern-not-inside: |
+              def $F(..., $P: $T, ...):
+                ...
+          - pattern-not-inside: |
+              async def $F(..., $P: $T, ...):
+                ...
+          - pattern-not-inside: |
+              def $F(..., $P=Depends(...), ...):
+                ...
+          - pattern-not-inside: |
+              async def $F(..., $P=Depends(...), ...):
+                ...
+          - focus-metavariable: $P
+      # Parámetros con tipo de una función de ruta de FastAPI: los de tipo numérico, fecha, los
+      # objetos del framework y las dependencias (Depends, Security) no los elige el cliente como
+      # texto.
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  @$APP.$M($RUTA, ...)
+                  def $F(..., $P: $T, ...):
+                    ...
+              - pattern-inside: |
+                  @$APP.$M($RUTA, ...)
+                  async def $F(..., $P: $T, ...):
+                    ...
+          - metavariable-regex:
+              metavariable: $M
+              regex: ^(route|get|post|put|patch|delete|api_route)$
+          - metavariable-regex:
+              metavariable: $T
+              regex: ^(?!(Optional\[)?(int|float|bool|complex|Decimal|decimal\.Decimal|UUID|uuid\.UUID|date|datetime|time|timedelta|datetime\.\w+|Request|Response|WebSocket|BackgroundTasks|HTTPConnection|SecurityScopes|Session|AsyncSession|fastapi\.Request|starlette\.requests\.Request)\]?(\s*\|\s*None)?$)(?!Annotated\[\s*(Optional\[)?(int|float|bool|Decimal|UUID|date|datetime)\b)(?!.*\b(Depends|Security)\()(?!\w*Deps?$)
+          - pattern-not-inside: |
+              def $F(..., $P: $T = Depends(...), ...):
+                ...
+          - pattern-not-inside: |
+              async def $F(..., $P: $T = Depends(...), ...):
+                ...
+          - pattern-not-inside: |
+              def $F(..., $P: $T = Security(...), ...):
+                ...
+          - pattern-not-inside: |
+              async def $F(..., $P: $T = Security(...), ...):
+                ...
+          - focus-metavariable: $P
+      # Parámetros de ruta de una vista de Django: los que siguen a request.
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  def $V(request, ..., $P, ...):
+                    ...
+              - pattern-inside: |
+                  async def $V(request, ..., $P, ...):
+                    ...
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          def $V(self, request, ..., $P, ...):
+                            ...
+                      - pattern-inside: |
+                          async def $V(self, request, ..., $P, ...):
+                            ...
+                  - metavariable-regex:
+                      metavariable: $V
+                      regex: ^(get|post|put|patch|delete)$
+          - metavariable-regex:
+              metavariable: $V
+              regex: ^(?!test_)
+          - pattern-not-inside: |
+              @$D.$N(...)
+              def $V(...):
+                ...
+          - pattern-not-inside: |
+              @$D.$N(...)
+              async def $V(...):
+                ...
+          - pattern-not-inside: |
+              @pytest.fixture
+              def $V(...):
+                ...
+          - pattern-not-inside: |
+              @pytest.fixture(...)
+              def $V(...):
+                ...
+          - focus-metavariable: $P
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: requests.$M(...)
+              - pattern: httpx.$M(...)
+              - pattern: urllib3.$M(...)
+              - pattern: requests.Session(...).$M(...)
+              - pattern: httpx.Client(...).$M(...)
+              - pattern: httpx.AsyncClient(...).$M(...)
+              - pattern: aiohttp.ClientSession(...).$M(...)
+              - pattern: urllib3.PoolManager(...).$M(...)
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          $C = requests.Session(...)
+                          ...
+                      - pattern-inside: |
+                          with requests.Session(...) as $C:
+                            ...
+                      - pattern-inside: |
+                          $C = httpx.Client(...)
+                          ...
+                      - pattern-inside: |
+                          with httpx.Client(...) as $C:
+                            ...
+                      - pattern-inside: |
+                          $C = httpx.AsyncClient(...)
+                          ...
+                      - pattern-inside: |
+                          async with httpx.AsyncClient(...) as $C:
+                            ...
+                      - pattern-inside: |
+                          $C = aiohttp.ClientSession(...)
+                          ...
+                      - pattern-inside: |
+                          async with aiohttp.ClientSession(...) as $C:
+                            ...
+                      - pattern-inside: |
+                          $C = urllib3.PoolManager(...)
+                          ...
+                  - pattern: $C.$M(...)
+          - pattern-either:
+              - patterns:
+                  - pattern: $O.$M($X, ...)
+                  - metavariable-regex:
+                      metavariable: $M
+                      regex: ^(get|post|put|patch|delete|head|options)$
+              - patterns:
+                  - pattern: $O.$M($MET, $X, ...)
+                  - metavariable-regex:
+                      metavariable: $M
+                      regex: ^(request|stream)$
+              - patterns:
+                  - pattern: $O.$M(..., url=$X, ...)
+                  - metavariable-regex:
+                      metavariable: $M
+                      regex: ^(get|post|put|patch|delete|head|options|request|stream)$
+          - focus-metavariable: $X
+      - patterns:
+          - pattern-either:
+              - pattern: urllib.request.urlopen($X, ...)
+              - pattern: urllib.request.urlopen(..., url=$X, ...)
+          - focus-metavariable: $X
+    pattern-sanitizers:
+      # URL con esquema y host fijos, o ruta relativa: lo variable no cambia el host.
+      - patterns:
+          - pattern: $S
+          - metavariable-regex:
+              metavariable: $S
+              regex: ^(([rRbBuU]?[fF][rR]?|[rR][fF])?["']https?://[^/"'{}\s@?#\\]+/|([rRbBuU]?[fF][rR]?|[rR][fF])?["']/[^/"'{}\\]|[fF]["']\{(settings\.)?[A-Z][A-Z0-9_]*\}/|(settings\.)?[A-Z][A-Z0-9_]*\s*\+\s*[fF]?["']/)
+      # El host de la URL se compara con una lista permitida: lo que sigue queda limpio. Con una
+      # variable intermedia, la URL queda limpia desde que se parsea si después un if compara el
+      # host.
+      - by-side-effect: true
+        patterns:
+          - pattern-either:
+              - pattern: urllib.parse.urlparse($X).$AT in $L
+              - pattern: urllib.parse.urlparse($X).$AT not in $L
+              - pattern: urllib.parse.urlsplit($X).$AT in $L
+              - pattern: urllib.parse.urlsplit($X).$AT not in $L
+          - metavariable-regex:
+              metavariable: $AT
+              regex: ^(hostname|netloc)$
+          - focus-metavariable: $X
+      - by-side-effect: true
+        patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  $P = urllib.parse.urlparse($X)
+                  ...
+                  if <... $P.$AT in $L ...>:
+                    ...
+              - pattern-inside: |
+                  $P = urllib.parse.urlparse($X)
+                  ...
+                  if <... $P.$AT not in $L ...>:
+                    ...
+              - pattern-inside: |
+                  $P = urllib.parse.urlsplit($X)
+                  ...
+                  if <... $P.$AT in $L ...>:
+                    ...
+              - pattern-inside: |
+                  $P = urllib.parse.urlsplit($X)
+                  ...
+                  if <... $P.$AT not in $L ...>:
+                    ...
+              - pattern-inside: |
+                  $P = urllib.parse.urlparse($X).$AT
+                  ...
+                  if <... $P in $L ...>:
+                    ...
+              - pattern-inside: |
+                  $P = urllib.parse.urlparse($X).$AT
+                  ...
+                  if <... $P not in $L ...>:
+                    ...
+              - pattern-inside: |
+                  $P = urllib.parse.urlsplit($X).$AT
+                  ...
+                  if <... $P in $L ...>:
+                    ...
+              - pattern-inside: |
+                  $P = urllib.parse.urlsplit($X).$AT
+                  ...
+                  if <... $P not in $L ...>:
+                    ...
+          - pattern-either:
+              - pattern: urllib.parse.urlparse($X)
+              - pattern: urllib.parse.urlsplit($X)
+          - metavariable-regex:
+              metavariable: $AT
+              regex: ^(hostname|netloc)$
+          - focus-metavariable: $X
+      # La URL entera está en una lista permitida constante.
+      - by-side-effect: true
+        patterns:
+          - pattern-either:
+              - pattern: $X in $L
+              - pattern: $X not in $L
+          - metavariable-regex:
+              metavariable: $L
+              regex: ^(settings\.)?[A-Z][A-Z0-9_]*$
+          - metavariable-regex:
+              metavariable: $X
+              regex: ^[A-Za-z_][A-Za-z0-9_.]*$
+          - focus-metavariable: $X
+
+  - id: basalto.javascript.ssrf
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Petición saliente a una URL de la petición.
+    metadata:
+      cwe: CWE-918
+      mensaje:
+        es: Petición saliente a una URL que viene de la petición.
+        en: Outgoing request to a URL that comes from the request.
+      directriz:
+        es: >-
+          Fija esquema y host en el código y pon solo el identificador en la ruta
+          (`https://api.ejemplo.com/items/${id}`); si el destino lo elige el usuario, compara
+          new URL(url).hostname contra una lista permitida antes de la petición.
+        en: >-
+          Fix the scheme and host in code and put only the identifier in the path
+          (`https://api.example.com/items/${id}`); if the user picks the target, check
+          new URL(url).hostname against an allowlist before the request.
+    mode: taint
+    pattern-sources:
+      # Express (req.query, body, params, headers, cookies, files/file de multer) y http de Node
+      # (req.url, sin parsear o con new URL o url.parse).
+      - patterns:
+          - pattern-either:
+              - pattern: req.$A
+              - pattern: request.$A
+          - metavariable-regex:
+              metavariable: $A
+              regex: ^(query|body|params|headers|cookies|signedCookies|files|file|url|originalUrl|path)$
+    pattern-sinks:
+      # La URL como primer argumento.
+      - patterns:
+          - pattern-either:
+              - pattern: fetch($X, ...)
+              - pattern: axios($X, ...)
+              - pattern: got($X, ...)
+              - patterns:
+                  - pattern-either:
+                      - pattern: axios.$M($X, ...)
+                      - pattern: got.$M($X, ...)
+                      - pattern: http.$M($X, ...)
+                      - pattern: https.$M($X, ...)
+                      - patterns:
+                          - pattern-either:
+                              - pattern-inside: |
+                                  $I = axios.create(...)
+                                  ...
+                              - pattern-inside: |
+                                  $I = got.extend(...)
+                                  ...
+                          - pattern: $I.$M($X, ...)
+                  - metavariable-regex:
+                      metavariable: $M
+                      regex: ^(get|post|put|patch|delete|head|options|request|stream)$
+          - pattern-not: '$F({...}, ...)'
+          - pattern-not: '$O.$F({...}, ...)'
+          - focus-metavariable: $X
+      # La URL o el host dentro de un objeto de opciones.
+      - patterns:
+          - pattern-either:
+              - pattern-inside: axios(...)
+              - pattern-inside: axios.request(...)
+              - pattern-inside: axios.create(...)
+              - pattern-inside: got(...)
+              - pattern-inside: http.request(...)
+              - pattern-inside: http.get(...)
+              - pattern-inside: https.request(...)
+              - pattern-inside: https.get(...)
+          - pattern-either:
+              - pattern: '{..., url: $X, ...}'
+              - pattern: '{..., baseURL: $X, ...}'
+              - pattern: '{..., host: $X, ...}'
+              - pattern: '{..., hostname: $X, ...}'
+          - focus-metavariable: $X
+    pattern-sanitizers:
+      # URL con esquema y host fijos, o ruta relativa: lo variable no cambia el host.
+      - patterns:
+          - pattern: $S
+          - metavariable-regex:
+              metavariable: $S
+              regex: ^([`"']https?://[^/`"'$\s@?#{}\\]+/|[`"']/[^/`"'$\\]|`\$\{(process\.env\.)?[A-Z][A-Z0-9_]*\}/|(process\.env\.)?[A-Z][A-Z0-9_]*\s*\+\s*[`"']/)
+      # El host de la URL se compara con una lista permitida: lo que sigue queda limpio. Con una
+      # variable intermedia, la URL queda limpia desde que se parsea si después un if compara el
+      # host.
+      - by-side-effect: true
+        patterns:
+          - pattern-either:
+              - pattern: $L.includes(new URL($X, ...).$AT)
+              - pattern: $L.has(new URL($X, ...).$AT)
+          - metavariable-regex:
+              metavariable: $AT
+              regex: ^(hostname|host|origin)$
+          - focus-metavariable: $X
+      - by-side-effect: true
+        patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  $U = new URL($X, ...);
+                  ...
+                  if (<... $L.includes($U.$AT) ...>) $BODY
+              - pattern-inside: |
+                  $U = new URL($X, ...);
+                  ...
+                  if (<... $L.has($U.$AT) ...>) $BODY
+          - pattern: new URL($X, ...)
+          - metavariable-regex:
+              metavariable: $AT
+              regex: ^(hostname|host|origin)$
+          - focus-metavariable: $X
+      # La URL entera está en una lista permitida constante.
+      - by-side-effect: true
+        patterns:
+          - pattern-either:
+              - pattern: $L.includes($X)
+              - pattern: $L.has($X)
+          - metavariable-regex:
+              metavariable: $L
+              regex: ^[A-Z][A-Z0-9_]*$
+          - metavariable-regex:
+              metavariable: $X
+              regex: ^[A-Za-z_$][A-Za-z0-9_$.]*$
+          - focus-metavariable: $X
+
+  # ---------------------------------------------------------------------------------------------
+  # Aleatoriedad en valores secretos (CWE-338). Heurística por nombre (ADR-0010, punto 3): avisa.
+  # ---------------------------------------------------------------------------------------------
+  # Sigue el resultado de random (o uuid1) hasta un nombre que sugiere un secreto (token, secret,
+  # password, otp, nonce, salt, key, clave, código, session, reset, csrf, pin): una variable, un
+  # atributo, una clave de diccionario, un argumento con nombre o lo que devuelve una función con
+  # ese nombre. Un nombre con un calificativo que no es secreto (largo, tiempo, índice, estado,
+  # código postal o de país) no cuenta: token_length, status_code. «key» sola tampoco, porque
+  # suele ser la clave de un diccionario.
+  - id: basalto.python.aleatoriedad-insegura
+    languages: [python]
+    severity: WARNING
+    message: Valor con nombre de secreto generado con random.
+    metadata:
+      cwe: CWE-338
+      mensaje:
+        es: Un valor con nombre de secreto (token, clave, código) se genera con random o uuid1.
+        en: A value named like a secret (token, key, code) is generated with random or uuid1.
+      directriz:
+        es: >-
+          Genera tokens, claves y códigos con el módulo secrets (secrets.token_urlsafe(32),
+          secrets.randbelow(10**6), secrets.choice); random es predecible y uuid1 deja ver la hora
+          y la MAC.
+        en: >-
+          Generate tokens, keys and codes with the secrets module (secrets.token_urlsafe(32),
+          secrets.randbelow(10**6), secrets.choice); random is predictable and uuid1 exposes the
+          time and MAC address.
+    mode: taint
+    pattern-sources:
+      # Todas las funciones del módulo random comparten el mismo generador, que la documentación
+      # de Python declara no apto para seguridad; también una instancia de random.Random.
+      # SystemRandom usa os.urandom y no cuenta.
+      - patterns:
+          - pattern-either:
+              - pattern: random.$F(...)
+              - pattern: random.Random(...).$F(...)
+              - patterns:
+                  - pattern-inside: |
+                      $R = random.Random(...)
+                      ...
+                  - pattern: $R.$F(...)
+          - metavariable-regex:
+              metavariable: $F
+              regex: ^(random|uniform|triangular|betavariate|binomialvariate|expovariate|gammavariate|gauss|lognormvariate|normalvariate|vonmisesvariate|paretovariate|weibullvariate|randint|choice|choices|getrandbits|randrange|sample|randbytes)$
+      # Recortar un valor aleatorio no lo vuelve seguro (str(random.random())[2:]), pero Opengrep
+      # 1.30.1 pierde el taint en x[:n]: el recorte es fuente si lo recortado contiene la llamada.
+      - patterns:
+          - pattern-either:
+              - pattern: $E[$I:$J]
+              - pattern: $E[:$J]
+              - pattern: $E[$I:]
+          - metavariable-pattern:
+              metavariable: $E
+              patterns:
+                - pattern: <... random.$F(...) ...>
+                - metavariable-regex:
+                    metavariable: $F
+                    regex: ^(random|uniform|triangular|betavariate|binomialvariate|expovariate|gammavariate|gauss|lognormvariate|normalvariate|vonmisesvariate|paretovariate|weibullvariate|randint|choice|choices|getrandbits|randrange|sample|randbytes)$
+      - pattern: uuid.uuid1(...)
+    pattern-sinks:
+      # El nombre es el destino entero, con su contenedor: session["x"] = ... cuenta.
+      - patterns:
+          - pattern-either:
+              - pattern: $NOMBRE = $X
+              - pattern: '$NOMBRE: $T = $X'
+              - pattern: $O.$NOMBRE = $X
+              - pattern: $D[$NOMBRE] = $X
+              - pattern: $NOMBRE += $X
+              - pattern: $FN(..., $NOMBRE=$X, ...)
+              - pattern: '{..., $NOMBRE: $X, ...}'
+              - patterns:
+                  - pattern-inside: |
+                      def $NOMBRE(...):
+                        ...
+                  - pattern: return $X
+                  - metavariable-regex:
+                      metavariable: $X
+                      regex: ^(?!(?=[A-Za-z_$][A-Za-z0-9_$]*$)(?!.*(?:(?<![A-Za-z0-9])|(?<=[a-z0-9])(?=[A-Z]))(?i:length|len|size|count|timeout|delay|jitter|interval|retries|retry|backoff|ttl|expiry|expires|expiration|duration|index|idx|position|pos|color|colour|status|exit|error|zip|postal|country|lang|language|currency|area|http|response|return|sort|cache|lookup|primary|foreign|max|min|age|width|height|largo|longitud|tama(?:ñ|n)o|cantidad|tiempo|espera|demora|intervalo|intentos?|reintentos?|(?:í|i)ndice|posici(?:ó|o)n|estado|pa(?:í|i)s|postal|idioma|moneda|vencimiento|expiraci(?:ó|o)n|duraci(?:ó|o)n|edad|ancho|alto|m(?:á|a)ximo|m(?:í|i)nimo)(?![a-z]))(?!["']?(?i:key)["']?$).*(?:(?<![A-Za-z0-9])|(?<=[a-z0-9])(?=[A-Z]))(?i:token|secret|password|passwd|passphrase|pwd|contrase(?:ñ|n)a|otp|totp|nonce|salt|key|apikey|clave|c(?:o|ó)digo|code|session|reset|csrf|xsrf|pin)(?![a-z]))
+          - metavariable-regex:
+              metavariable: $NOMBRE
+              regex: ^(?!.*(?:(?<![A-Za-z0-9])|(?<=[a-z0-9])(?=[A-Z]))(?i:length|len|size|count|timeout|delay|jitter|interval|retries|retry|backoff|ttl|expiry|expires|expiration|duration|index|idx|position|pos|color|colour|status|exit|error|zip|postal|country|lang|language|currency|area|http|response|return|sort|cache|lookup|primary|foreign|max|min|age|width|height|largo|longitud|tama(?:ñ|n)o|cantidad|tiempo|espera|demora|intervalo|intentos?|reintentos?|(?:í|i)ndice|posici(?:ó|o)n|estado|pa(?:í|i)s|postal|idioma|moneda|vencimiento|expiraci(?:ó|o)n|duraci(?:ó|o)n|edad|ancho|alto|m(?:á|a)ximo|m(?:í|i)nimo)(?![a-z]))(?!["']?(?i:key)["']?$).*(?:(?<![A-Za-z0-9])|(?<=[a-z0-9])(?=[A-Z]))(?i:token|secret|password|passwd|passphrase|pwd|contrase(?:ñ|n)a|otp|totp|nonce|salt|key|apikey|clave|c(?:o|ó)digo|code|session|reset|csrf|xsrf|pin)(?![a-z])
+          - focus-metavariable: $X
+
+  - id: basalto.javascript.aleatoriedad-insegura
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Valor con nombre de secreto generado con Math.random.
+    metadata:
+      cwe: CWE-338
+      mensaje:
+        es: Un valor con nombre de secreto (token, clave, código) se genera con Math.random().
+        en: A value named like a secret (token, key, code) is generated with Math.random().
+      directriz:
+        es: >-
+          Genera tokens, claves y códigos con crypto.randomBytes(32).toString("hex"),
+          crypto.randomUUID() o crypto.randomInt(0, 1000000); Math.random() es predecible.
+        en: >-
+          Generate tokens, keys and codes with crypto.randomBytes(32).toString("hex"),
+          crypto.randomUUID() or crypto.randomInt(0, 1000000); Math.random() is predictable.
+    mode: taint
+    pattern-sources:
+      - pattern: Math.random()
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              # Una función asignada a un nombre se mira por lo que devuelve, más abajo.
+              - patterns:
+                  - pattern: $NOMBRE = $X
+                  - pattern-not: $NOMBRE = (...) => $Y
+                  - pattern-not: '$NOMBRE = function (...) { ... }'
+              - pattern: $O.$NOMBRE = $X
+              - pattern: $O[$NOMBRE] = $X
+              - pattern: $NOMBRE += $X
+              - pattern: '{..., $NOMBRE: $X, ...}'
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          function $NOMBRE(...) { ... }
+                      - pattern-inside: |
+                          $NOMBRE = function (...) { ... }
+                      - pattern-inside: |
+                          $NOMBRE = (...) => { ... }
+                      - pattern-inside: |
+                          const $NOMBRE = (...) => { ... }
+                      - pattern-inside: |
+                          $NOMBRE(...) { ... }
+                  - pattern: return $X;
+                  - metavariable-regex:
+                      metavariable: $X
+                      regex: ^(?!(?=[A-Za-z_$][A-Za-z0-9_$]*$)(?!.*(?:(?<![A-Za-z0-9])|(?<=[a-z0-9])(?=[A-Z]))(?i:length|len|size|count|timeout|delay|jitter|interval|retries|retry|backoff|ttl|expiry|expires|expiration|duration|index|idx|position|pos|color|colour|status|exit|error|zip|postal|country|lang|language|currency|area|http|response|return|sort|cache|lookup|primary|foreign|max|min|age|width|height|largo|longitud|tama(?:ñ|n)o|cantidad|tiempo|espera|demora|intervalo|intentos?|reintentos?|(?:í|i)ndice|posici(?:ó|o)n|estado|pa(?:í|i)s|postal|idioma|moneda|vencimiento|expiraci(?:ó|o)n|duraci(?:ó|o)n|edad|ancho|alto|m(?:á|a)ximo|m(?:í|i)nimo)(?![a-z]))(?!["'`]?(?i:key)["'`]?$).*(?:(?<![A-Za-z0-9])|(?<=[a-z0-9])(?=[A-Z]))(?i:token|secret|password|passwd|passphrase|pwd|contrase(?:ñ|n)a|otp|totp|nonce|salt|key|apikey|clave|c(?:o|ó)digo|code|session|reset|csrf|xsrf|pin)(?![a-z]))
+              - pattern: '$NOMBRE = (...) => $X'
+              - pattern: 'const $NOMBRE = (...) => $X'
+              - pattern: 'let $NOMBRE = (...) => $X'
+          - metavariable-regex:
+              metavariable: $NOMBRE
+              regex: ^(?!.*(?:(?<![A-Za-z0-9])|(?<=[a-z0-9])(?=[A-Z]))(?i:length|len|size|count|timeout|delay|jitter|interval|retries|retry|backoff|ttl|expiry|expires|expiration|duration|index|idx|position|pos|color|colour|status|exit|error|zip|postal|country|lang|language|currency|area|http|response|return|sort|cache|lookup|primary|foreign|max|min|age|width|height|largo|longitud|tama(?:ñ|n)o|cantidad|tiempo|espera|demora|intervalo|intentos?|reintentos?|(?:í|i)ndice|posici(?:ó|o)n|estado|pa(?:í|i)s|postal|idioma|moneda|vencimiento|expiraci(?:ó|o)n|duraci(?:ó|o)n|edad|ancho|alto|m(?:á|a)ximo|m(?:í|i)nimo)(?![a-z]))(?!["'`]?(?i:key)["'`]?$).*(?:(?<![A-Za-z0-9])|(?<=[a-z0-9])(?=[A-Z]))(?i:token|secret|password|passwd|passphrase|pwd|contrase(?:ñ|n)a|otp|totp|nonce|salt|key|apikey|clave|c(?:o|ó)digo|code|session|reset|csrf|xsrf|pin)(?![a-z])
+          - focus-metavariable: $X
+
+  # ---------------------------------------------------------------------------------------------
+  # Contraseñas con hash adaptativo (CWE-916, CWE-256)
+  # ---------------------------------------------------------------------------------------------
+  # Heurística por nombre (ADR-0010, punto 3): un hash rápido (MD5, SHA-1, SHA-2, SHA-3, BLAKE2)
+  # sobre algo que se llama contraseña (password, pass, pwd, contraseña, clave, passphrase), o
+  # PBKDF2 con menos de 100.000 iteraciones escritas como número (la documentación de hashlib
+  # sugiere cientos de miles con SHA-256). Un nombre con token, código, api, archivo o etag no
+  # cuenta: el SHA-256 de un token de alta entropía es lo correcto.
+  - id: basalto.python.hash-rapido-de-contrasena
+    languages: [python]
+    severity: WARNING
+    message: Hash rápido sobre una contraseña.
+    metadata:
+      cwe: CWE-916
+      mensaje:
+        es: Contraseña con un hash rápido (MD5, SHA) o PBKDF2 con pocas iteraciones.
+        en: Password hashed with a fast hash (MD5, SHA) or PBKDF2 with few iterations.
+      directriz:
+        es: >-
+          Usa un hash adaptativo con sal: argon2-cffi (PasswordHasher().hash), bcrypt.hashpw,
+          hashlib.scrypt o make_password de Django; si usas PBKDF2, que sean cientos de miles de
+          iteraciones.
+        en: >-
+          Use a salted adaptive hash: argon2-cffi (PasswordHasher().hash), bcrypt.hashpw,
+          hashlib.scrypt or Django's make_password; if you use PBKDF2, use hundreds of thousands
+          of iterations.
+    pattern-either:
+      - patterns:
+          - pattern-either:
+              - patterns:
+                  - pattern: hashlib.$H($ARG, ...)
+                  - metavariable-regex:
+                      metavariable: $H
+                      regex: ^(md5|sha1|sha224|sha256|sha384|sha512|sha3_224|sha3_256|sha3_384|sha3_512|blake2b|blake2s)$
+              - pattern: hashlib.new($ALG, $ARG, ...)
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          $HS = hashlib.$H(...)
+                          ...
+                      - pattern-inside: |
+                          $HS = hashlib.new(...)
+                          ...
+                  - pattern: $HS.update($ARG)
+          - metavariable-regex:
+              metavariable: $ARG
+              regex: ^(?!.*(?:(?<![A-Za-z0-9])|(?<=[a-z0-9])(?=[A-Z]))(?i:token|reset|otp|nonce|c(?:o|ó)digo|code|api|apikey|session|csrf|file|archivo|etag|cache|checksum)(?![a-z])).*(?:(?<![A-Za-z0-9])|(?<=[a-z0-9])(?=[A-Z]))(?i:password|passwd|passphrase|pwd|pass|contrase(?:ñ|n)a|clave)(?![a-z])
+      - patterns:
+          - pattern-either:
+              - pattern: hashlib.pbkdf2_hmac($ALG, $P, $SAL, $N, ...)
+              - pattern: hashlib.pbkdf2_hmac(..., iterations=$N, ...)
+          - metavariable-comparison:
+              metavariable: $N
+              comparison: $N < 100000
+
+  - id: basalto.javascript.hash-rapido-de-contrasena
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Hash rápido sobre una contraseña.
+    metadata:
+      cwe: CWE-916
+      mensaje:
+        es: Contraseña con un hash rápido (MD5, SHA) o PBKDF2 con pocas iteraciones.
+        en: Password hashed with a fast hash (MD5, SHA) or PBKDF2 with few iterations.
+      directriz:
+        es: >-
+          Usa un hash adaptativo con sal: argon2.hash, bcrypt.hash(password, 12) o
+          crypto.scrypt; si usas PBKDF2, que sean cientos de miles de iteraciones.
+        en: >-
+          Use a salted adaptive hash: argon2.hash, bcrypt.hash(password, 12) or crypto.scrypt; if
+          you use PBKDF2, use hundreds of thousands of iterations.
+    pattern-either:
+      - patterns:
+          - pattern-either:
+              - pattern: $C.createHash($ALG).update($ARG, ...)
+              - pattern: createHash($ALG).update($ARG, ...)
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          $HS = $C.createHash($ALG);
+                          ...
+                      - pattern-inside: |
+                          $HS = createHash($ALG);
+                          ...
+                  - pattern: $HS.update($ARG, ...)
+          - metavariable-regex:
+              metavariable: $ALG
+              regex: ^["'`](?i:md5|sha1|sha-1|sha224|sha256|sha-256|sha384|sha512|sha-512|sha3-256|sha3-512|ripemd160)["'`]$
+          - metavariable-regex:
+              metavariable: $ARG
+              regex: ^(?!.*(?:(?<![A-Za-z0-9])|(?<=[a-z0-9])(?=[A-Z]))(?i:token|reset|otp|nonce|c(?:o|ó)digo|code|api|apikey|session|csrf|file|archivo|etag|cache|checksum)(?![a-z])).*(?:(?<![A-Za-z0-9])|(?<=[a-z0-9])(?=[A-Z]))(?i:password|passwd|passphrase|pwd|pass|contrase(?:ñ|n)a|clave)(?![a-z])
+      - patterns:
+          - pattern-either:
+              - pattern: $C.pbkdf2Sync($P, $SAL, $N, ...)
+              - pattern: $C.pbkdf2($P, $SAL, $N, ...)
+              - pattern: pbkdf2Sync($P, $SAL, $N, ...)
+              - pattern: pbkdf2($P, $SAL, $N, ...)
+          - metavariable-comparison:
+              metavariable: $N
+              comparison: $N < 100000
+
+  # Contraseña de la petición guardada tal cual en un modelo de Django: el campo password del
+  # usuario guarda el hash (set_password o make_password), así que asignarle el texto es guardarla
+  # en claro. Solo Django: en Flask o FastAPI un modelo puede tener un setter que la convierte en
+  # hash, y el mismo código sería seguro.
+  - id: basalto.python.contrasena-en-claro
+    languages: [python]
+    severity: ERROR
+    message: Contraseña de la petición guardada en claro.
+    metadata:
+      cwe: CWE-256
+      mensaje:
+        es: La contraseña que llega en la petición se guarda en el modelo sin pasar por un hash.
+        en: The password from the request is stored in the model without being hashed.
+      directriz:
+        es: >-
+          Guarda la contraseña con user.set_password(contraseña) o make_password(contraseña), o
+          crea el usuario con User.objects.create_user(...); nunca asignes el texto al campo
+          password.
+        en: >-
+          Store the password with user.set_password(password) or make_password(password), or
+          create the user with User.objects.create_user(...); never assign the plain text to the
+          password field.
+    mode: taint
+    pattern-sources:
+      - patterns:
+          - pattern: $R.$A
+          - metavariable-regex:
+              metavariable: $A
+              regex: ^(POST|GET|cleaned_data)$
+      - pattern: request.body
+      - pattern: self.request.body
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $U.$CAMPO = $X
+              - pattern: $M.objects.create(..., $CAMPO=$X, ...)
+              - pattern: $M.objects.update(..., $CAMPO=$X, ...)
+              - pattern: $M.objects.filter(...).update(..., $CAMPO=$X, ...)
+          - metavariable-regex:
+              metavariable: $CAMPO
+              regex: ^(password|contrasena|contraseña)$
+          - focus-metavariable: $X
+    pattern-sanitizers:
+      - patterns:
+          - pattern-either:
+              - pattern: $F(...)
+              - pattern: $O.$F(...)
+          - metavariable-regex:
+              metavariable: $F
+              regex: (?i)(hash|crypt|make_password|digest|derive)
+
+  # ---------------------------------------------------------------------------------------------
+  # Cifrado y hash débiles (CWE-327, CWE-328). ADR-0013, punto 1.
+  # ---------------------------------------------------------------------------------------------
+  # Por la firma de la API, venga de donde venga el dato; sin taint. Cifrado: ERROR. DES y 3DES
+  # tienen bloques de 64 bits, RC4 tiene sesgos en su flujo, Blowfish, CAST5, IDEA y SEED son los
+  # que cryptography movió a su módulo decrepit (solo para compatibilidad), y ECB cifra igual dos
+  # bloques iguales: ninguno tiene un uso nuevo seguro. Hash: WARNING, porque MD5 y SHA-1 también
+  # sirven como checksum (ADR-0013, punto 1). No se marca el uso que la API declara ajeno a la
+  # seguridad (usedforsecurity=False, Python 3.9+) ni el hash dentro de un HMAC, que no depende de
+  # que el hash resista colisiones (RFC 2104). Reglas pequeñas, una por biblioteca, para no pagar
+  # un pattern-either grande en cada invocación (ADR-0012, punto 8).
+  - id: basalto.python.cifrado-debil
+    languages: [python]
+    severity: ERROR
+    message: Cifrado con un algoritmo débil o en modo ECB (cryptography).
+    metadata:
+      cwe: CWE-327
+      mensaje:
+        es: Cifrado con un algoritmo débil (3DES, RC4, Blowfish u otro de decrepit) o en modo ECB.
+        en: >-
+          Encryption with a weak algorithm (3DES, RC4, Blowfish or another decrepit one) or in ECB
+          mode.
+      directriz:
+        es: >-
+          Cifra con un modo autenticado: AESGCM o ChaCha20Poly1305 de cryptography, con una clave
+          de 256 bits y un nonce aleatorio de 12 bytes (os.urandom(12)) distinto en cada mensaje.
+        en: >-
+          Encrypt with an authenticated mode: cryptography's AESGCM or ChaCha20Poly1305, with a
+          256-bit key and a random 12-byte nonce (os.urandom(12)) that differs for every message.
+    pattern-either:
+      # Los algoritmos que la documentación de cryptography movió a decrepit, desde su ruta vieja
+      # (deprecada) o desde decrepit, y el modo ECB.
+      - patterns:
+          - pattern: cryptography.hazmat.primitives.ciphers.algorithms.$A(...)
+          - metavariable-regex:
+              metavariable: $A
+              regex: ^(TripleDES|ARC4|Blowfish|CAST5|IDEA|SEED)$
+      - pattern: cryptography.hazmat.decrepit.ciphers.algorithms.$A(...)
+      - pattern: cryptography.hazmat.primitives.ciphers.modes.ECB(...)
+
+  - id: basalto.python.cifrado-debil-pycryptodome
+    languages: [python]
+    severity: ERROR
+    message: Cifrado con un algoritmo débil o en modo ECB (pycryptodome, PyCrypto).
+    metadata:
+      cwe: CWE-327
+      mensaje:
+        es: Cifrado con un algoritmo débil (DES, 3DES, RC4, RC2, Blowfish, CAST) o en modo ECB.
+        en: Encryption with a weak algorithm (DES, 3DES, RC4, RC2, Blowfish, CAST) or in ECB mode.
+      directriz:
+        es: >-
+          Cifra con AES en un modo autenticado: AES.new(clave, AES.MODE_GCM) con una clave de 32
+          bytes de get_random_bytes; guarda el nonce y verifica el tag con decrypt_and_verify.
+        en: >-
+          Encrypt with AES in an authenticated mode: AES.new(key, AES.MODE_GCM) with a 32-byte key
+          from get_random_bytes; store the nonce and check the tag with decrypt_and_verify.
+    pattern-either:
+      # Crypto (pycryptodome y PyCrypto) y Cryptodome (pycryptodomex) exponen los mismos módulos.
+      - patterns:
+          - pattern-either:
+              - pattern: Crypto.Cipher.$C.new(...)
+              - pattern: Cryptodome.Cipher.$C.new(...)
+          - metavariable-regex:
+              metavariable: $C
+              regex: ^(DES|DES3|ARC4|ARC2|Blowfish|CAST)$
+      # Nombrar la constante del modo ECB es elegirlo.
+      - pattern: Crypto.Cipher.$C.MODE_ECB
+      - pattern: Cryptodome.Cipher.$C.MODE_ECB
+      # En PyCrypto, AES.new sin modo usa ECB (pycryptodome exige el modo).
+      - pattern: Crypto.Cipher.AES.new($CLAVE)
+
+  - id: basalto.python.hash-debil
+    languages: [python]
+    severity: WARNING
+    message: Hash MD5 o SHA-1.
+    metadata:
+      cwe: CWE-328
+      mensaje:
+        es: >-
+          Hash MD5 o SHA-1, que ya no resisten colisiones; si es solo un checksum, decláralo con
+          usedforsecurity=False.
+        en: >-
+          MD5 or SHA-1 hash, which no longer resist collisions; if it is only a checksum, declare
+          it with usedforsecurity=False.
+      directriz:
+        es: >-
+          Para firmas, huellas o integridad usa hashlib.sha256 (o sha3_256, blake2b); para un
+          checksum que no protege nada, hashlib.md5(datos, usedforsecurity=False).
+        en: >-
+          For signatures, fingerprints or integrity use hashlib.sha256 (or sha3_256, blake2b); for
+          a checksum that protects nothing, hashlib.md5(data, usedforsecurity=False).
+    patterns:
+      - pattern-either:
+          - pattern: hashlib.md5(...)
+          - pattern: hashlib.sha1(...)
+          - pattern: hashlib.new("=~/(?i)^(md5|sha1|md5-sha1)$/", ...)
+          - pattern: cryptography.hazmat.primitives.hashes.MD5()
+          - pattern: cryptography.hazmat.primitives.hashes.SHA1()
+      - pattern-not: hashlib.$F(..., usedforsecurity=False, ...)
+      - pattern-not-inside: cryptography.hazmat.primitives.hmac.HMAC(...)
+
+  - id: basalto.javascript.cifrado-debil
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Cifrado con un algoritmo débil, en modo ECB o con createCipher.
+    metadata:
+      cwe: CWE-327
+      mensaje:
+        es: >-
+          Cifrado con un algoritmo débil (DES, 3DES, RC4, Blowfish), en modo ECB o con
+          createCipher/createDecipher, que derivan la clave con MD5 y no usan IV.
+        en: >-
+          Encryption with a weak algorithm (DES, 3DES, RC4, Blowfish), in ECB mode or with
+          createCipher/createDecipher, which derive the key with MD5 and use no IV.
+      directriz:
+        es: >-
+          Cifra con crypto.createCipheriv("aes-256-gcm", clave, iv), una clave de 32 bytes y un iv
+          de crypto.randomBytes(12) por mensaje; guarda el iv y verifica getAuthTag al descifrar.
+        en: >-
+          Encrypt with crypto.createCipheriv("aes-256-gcm", key, iv), a 32-byte key and an iv from
+          crypto.randomBytes(12) per message; store the iv and check getAuthTag when decrypting.
+    pattern-either:
+      # Node: createCipher y createDecipher (deprecados desde Node 10 y quitados en Node 22),
+      # llamados desde el módulo o importados solos.
+      - patterns:
+          - pattern: $F(...)
+          - metavariable-regex:
+              metavariable: $F
+              regex: ^([\w$.]+\.)?create(Cipher|Decipher)$
+      # Node: createCipheriv con un nombre de algoritmo de OpenSSL débil o en modo ECB.
+      - patterns:
+          - pattern: $F($ALG, ...)
+          - metavariable-regex:
+              metavariable: $F
+              regex: ^([\w$.]+\.)?create(Cipher|Decipher)iv$
+          - metavariable-regex:
+              metavariable: $ALG
+              regex: ^["'`](?i:des.*|rc4.*|rc2.*|bf|bf-.*|blowfish|cast.*|idea.*|seed.*|.*-ecb)["'`]$
+      # crypto-js: CryptoJS.DES, TripleDES, RC4 y RC4Drop, o el módulo suelto (crypto-js/tripledes).
+      - patterns:
+          - pattern: $ALG.$OP(...)
+          - metavariable-regex:
+              metavariable: $ALG
+              regex: ^([\w$]+\.)?(DES|TripleDES|RC4|RC4Drop)$
+          - metavariable-regex:
+              metavariable: $OP
+              regex: ^(encrypt|decrypt)$
+      # crypto-js: el modo ECB.
+      - pattern: $CJ.mode.ECB
+
+  - id: basalto.javascript.hash-debil
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Hash MD5 o SHA-1.
+    metadata:
+      cwe: CWE-328
+      mensaje:
+        es: Hash MD5 o SHA-1, que ya no resisten colisiones.
+        en: MD5 or SHA-1 hash, which no longer resist collisions.
+      directriz:
+        es: >-
+          Para firmas, huellas o integridad usa crypto.createHash("sha256") (o CryptoJS.SHA256);
+          deja MD5 o SHA-1 solo para checksums que no protegen nada.
+        en: >-
+          For signatures, fingerprints or integrity use crypto.createHash("sha256") (or
+          CryptoJS.SHA256); keep MD5 or SHA-1 only for checksums that protect nothing.
+    pattern-either:
+      # Node: createHash (del módulo o importado solo) y crypto.hash (Node 21.7+). createHmac no.
+      - patterns:
+          - pattern: $F($ALG, ...)
+          - metavariable-regex:
+              metavariable: $F
+              regex: ^(([\w$.]+\.)?createHash|crypto\.hash)$
+          - metavariable-regex:
+              metavariable: $ALG
+              regex: ^["'`](?i:md5|sha1|sha-1|rsa-md5|rsa-sha1|md5-sha1)["'`]$
+      # crypto-js: CryptoJS.MD5 y CryptoJS.SHA1, o el módulo suelto (crypto-js/md5). HmacMD5 no.
+      - patterns:
+          - pattern: $F(...)
+          - metavariable-regex:
+              metavariable: $F
+              regex: ^([\w$]+\.)?(MD5|SHA1)$
+
+  # ---------------------------------------------------------------------------------------------
+  # Montos de pago (CWE-472, CWE-1339)
+  # ---------------------------------------------------------------------------------------------
+  # El monto de un cobro de Stripe que llega de la petición: el cliente elige cuánto paga. El dato
+  # se sigue a través de conversiones (int, float, Decimal, round) y aritmética, pero no a través
+  # de otras llamadas ni de índices: buscar el precio por el id que manda el cliente
+  # (Producto.objects.get(pk=id), PRECIOS[plan], calcular_total(items)) es lo correcto. Un monto
+  # que el cliente elige a propósito (una donación) se acepta si se acota entre un mínimo y un
+  # máximo antes del cobro.
+  - id: basalto.python.monto-de-la-peticion
+    languages: [python]
+    severity: ERROR
+    message: Monto de un cobro tomado de la petición.
+    metadata:
+      cwe: CWE-472
+      mensaje:
+        es: El monto de un cobro de Stripe viene de la petición; el cliente puede cambiarlo.
+        en: The amount of a Stripe charge comes from the request; the client can change it.
+      directriz:
+        es: >-
+          Calcula el monto en el servidor desde el pedido y los precios guardados (busca el
+          producto por su id); si el cliente elige el monto, como en una donación, acótalo con un
+          mínimo y un máximo antes de cobrar.
+        en: >-
+          Compute the amount on the server from the order and stored prices (look the product up
+          by its id); if the client picks the amount, as in a donation, bound it with a minimum and
+          a maximum before charging.
+    mode: taint
+    options:
+      taint_assume_safe_indexes: true
+    pattern-sources:
+      # Flask (request), Django (HttpRequest) y Starlette/FastAPI (Request).
+      - patterns:
+          - pattern-either:
+              - pattern: flask.request.$A
+              - pattern: request.$A
+              - pattern: req.$A
+              - pattern: self.request.$A
+          - metavariable-regex:
+              metavariable: $A
+              regex: ^(args|form|values|json|get_json|data|get_data|files|view_args|cookies|headers|GET|POST|FILES|COOKIES|body|query_params|path_params)$
+      - patterns:
+          - pattern: $X.$A
+          - metavariable-regex:
+              metavariable: $A
+              regex: ^(GET|POST|FILES|COOKIES|query_params|path_params|view_args)$
+      # Parámetros de una función de ruta de Flask o FastAPI sin tipo.
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  @$APP.$M($RUTA, ...)
+                  def $F(..., $P, ...):
+                    ...
+              - pattern-inside: |
+                  @$APP.$M($RUTA, ...)
+                  async def $F(..., $P, ...):
+                    ...
+          - metavariable-regex:
+              metavariable: $M
+              regex: ^(route|get|post|put|patch|delete|api_route)$
+          - metavariable-regex:
+              metavariable: $APP
+              regex: ^(?!(mock|unittest\.mock)$)
+          - pattern-not-inside: |
+              def $F(..., $P: $T, ...):
+                ...
+          - pattern-not-inside: |
+              async def $F(..., $P: $T, ...):
+                ...
+          - pattern-not-inside: |
+              def $F(..., $P=Depends(...), ...):
+                ...
+          - pattern-not-inside: |
+              async def $F(..., $P=Depends(...), ...):
+                ...
+          - focus-metavariable: $P
+      # Parámetros con tipo de una función de ruta de FastAPI, numéricos incluidos; no los objetos
+      # del framework ni las dependencias (Depends, Security).
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  @$APP.$M($RUTA, ...)
+                  def $F(..., $P: $T, ...):
+                    ...
+              - pattern-inside: |
+                  @$APP.$M($RUTA, ...)
+                  async def $F(..., $P: $T, ...):
+                    ...
+          - metavariable-regex:
+              metavariable: $M
+              regex: ^(route|get|post|put|patch|delete|api_route)$
+          - metavariable-regex:
+              metavariable: $T
+              regex: ^(?!(Optional\[)?(bool|UUID|uuid\.UUID|date|datetime|time|timedelta|datetime\.\w+|Request|Response|WebSocket|BackgroundTasks|HTTPConnection|SecurityScopes|Session|AsyncSession|fastapi\.Request|starlette\.requests\.Request)\]?(\s*\|\s*None)?$)(?!Annotated\[\s*(Optional\[)?(bool|UUID|date|datetime)\b)(?!.*\b(Depends|Security)\()(?!\w*Deps?$)
+          - pattern-not-inside: |
+              def $F(..., $P: $T = Depends(...), ...):
+                ...
+          - pattern-not-inside: |
+              async def $F(..., $P: $T = Depends(...), ...):
+                ...
+          - pattern-not-inside: |
+              def $F(..., $P: $T = Security(...), ...):
+                ...
+          - pattern-not-inside: |
+              async def $F(..., $P: $T = Security(...), ...):
+                ...
+          - focus-metavariable: $P
+      # Parámetros de ruta de una vista de Django: los que siguen a request.
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  def $V(request, ..., $P, ...):
+                    ...
+              - pattern-inside: |
+                  async def $V(request, ..., $P, ...):
+                    ...
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          def $V(self, request, ..., $P, ...):
+                            ...
+                      - pattern-inside: |
+                          async def $V(self, request, ..., $P, ...):
+                            ...
+                  - metavariable-regex:
+                      metavariable: $V
+                      regex: ^(get|post|put|patch|delete)$
+          - metavariable-regex:
+              metavariable: $V
+              regex: ^(?!test_)
+          - pattern-not-inside: |
+              @$D.$N(...)
+              def $V(...):
+                ...
+          - pattern-not-inside: |
+              @$D.$N(...)
+              async def $V(...):
+                ...
+          - pattern-not-inside: |
+              @pytest.fixture
+              def $V(...):
+                ...
+          - pattern-not-inside: |
+              @pytest.fixture(...)
+              def $V(...):
+                ...
+          - focus-metavariable: $P
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: stripe.PaymentIntent.create(..., amount=$X, ...)
+              - pattern: stripe.PaymentIntent.modify(..., amount=$X, ...)
+              - pattern: stripe.Charge.create(..., amount=$X, ...)
+              - pattern: stripe.InvoiceItem.create(..., amount=$X, ...)
+              - pattern: stripe.Price.create(..., unit_amount=$X, ...)
+              - pattern: '{..., "unit_amount": $X, ...}'
+              - pattern: '{..., "unit_amount_decimal": $X, ...}'
+              # StripeClient: client.payment_intents.create(params={"amount": ...}).
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: $CL.payment_intents.$M(...)
+                      - pattern-inside: $CL.v1.payment_intents.$M(...)
+                      - pattern-inside: $CL.charges.$M(...)
+                      - pattern-inside: $CL.v1.charges.$M(...)
+                  - pattern: '{..., "amount": $X, ...}'
+          - focus-metavariable: $X
+    pattern-sanitizers:
+      # Cualquier llamada que no sea una conversión o una lectura de la petición: búsquedas en la
+      # base de datos, funciones que calculan el total. No la que contiene el cobro.
+      - patterns:
+          - pattern-either:
+              - pattern: $F(...)
+              - pattern: $O.$F(...)
+          - metavariable-regex:
+              metavariable: $F
+              regex: ^(?!(int|float|str|round|abs|Decimal|floor|ceil|trunc|get|getlist|get_json|json|form|body|loads|strip|replace|lower|upper)$)[A-Za-z_][A-Za-z0-9_]*$
+          - pattern-not: <... stripe.$C.$M(...) ...>
+          - pattern-not: <... stripe.$C.$D.$M(...) ...>
+          - pattern-not: <... $CL.payment_intents.$M(...) ...>
+          - pattern-not: <... $CL.v1.payment_intents.$M(...) ...>
+          - pattern-not: <... $CL.charges.$M(...) ...>
+          - pattern-not: <... $CL.v1.charges.$M(...) ...>
+      - pattern: $MODELO.objects.$F(...)
+      - pattern: $MODELO.query.$F(...)
+      - patterns:
+          - pattern: $S.get($MODELO, ...)
+          - metavariable-regex:
+              metavariable: $MODELO
+              regex: ^[A-Z][A-Za-z0-9_]*$
+      - patterns:
+          - pattern: $TABLA.get(...)
+          - metavariable-regex:
+              metavariable: $TABLA
+              regex: ^[A-Z][A-Z0-9_]*$
+      # Monto acotado entre un mínimo y un máximo: lo que sigue queda limpio.
+      - by-side-effect: true
+        patterns:
+          - pattern-either:
+              - pattern: $A <= $X <= $B
+              - pattern: $A < $X < $B
+              - pattern: $A <= $X < $B
+              - pattern: $A < $X <= $B
+              - pattern: $X < $A or $X > $B
+              - pattern: $X <= $A or $X >= $B
+          - focus-metavariable: $X
+
+  - id: basalto.javascript.monto-de-la-peticion
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Monto de un cobro tomado de la petición.
+    metadata:
+      cwe: CWE-472
+      mensaje:
+        es: El monto de un cobro de Stripe viene de la petición; el cliente puede cambiarlo.
+        en: The amount of a Stripe charge comes from the request; the client can change it.
+      directriz:
+        es: >-
+          Calcula el monto en el servidor desde el pedido y los precios guardados (busca el
+          producto por su id); si el cliente elige el monto, como en una donación, acótalo con un
+          mínimo y un máximo antes de cobrar.
+        en: >-
+          Compute the amount on the server from the order and stored prices (look the product up
+          by its id); if the client picks the amount, as in a donation, bound it with a minimum and
+          a maximum before charging.
+    mode: taint
+    options:
+      taint_assume_safe_indexes: true
+    pattern-sources:
+      # Express (req.query, body, params, headers, cookies, files/file de multer) y http de Node
+      # (req.url, sin parsear o con new URL o url.parse).
+      - patterns:
+          - pattern-either:
+              - pattern: req.$A
+              - pattern: request.$A
+          - metavariable-regex:
+              metavariable: $A
+              regex: ^(query|body|params|headers|cookies|signedCookies|files|file|url|originalUrl|path)$
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern-inside: $S.paymentIntents.$M(...)
+              - pattern-inside: $S.charges.$M(...)
+              - pattern-inside: $S.invoiceItems.$M(...)
+          - pattern: '{..., amount: $X, ...}'
+          - focus-metavariable: $X
+      - patterns:
+          - pattern-either:
+              - pattern: '{..., unit_amount: $X, ...}'
+              - pattern: '{..., unit_amount_decimal: $X, ...}'
+          - focus-metavariable: $X
+    pattern-sanitizers:
+      # Cualquier llamada que no sea una conversión o una lectura de la petición: búsquedas en la
+      # base de datos, funciones que calculan el total. No la que contiene el cobro.
+      - patterns:
+          - pattern-either:
+              - pattern: $F(...)
+              - pattern: $O.$F(...)
+          - metavariable-regex:
+              metavariable: $F
+              regex: ^(?!(parseInt|parseFloat|Number|String|round|floor|ceil|trunc|toFixed|get|getAll|parse|trim|replace|json|text|formData)$)[A-Za-z_$][A-Za-z0-9_$]*$
+          - pattern-not: <... $S.paymentIntents.$M(...) ...>
+          - pattern-not: <... $S.charges.$M(...) ...>
+          - pattern-not: <... $S.invoiceItems.$M(...) ...>
+          - pattern-not: <... $S.checkout.sessions.$M(...) ...>
+          - pattern-not: <... $S.prices.$M(...) ...>
+          # Las llamadas que reciben una función (app.post(ruta, handler), http.createServer)
+          # envuelven al handler entero.
+          - pattern-not: $F(..., (...) => { ... }, ...)
+          - pattern-not: $O.$F(..., (...) => { ... }, ...)
+          - pattern-not: $F(..., function (...) { ... }, ...)
+          - pattern-not: $O.$F(..., function (...) { ... }, ...)
+      - patterns:
+          - pattern: $TABLA.get(...)
+          - metavariable-regex:
+              metavariable: $TABLA
+              regex: ^[A-Z][A-Z0-9_]*$
+      # Monto acotado entre un mínimo y un máximo: lo que sigue queda limpio.
+      - by-side-effect: true
+        patterns:
+          - pattern-either:
+              - pattern: $X < $A || $X > $B
+              - pattern: $X <= $A || $X >= $B
+              - pattern: $X >= $A && $X <= $B
+              - pattern: $X > $A && $X < $B
+          - focus-metavariable: $X
+
+  # Montos en coma flotante. Heurística por nombre (ADR-0010, punto 3): avisa. Sigue el resultado de
+  # float() o parseFloat() hasta un nombre de monto (amount, monto, precio, price, total,
+  # subtotal, importe, cost, costo). Un nombre con un calificativo que no es dinero (tiempo,
+  # cantidad, pérdida, puntaje, tasa, peso) no cuenta: total_time, total_loss. Redondear a un
+  # entero de centavos (round(x * 100), Math.round(x * 100)) o pasar a Decimal lo limpia.
+  - id: basalto.python.monto-en-coma-flotante
+    languages: [python]
+    severity: WARNING
+    message: Monto en coma flotante.
+    metadata:
+      cwe: CWE-1339
+      mensaje:
+        es: Un monto (precio, total, amount) se guarda como float y pierde precisión.
+        en: An amount (price, total, amount) is held as a float and loses precision.
+      directriz:
+        es: >-
+          Representa montos con decimal.Decimal (Decimal(texto)) o como entero de centavos; no los
+          pases por float().
+        en: >-
+          Represent amounts with decimal.Decimal (Decimal(text)) or as integer cents; do not pass
+          them through float().
+    mode: taint
+    pattern-sources:
+      - patterns:
+          - pattern: float($V)
+          - pattern-not: float("...")
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $NOMBRE = $X
+              - pattern: '$NOMBRE: $T = $X'
+              - pattern: $O.$NOMBRE = $X
+              - pattern: $D[$NOMBRE] = $X
+              - pattern: $NOMBRE += $X
+              - pattern: $FN(..., $NOMBRE=$X, ...)
+              - pattern: '{..., $NOMBRE: $X, ...}'
+          - metavariable-regex:
+              metavariable: $NOMBRE
+              regex: ^(?!.*(?:(?<![A-Za-z0-9])|(?<=[a-z0-9])(?=[A-Z]))(?i:time|tiempo|seconds|secs|ms|duration|duraci(?:ó|o)n|elapsed|count|cuenta|cantidad|qty|quantity|loss|perdida|pérdida|score|puntaje|ratio|rate|tasa|percent|porcentaje|pct|weight|peso|size|tama(?:ñ|n)o|length|largo|tokens?|bytes|memory|memoria|distance|distancia|items|votes|votos|points|puntos|steps|pasos)(?![a-z])).*(?:(?<![A-Za-z0-9])|(?<=[a-z0-9])(?=[A-Z]))(?i:amount|amt|monto|precio|price|total|subtotal|importe|cost|costo)(?:s|es)?(?![a-z])
+          - focus-metavariable: $X
+    pattern-sanitizers:
+      - pattern: decimal.Decimal(...)
+      - pattern: round($V)
+
+  - id: basalto.javascript.monto-en-coma-flotante
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Monto en coma flotante.
+    metadata:
+      cwe: CWE-1339
+      mensaje:
+        es: Un monto (precio, total, amount) se guarda con parseFloat y pierde precisión.
+        en: An amount (price, total, amount) is parsed with parseFloat and loses precision.
+      directriz:
+        es: >-
+          Representa montos como entero de centavos (Math.round(Number(texto) * 100)) o con una
+          biblioteca decimal; no hagas cuentas de dinero con parseFloat.
+        en: >-
+          Represent amounts as integer cents (Math.round(Number(text) * 100)) or with a decimal
+          library; do not do money arithmetic with parseFloat.
+    mode: taint
+    pattern-sources:
+      - pattern: parseFloat(...)
+      - pattern: Number.parseFloat(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $NOMBRE = $X
+              - pattern: $O.$NOMBRE = $X
+              - pattern: $O[$NOMBRE] = $X
+              - pattern: $NOMBRE += $X
+              - pattern: '{..., $NOMBRE: $X, ...}'
+          - metavariable-regex:
+              metavariable: $NOMBRE
+              regex: ^(?!.*(?:(?<![A-Za-z0-9])|(?<=[a-z0-9])(?=[A-Z]))(?i:time|tiempo|seconds|secs|ms|duration|duraci(?:ó|o)n|elapsed|count|cuenta|cantidad|qty|quantity|loss|perdida|pérdida|score|puntaje|ratio|rate|tasa|percent|porcentaje|pct|weight|peso|size|tama(?:ñ|n)o|length|largo|tokens?|bytes|memory|memoria|distance|distancia|items|votes|votos|points|puntos|steps|pasos)(?![a-z])).*(?:(?<![A-Za-z0-9])|(?<=[a-z0-9])(?=[A-Z]))(?i:amount|amt|monto|precio|price|total|subtotal|importe|cost|costo)(?:s|es)?(?![a-z])
+          - focus-metavariable: $X
+    pattern-sanitizers:
+      - pattern: Math.round(...)
+
+  # ---------------------------------------------------------------------------------------------
+  # Verificación del certificado TLS desactivada (CWE-295, ADR-0013)
+  # ---------------------------------------------------------------------------------------------
+  # Por la firma de la API, sin seguir el dato: cada patrón es la opción documentada de una
+  # biblioteca para no validar el certificado del servidor, escrita como literal. Un CA propio
+  # (verify="ca.pem", ssl.create_default_context(cafile=...), ca: fs.readFileSync(...)) sigue
+  # verificando y no se marca. El http plano (CWE-319) no lleva regla: marcaría demasiado.
+  #
+  # requests y httpx: verify=False. En requests lo aceptan las funciones del módulo y los
+  # métodos de Session (get, post, ..., request, send); en httpx, el cliente y las funciones del
+  # módulo. Session.verify es el valor por defecto de la sesión.
+  - id: basalto.python.tls-sin-verificar
+    languages: [python]
+    severity: ERROR
+    message: Verificación del certificado TLS desactivada.
+    metadata:
+      cwe: CWE-295
+      mensaje:
+        es: Petición HTTPS con la verificación del certificado desactivada (verify=False).
+        en: HTTPS request with certificate verification disabled (verify=False).
+      directriz:
+        es: >-
+          Deja verify en su valor por defecto (True); si el servidor usa un CA propio, pásalo
+          con verify="ruta/ca.pem" o REQUESTS_CA_BUNDLE en vez de desactivar la verificación.
+        en: >-
+          Leave verify at its default (True); if the server uses a private CA, pass it with
+          verify="path/ca.pem" or REQUESTS_CA_BUNDLE instead of disabling verification.
+    pattern-either:
+      - pattern: httpx.$F(..., verify=False, ...)
+      - patterns:
+          - pattern: $C.$M(..., verify=False, ...)
+          - metavariable-regex:
+              metavariable: $M
+              regex: ^(get|post|put|patch|delete|head|options|request|send)$
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  $S = requests.$SESION(...)
+                  ...
+              - pattern-inside: |
+                  with requests.$SESION(...) as $S:
+                    ...
+          - pattern: $S.verify = False
+
+  # ssl de la biblioteca estándar: un contexto sin verificar (_create_unverified_context, que la
+  # documentación de ssl no recomienda), CERT_NONE en verify_mode o en cert_reqs (ssl y urllib3),
+  # o check_hostname apagado, que acepta un certificado válido de otro host.
+  - id: basalto.python.contexto-tls-sin-verificar
+    languages: [python]
+    severity: ERROR
+    message: Contexto TLS que no verifica el certificado.
+    metadata:
+      cwe: CWE-295
+      mensaje:
+        es: >-
+          Contexto TLS que no verifica el certificado o el host (_create_unverified_context,
+          CERT_NONE, check_hostname = False).
+        en: >-
+          TLS context that does not verify the certificate or host (_create_unverified_context,
+          CERT_NONE, check_hostname = False).
+      directriz:
+        es: >-
+          Usa ssl.create_default_context(), que verifica certificado y host; si el servidor usa
+          un CA propio, cárgalo con create_default_context(cafile="ca.pem") o load_verify_locations.
+        en: >-
+          Use ssl.create_default_context(), which checks certificate and host; if the server uses
+          a private CA, load it with create_default_context(cafile="ca.pem") or
+          load_verify_locations.
+    pattern-either:
+      - pattern: ssl._create_unverified_context
+      - pattern: $CTX.verify_mode = ssl.CERT_NONE
+      - pattern: $CTX.check_hostname = False
+      - pattern: $F(..., cert_reqs=ssl.CERT_NONE, ...)
+
+  # aiohttp: ssl=False en el conector o en un método de la sesión es, según su documentación, la
+  # forma de saltarse la validación; verify_ssl=False es la forma antigua. urllib3 acepta
+  # cert_reqs="CERT_NONE" como texto.
+  - id: basalto.python.cliente-tls-sin-verificar
+    languages: [python]
+    severity: ERROR
+    message: Cliente HTTP que no verifica el certificado TLS.
+    metadata:
+      cwe: CWE-295
+      mensaje:
+        es: >-
+          Cliente HTTP con la verificación del certificado desactivada (ssl=False,
+          verify_ssl=False, cert_reqs="CERT_NONE").
+        en: >-
+          HTTP client with certificate verification disabled (ssl=False, verify_ssl=False,
+          cert_reqs="CERT_NONE").
+      directriz:
+        es: >-
+          Deja la verificación por defecto; si el servidor usa un CA propio, pasa
+          ssl=ssl.create_default_context(cafile="ca.pem") en aiohttp o cert_reqs="CERT_REQUIRED"
+          con ca_certs en urllib3.
+        en: >-
+          Keep the default verification; if the server uses a private CA, pass
+          ssl=ssl.create_default_context(cafile="ca.pem") in aiohttp or cert_reqs="CERT_REQUIRED"
+          with ca_certs in urllib3.
+    pattern-either:
+      - pattern: aiohttp.$F(..., ssl=False, ...)
+      - patterns:
+          - pattern: $C.$M(..., ssl=False, ...)
+          - metavariable-regex:
+              metavariable: $M
+              regex: ^(get|post|put|patch|delete|head|options|request|ws_connect)$
+      - pattern: $F(..., verify_ssl=False, ...)
+      - pattern: $F(..., cert_reqs="CERT_NONE", ...)
+
+  # Node: rejectUnauthorized es la opción de tls.connect que llega por https.request, https.Agent
+  # y los clientes que reciben un agente (axios, node-fetch); en false acepta cualquier
+  # certificado.
+  - id: basalto.javascript.tls-sin-verificar
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Verificación del certificado TLS desactivada.
+    metadata:
+      cwe: CWE-295
+      mensaje:
+        es: 'Conexión TLS que acepta cualquier certificado (rejectUnauthorized: false).'
+        en: 'TLS connection that accepts any certificate (rejectUnauthorized: false).'
+      directriz:
+        es: >-
+          Deja rejectUnauthorized en true (el valor por defecto); si el servidor usa un CA propio,
+          pásalo con ca: fs.readFileSync("ca.pem") en vez de desactivar la verificación.
+        en: >-
+          Leave rejectUnauthorized true (the default); if the server uses a private CA, pass it
+          with ca: fs.readFileSync("ca.pem") instead of disabling verification.
+    pattern-either:
+      - pattern: '{..., rejectUnauthorized: false, ...}'
+      - pattern: $O.rejectUnauthorized = false
+
+  # NODE_TLS_REJECT_UNAUTHORIZED="0" apaga la verificación para todo el proceso (documentación de
+  # Node, «Environment variables»). Un número 0 se guarda como "0".
+  - id: basalto.javascript.tls-sin-verificar-en-proceso
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Verificación del certificado TLS desactivada para todo el proceso.
+    metadata:
+      cwe: CWE-295
+      mensaje:
+        es: >-
+          NODE_TLS_REJECT_UNAUTHORIZED = "0" desactiva la verificación de certificados en todo el
+          proceso.
+        en: >-
+          NODE_TLS_REJECT_UNAUTHORIZED = "0" disables certificate verification for the whole
+          process.
+      directriz:
+        es: >-
+          No cambies NODE_TLS_REJECT_UNAUTHORIZED; si el servidor usa un CA propio, agrégalo con
+          NODE_EXTRA_CA_CERTS o con la opción ca del agente.
+        en: >-
+          Do not change NODE_TLS_REJECT_UNAUTHORIZED; if the server uses a private CA, add it with
+          NODE_EXTRA_CA_CERTS or the agent's ca option.
+    pattern-either:
+      - pattern: process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"
+      - pattern: process.env.NODE_TLS_REJECT_UNAUTHORIZED = 0
+      - pattern: process.env["NODE_TLS_REJECT_UNAUTHORIZED"] = "0"
+      - pattern: process.env["NODE_TLS_REJECT_UNAUTHORIZED"] = 0
+
+  # ---------------------------------------------------------------------------------------------
+  # JWT sin verificar la firma (CWE-347, ADR-0013)
+  # ---------------------------------------------------------------------------------------------
+  # Por la firma de la API: las opciones documentadas para leer un JWT sin verificar su firma, y
+  # el algoritmo "none" (RFC 7518, 3.6: un JWS sin firma), que acepta un token que cualquiera
+  # puede escribir. En PyJWT y python-jose, options={"verify_signature": False}; en PyJWT 1.x,
+  # verify=False. Leer solo la cabecera para elegir la clave (get_unverified_header) no se marca.
+  - id: basalto.python.jwt-sin-verificar
+    languages: [python]
+    severity: ERROR
+    message: JWT sin verificar la firma o con el algoritmo none.
+    metadata:
+      cwe: CWE-347
+      mensaje:
+        es: >-
+          JWT decodificado sin verificar la firma (verify_signature: False, verify=False) o con
+          el algoritmo "none".
+        en: >-
+          JWT decoded without verifying its signature (verify_signature: False, verify=False) or
+          with the "none" algorithm.
+      directriz:
+        es: >-
+          Decodifica con jwt.decode(token, clave, algorithms=["HS256"]) (o el algoritmo fijo que
+          uses), sin desactivar verify_signature y sin "none"; firma con un algoritmo real.
+        en: >-
+          Decode with jwt.decode(token, key, algorithms=["HS256"]) (or your fixed algorithm),
+          without turning off verify_signature and without "none"; sign with a real algorithm.
+    pattern-either:
+      - pattern: '{..., "verify_signature": False, ...}'
+      - pattern: jwt.decode(..., verify=False, ...)
+      - pattern: jwt.decode(..., algorithms=[..., "none", ...], ...)
+      - pattern: jwt.encode(..., algorithm="none", ...)
+
+  # jsonwebtoken: algorithms con "none" en las opciones de verify acepta tokens sin firma, y
+  # sign con algorithm: "none" los emite. jwt.decode no se marca: su documentación advierte que
+  # no verifica, pero también se usa con tokens ya verificados o para leer la cabecera.
+  - id: basalto.javascript.jwt-sin-verificar
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: JWT con el algoritmo none.
+    metadata:
+      cwe: CWE-347
+      mensaje:
+        es: JWT que acepta o se firma con el algoritmo "none" (sin firma).
+        en: JWT that accepts or is signed with the "none" algorithm (no signature).
+      directriz:
+        es: >-
+          Verifica con jwt.verify(token, clave, { algorithms: ["HS256"] }) (o el algoritmo fijo
+          que uses) y firma con un algoritmo real; nunca incluyas "none".
+        en: >-
+          Verify with jwt.verify(token, key, { algorithms: ["HS256"] }) (or your fixed
+          algorithm) and sign with a real algorithm; never include "none".
+    pattern-either:
+      - pattern: '{..., algorithms: [..., "none", ...], ...}'
+      - pattern: '$J.sign($P, $K, {..., algorithm: "none", ...}, ...)'

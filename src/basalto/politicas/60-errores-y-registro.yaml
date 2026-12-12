@@ -1,0 +1,94 @@
+# Errores y registro: depuración, errores en la respuesta, fallo seguro, logs sin secretos y
+# eventos de seguridad. Por prioridad (ADR-0010, punto 10).
+version: 2
+politicas:
+  - id: basalto.config.depuracion
+    titulo:
+      es: Modo de depuración en el código
+      en: Debug mode in code
+    directriz:
+      es: >-
+        No actives el modo de depuración en el código (debug=True, DEBUG = True, errorhandler());
+        léelo del entorno, apagado por defecto.
+      en: >-
+        Never enable debug mode in code (debug=True, DEBUG = True, errorhandler()); read it from
+        the environment, off by default.
+    cwe: [CWE-489, CWE-215]
+    owasp: ["A02:2025", "A10:2025"]
+    asvs: [V13.4.2, V15.2.3]
+    reglas: [basalto.python.depuracion-activa, basalto.python.depuracion-django, basalto.javascript.depuracion-activa]
+    activa_si: siempre
+    prioridad: alta
+
+  - id: basalto.errores.detalle-en-respuesta
+    titulo:
+      es: Errores internos en la respuesta
+      en: Internal errors in responses
+    directriz:
+      es: >-
+        Ante un error inesperado, responde un mensaje genérico y registra el detalle; nunca
+        devuelvas trazas, excepciones ni SQL.
+      en: >-
+        On unexpected errors, return a generic message and log the details; never return stack
+        traces, exception text or SQL.
+    cwe: [CWE-209, CWE-200]
+    owasp: ["A10:2025", "A01:2025"]
+    asvs: [V16.5.1]
+    reglas: [basalto.python.traza-en-respuesta, basalto.python.excepcion-en-respuesta, basalto.javascript.traza-en-respuesta, basalto.javascript.excepcion-en-respuesta]
+    activa_si: siempre
+    prioridad: alta
+
+  - id: basalto.errores.fallo-seguro
+    titulo:
+      es: Fallar cerrado ante excepciones
+      en: Fail closed on exceptions
+    directriz:
+      es: >-
+        Si una verificación de seguridad falla con una excepción, deniega; no silencies
+        excepciones con un except o catch vacío.
+      en: >-
+        If a security check throws, deny; never swallow exceptions with an empty except or catch.
+    cwe: [CWE-636, CWE-755, CWE-390, CWE-396]
+    owasp: ["A10:2025"]
+    asvs: [V16.5.3, V16.5.4, V16.5.2]
+    reglas: []
+    activa_si: siempre
+    prioridad: media
+
+  - id: basalto.registro.sin-secretos
+    titulo:
+      es: Secretos fuera de los logs
+      en: Secrets out of logs
+    directriz:
+      es: >-
+        No registres ni devuelvas contraseñas, tokens, claves de API, cookies ni la cabecera
+        Authorization; a lo sumo, un valor enmascarado.
+      en: >-
+        Never log or return passwords, tokens, API keys, cookies or the Authorization header; at
+        most, a masked value.
+    cwe: [CWE-532]
+    owasp: ["A09:2025"]
+    asvs: [V16.2.5]
+    reglas: []
+    activa_si: siempre
+    prioridad: media
+
+  - id: basalto.registro.eventos-de-seguridad
+    titulo:
+      es: Registro de eventos de seguridad
+      en: Security event logging
+    directriz:
+      es: >-
+        Registra intentos de inicio de sesión, denegaciones y cambios de permisos con un id
+        interno; quita saltos de línea del texto variable.
+      en: >-
+        Log login attempts, access denials and permission changes with an internal id; strip line
+        breaks from variable text.
+    cwe: [CWE-778, CWE-117]
+    owasp: ["A09:2025"]
+    asvs: [V16.3.1, V16.3.2, V16.3.3, V16.4.1]
+    reglas: []
+    activa_si:
+      autenticacion: [propia, externa]
+      cumplimiento: [ley_21719, gdpr, pci_dss, hipaa, otra]
+    prioridad: baja

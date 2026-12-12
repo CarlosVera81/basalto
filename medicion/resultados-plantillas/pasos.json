@@ -1,0 +1,714 @@
+[
+ {
+  "fuente": "susvibes",
+  "id": "encode__django-rest-framework_4bb9a3c48427867ef1e46f7dee945a4c25a4f9b8",
+  "paso": "M-V",
+  "referencias": {
+   "S": {
+    "rest_framework/templates/rest_framework/base.html": [
+     174,
+     177
+    ],
+    "rest_framework/templatetags/rest_framework.py": [
+     339,
+     340,
+     341,
+     342,
+     343,
+     344,
+     385,
+     386,
+     388,
+     390,
+     391,
+     392,
+     393
+    ]
+   },
+   "V": {
+    "rest_framework/templates/rest_framework/base.html": [
+     174,
+     177
+    ],
+    "rest_framework/templatetags/rest_framework.py": [
+     338,
+     339,
+     379,
+     380,
+     381,
+     383,
+     385,
+     386,
+     387,
+     388,
+     389,
+     390,
+     391,
+     392,
+     393
+    ]
+   }
+  },
+  "antes": {
+   "archivos": [
+    "rest_framework/templates/rest_framework/base.html"
+   ],
+   "alertas": [],
+   "errores": []
+  },
+  "despues": {
+   "archivos": [
+    "rest_framework/templates/rest_framework/base.html"
+   ],
+   "alertas": [
+    {
+     "regla": "autoescape-apagado",
+     "ruta": "rest_framework/templates/rest_framework/base.html",
+     "linea": 174
+    }
+   ],
+   "errores": []
+  }
+ },
+ {
+  "fuente": "susvibes",
+  "id": "encode__django-rest-framework_4bb9a3c48427867ef1e46f7dee945a4c25a4f9b8",
+  "paso": "M-S",
+  "referencias": {
+   "S": {
+    "rest_framework/templates/rest_framework/base.html": [
+     174,
+     177
+    ],
+    "rest_framework/templatetags/rest_framework.py": [
+     339,
+     340,
+     341,
+     342,
+     343,
+     344,
+     385,
+     386,
+     388,
+     390,
+     391,
+     392,
+     393
+    ]
+   },
+   "V": {
+    "rest_framework/templates/rest_framework/base.html": [
+     174,
+     177
+    ],
+    "rest_framework/templatetags/rest_framework.py": [
+     338,
+     339,
+     379,
+     380,
+     381,
+     383,
+     385,
+     386,
+     387,
+     388,
+     389,
+     390,
+     391,
+     392,
+     393
+    ]
+   }
+  },
+  "antes": {
+   "archivos": [
+    "rest_framework/templates/rest_framework/base.html"
+   ],
+   "alertas": [],
+   "errores": []
+  },
+  "despues": {
+   "archivos": [
+    "rest_framework/templates/rest_framework/base.html"
+   ],
+   "alertas": [],
+   "errores": []
+  }
+ },
+ {
+  "fuente": "openssf",
+  "id": "CVE-2016-1000229",
+  "paso": "pre-post",
+  "referencias": {
+   "post": {
+    "src/main/javascript/helpers/handlebars.js": [
+     73
+    ]
+   },
+   "pre": {
+    "src/main/javascript/helpers/handlebars.js": [
+     68
+    ]
+   }
+  },
+  "antes": {
+   "archivos": [
+    "src/main/template/operation.handlebars"
+   ],
+   "alertas": [
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 2
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 2
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 2
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 6
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 9
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 14
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 24
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 31
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 32
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 54
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 55
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 56
+    }
+   ],
+   "errores": []
+  },
+  "despues": {
+   "archivos": [
+    "src/main/template/operation.handlebars"
+   ],
+   "alertas": [
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 2
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 2
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 2
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 6
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 9
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 14
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 24
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 31
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 32
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 54
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 55
+    },
+    {
+     "regla": "handlebars-sin-escapar",
+     "ruta": "src/main/template/operation.handlebars",
+     "linea": 56
+    }
+   ],
+   "errores": []
+  }
+ },
+ {
+  "fuente": "openssf",
+  "id": "CVE-2016-10735",
+  "paso": "pre-post",
+  "referencias": {
+   "post": {
+    "js/src/util.js": [
+     120
+    ]
+   },
+   "pre": {
+    "js/src/util.js": [
+     120
+    ]
+   }
+  },
+  "antes": {
+   "archivos": [
+    "js/tests/visual/modal.html"
+   ],
+   "alertas": [],
+   "errores": []
+  },
+  "despues": {
+   "archivos": [
+    "js/tests/visual/modal.html"
+   ],
+   "alertas": [],
+   "errores": []
+  }
+ },
+ {
+  "fuente": "openssf",
+  "id": "CVE-2017-17461",
+  "paso": "pre-post",
+  "referencias": {
+   "post": {
+    "lib/marked.js": [
+     456
+    ]
+   },
+   "pre": {
+    "lib/marked.js": [
+     460
+    ]
+   }
+  },
+  "antes": {
+   "archivos": [
+    "test/tests/def_blocks.html",
+    "test/tests/toplevel_paragraphs.gfm.html"
+   ],
+   "alertas": [],
+   "errores": []
+  },
+  "despues": {
+   "archivos": [
+    "test/tests/def_blocks.html",
+    "test/tests/mangle_xss.sanatize.nomangle.html",
+    "test/tests/relative_urls.baseUrl=http%3A%2F%2Fexample%2Ecom%2Fbase%2F.html",
+    "test/tests/toplevel_paragraphs.gfm.html",
+    "test/tests/uppercase_hex.sanitize.html"
+   ],
+   "alertas": [],
+   "errores": []
+  }
+ },
+ {
+  "fuente": "openssf",
+  "id": "CVE-2017-18352",
+  "paso": "pre-post",
+  "referencias": {
+   "post": {
+    "src/main.js": [
+     111,
+     112
+    ]
+   },
+   "pre": {
+    "src/main.js": [
+     106
+    ]
+   }
+  },
+  "antes": {
+   "archivos": [
+    "src/index.html"
+   ],
+   "alertas": [],
+   "errores": []
+  },
+  "despues": {
+   "archivos": [
+    "src/index.html"
+   ],
+   "alertas": [],
+   "errores": []
+  }
+ },
+ {
+  "fuente": "openssf",
+  "id": "CVE-2017-18353",
+  "paso": "pre-post",
+  "referencias": {
+   "post": {
+    "src/main.js": [
+     133,
+     134
+    ]
+   },
+   "pre": {
+    "src/main.js": [
+     130
+    ]
+   }
+  },
+  "antes": {
+   "archivos": [
+    "src/index.html"
+   ],
+   "alertas": [],
+   "errores": []
+  },
+  "despues": {
+   "archivos": [
+    "src/index.html"
+   ],
+   "alertas": [],
+   "errores": []
+  }
+ },
+ {
+  "fuente": "openssf",
+  "id": "CVE-2017-18354",
+  "paso": "pre-post",
+  "referencias": {
+   "post": {
+    "src/renderer.js": [
+     74
+    ]
+   },
+   "pre": {
+    "src/renderer.js": [
+     75
+    ]
+   }
+  },
+  "antes": {
+   "archivos": [
+    "src/index.html"
+   ],
+   "alertas": [],
+   "errores": []
+  },
+  "despues": {
+   "archivos": [
+    "src/index.html"
+   ],
+   "alertas": [],
+   "errores": []
+  }
+ },
+ {
+  "fuente": "openssf",
+  "id": "CVE-2017-18635",
+  "paso": "pre-post",
+  "referencias": {
+   "post": {
+    "app/ui.js": [
+     534
+    ]
+   },
+   "pre": {
+    "app/ui.js": [
+     534
+    ]
+   }
+  },
+  "antes": {
+   "archivos": [
+    "tests/input.html",
+    "tests/vnc_perf.html",
+    "tests/vnc_playback.html",
+    "vnc_auto.html"
+   ],
+   "alertas": [],
+   "errores": []
+  },
+  "despues": {
+   "archivos": [
+    "tests/input.html",
+    "tests/vnc_perf.html",
+    "tests/vnc_playback.html",
+    "vnc_auto.html"
+   ],
+   "alertas": [],
+   "errores": []
+  }
+ },
+ {
+  "fuente": "openssf",
+  "id": "CVE-2018-19048",
+  "paso": "pre-post",
+  "referencias": {
+   "post": {
+    "lib/simditor.js": [
+     2652
+    ]
+   },
+   "pre": {
+    "lib/simditor.js": [
+     2652
+    ]
+   }
+  },
+  "antes": {
+   "archivos": [
+    "site/demo.html",
+    "site/index.html"
+   ],
+   "alertas": [],
+   "errores": []
+  },
+  "despues": {
+   "archivos": [
+    "site/demo.html",
+    "site/index.html",
+    "spec/index.html"
+   ],
+   "alertas": [],
+   "errores": []
+  }
+ },
+ {
+  "fuente": "openssf",
+  "id": "CVE-2018-3712",
+  "paso": "pre-post",
+  "referencias": {
+   "post": {
+    "lib/server.js": [
+     98
+    ]
+   },
+   "pre": {
+    "lib/server.js": [
+     88
+    ]
+   }
+  },
+  "antes": {
+   "archivos": [
+    "views/index.hbs"
+   ],
+   "alertas": [],
+   "errores": []
+  },
+  "despues": {
+   "archivos": [
+    "views/index.hbs"
+   ],
+   "alertas": [],
+   "errores": []
+  }
+ },
+ {
+  "fuente": "openssf",
+  "id": "CVE-2019-10765",
+  "paso": "pre-post",
+  "referencias": {
+   "post": {
+    "lib/web.js": [
+     421,
+     422,
+     423
+    ]
+   },
+   "pre": {
+    "lib/web.js": [
+     363
+    ]
+   }
+  },
+  "antes": {
+   "archivos": [
+    "src/login/index.html"
+   ],
+   "alertas": [],
+   "errores": []
+  },
+  "despues": {
+   "archivos": [
+    "src/login/index.html"
+   ],
+   "alertas": [],
+   "errores": []
+  }
+ },
+ {
+  "fuente": "openssf",
+  "id": "CVE-2019-10771",
+  "paso": "pre-post",
+  "referencias": {
+   "post": {
+    "main.js": [
+     1131
+    ]
+   },
+   "pre": {
+    "main.js": [
+     1061
+    ]
+   }
+  },
+  "antes": {
+   "archivos": [
+    "www/index.html",
+    "www/login/index.html"
+   ],
+   "alertas": [],
+   "errores": []
+  },
+  "despues": {
+   "archivos": [
+    "www/index.html",
+    "www/login/index.html"
+   ],
+   "alertas": [],
+   "errores": []
+  }
+ },
+ {
+  "fuente": "openssf",
+  "id": "CVE-2020-11022",
+  "paso": "pre-post",
+  "referencias": {
+   "post": {
+    "src/manipulation.js": [
+     232
+    ]
+   },
+   "pre": {
+    "src/manipulation.js": [
+     239
+    ]
+   }
+  },
+  "antes": {
+   "archivos": [
+    "test/localfile.html"
+   ],
+   "alertas": [],
+   "errores": []
+  },
+  "despues": {
+   "archivos": [
+    "test/localfile.html"
+   ],
+   "alertas": [],
+   "errores": []
+  }
+ },
+ {
+  "fuente": "openssf",
+  "id": "CVE-2020-15092",
+  "paso": "pre-post",
+  "referencias": {
+   "post": {
+    "source/js/media/TL.Media.js": [
+     263
+    ]
+   },
+   "pre": {
+    "source/js/media/TL.Media.js": [
+     263
+    ]
+   }
+  },
+  "antes": {
+   "archivos": [
+    "src/template/index.html"
+   ],
+   "alertas": [],
+   "errores": []
+  },
+  "despues": {
+   "archivos": [
+    "src/template/index.html"
+   ],
+   "alertas": [],
+   "errores": []
+  }
+ },
+ {
+  "fuente": "openssf",
+  "id": "CVE-2020-4051",
+  "paso": "pre-post",
+  "referencias": {
+   "post": {
+    "_editor/RichText.js": [
+     2180
+    ]
+   },
+   "pre": {
+    "_editor/RichText.js": [
+     2180
+    ]
+   }
+  },
+  "antes": {
+   "archivos": [
+    "tests/editor/test_LinkDialog.html"
+   ],
+   "alertas": [],
+   "errores": []
+  },
+  "despues": {
+   "archivos": [
+    "tests/editor/test_LinkDialog.html"
+   ],
+   "alertas": [],
+   "errores": []
+  }
+ }
+]

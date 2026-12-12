@@ -1,0 +1,1114 @@
+# Reglas de las políticas de inyección de `politicas/10-inyeccion.yaml` (ADR-0010, puntos 1 y
+# 5): SQL y NoSQL, shell, eval y plantillas, y deserialización. Escritas desde la definición de
+# cada CWE y la documentación de cada API, no desde consultas de CodeQL ni reglas de Semgrep
+# (ADR-0010, punto 6). metadata.mensaje y metadata.directriz son lo que el gate le devuelve al
+# agente, en el idioma del registro (ADR-0010, punto 9); message es el que exige Opengrep y
+# basalto no lo usa. severity ERROR bloquea y WARNING avisa (ADR-0010, punto 3).
+#
+# Modelo de armado de texto (punto 5): se marca el texto variable que llega al intérprete venga de
+# donde venga el dato. No cuentan como texto variable un valor constante (literal o variable con
+# valor literal), un número (int(), parseInt()) ni, en SQL, una unión de fragmentos (join) o un
+# condicional, cuyas partes se revisan por separado. Ante la duda se prefiere no marcar: las
+# reglas ERROR bloquean. Las de NoSQL con objetos de la petición siguen el dato desde la
+# petición y solo avisan.
+rules:
+  # ---------------------------------------------------------------- SQL y NoSQL (CWE-89, 943)
+  - id: basalto.python.sql-armado
+    languages: [python]
+    severity: ERROR
+    message: Consulta SQL armada con texto variable.
+    metadata:
+      cwe: CWE-89
+      mensaje:
+        es: Consulta SQL armada con texto variable (f-string, %, + o .format).
+        en: SQL query built from variable text (f-string, %, + or .format).
+      directriz:
+        es: >-
+          Pasa los valores como parámetros (cursor.execute("... WHERE id = ?", (id,)),
+          text("... WHERE id = :id") con {"id": id}, raw("... %s", [id])), no con f-strings, %, +
+          ni .format(); un nombre de tabla o columna, elígelo de una lista fija.
+        en: >-
+          Pass the values as parameters (cursor.execute("... WHERE id = ?", (id,)),
+          text("... WHERE id = :id") with {"id": id}, raw("... %s", [id])), not with f-strings, %,
+          + or .format(); pick table or column names from a fixed list.
+    mode: taint
+    pattern-sources:
+      - patterns:
+          - pattern-either:
+              - pattern: f"...{$X}..."
+              - pattern: '"..." % $X'
+              - pattern: '"..." + $X'
+              - pattern: $X + "..."
+              - pattern: '"...".format(..., $X, ...)'
+              - pattern: '"...".format(..., $K=$X, ...)'
+          # No son texto variable: constantes, números, uniones de fragmentos (las condiciones
+          # "a = ?" de un WHERE dinámico o los marcadores de un IN) y condicionales, cuyas ramas
+          # se revisan por separado. El dato que llegó armado a esos fragmentos sigue marcado.
+          - metavariable-pattern:
+              metavariable: $X
+              patterns:
+                - pattern-not: '"..."'
+                - pattern-not: int(...)
+                - pattern-not: float(...)
+                - pattern-not: len(...)
+                - pattern-not: '"...".join(...)'
+                - pattern-not: $A if $C else $B
+          - pattern-not-inside: |
+              $X = int(...)
+              ...
+          - pattern-not-inside: |
+              $X = float(...)
+              ...
+          - pattern-not-inside: |
+              $X = len(...)
+              ...
+          - pattern-not-inside: |
+              $X = "...".join(...)
+              ...
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              # DB-API (sqlite3, psycopg, mysqlclient...), aiosqlite, asyncpg y SQLAlchemy
+              # (Connection y Session.execute con texto).
+              - pattern: $C.execute($Q, ...)
+              - pattern: $C.executemany($Q, ...)
+              - pattern: $C.executescript($Q, ...)
+              - pattern: $C.execute_fetchall($Q, ...)
+              - pattern: $C.execute_insert($Q, ...)
+              - pattern: $C.exec_driver_sql($Q, ...)
+              - pattern: $C.fetchrow($Q, ...)
+              - pattern: $C.fetchval($Q, ...)
+              - pattern: sqlalchemy.text($Q, ...)
+              - pattern: sqlalchemy.sql.text($Q, ...)
+              - pattern: sqlalchemy.sql.expression.text($Q, ...)
+              - pattern: sqlmodel.text($Q, ...)
+              - pattern: pandas.read_sql($Q, ...)
+              - pattern: pandas.read_sql_query($Q, ...)
+              # Django
+              - pattern: $M.objects.raw($Q, ...)
+              - pattern: $QS.extra(..., where=$Q, ...)
+              - pattern: $QS.extra(..., select=$Q, ...)
+              - pattern: $QS.extra(..., tables=$Q, ...)
+              - pattern: $QS.extra(..., order_by=$Q, ...)
+              - pattern: RawSQL($Q, ...)
+              - pattern: django.db.models.expressions.RawSQL($Q, ...)
+          - focus-metavariable: $Q
+      # asyncpg: fetch es un nombre común (tornado.httpclient también lo usa); solo cuenta sobre
+      # una conexión de asyncpg.
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  async with $P.acquire() as $C:
+                    ...
+              - pattern-inside: |
+                  $C = await asyncpg.connect(...)
+                  ...
+              - pattern-inside: |
+                  $C = await asyncpg.create_pool(...)
+                  ...
+              - pattern-inside: |
+                  def $F(..., $C: asyncpg.Connection, ...):
+                    ...
+              - pattern-inside: |
+                  def $F(..., $C: asyncpg.Pool, ...):
+                    ...
+          - pattern: $C.fetch($Q, ...)
+          - focus-metavariable: $Q
+
+  - id: basalto.javascript.sql-armado
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Consulta SQL armada con texto variable.
+    metadata:
+      cwe: CWE-89
+      mensaje:
+        es: Consulta SQL armada con texto variable (template literal con ${} o concatenación).
+        en: SQL query built from variable text (template literal with ${} or concatenation).
+      directriz:
+        es: >-
+          Pasa los valores como parámetros (db.query("... WHERE id = ?", [id]),
+          pool.query("... WHERE id = $1", [id]), knex.raw("... = ?", [id]), sequelize.query con
+          replacements), no con ${} ni +; un nombre de tabla o columna, elígelo de una lista
+          fija.
+        en: >-
+          Pass the values as parameters (db.query("... WHERE id = ?", [id]),
+          pool.query("... WHERE id = $1", [id]), knex.raw("... = ?", [id]), sequelize.query with
+          replacements), not with ${} or +; pick table or column names from a fixed list.
+    mode: taint
+    pattern-sources:
+      # La fuente es el valor que se interpola o se concatena, no el texto entero: así se
+      # descartan los valores que no son texto variable.
+      - patterns:
+          - pattern-either:
+              - pattern-inside: '`...${$X}...`'
+              - pattern-inside: '"..." + $X'
+              - pattern-inside: $X + "..."
+          - pattern: $X
+          # No son texto variable: constantes, números, valores escapados por el driver, uniones
+          # de fragmentos (las condiciones "a = ?" de un WHERE dinámico o los marcadores de un
+          # IN) y condicionales, cuyas ramas se revisan por separado. El dato que llegó armado a
+          # esos fragmentos sigue marcado.
+          - pattern-not: '"..."'
+          - pattern-not: Number(...)
+          - pattern-not: parseInt(...)
+          - pattern-not: parseFloat(...)
+          - pattern-not: $A.length
+          - pattern-not: $I + 1
+          - pattern-not: $C.escape(...)
+          - pattern-not: $C.escapeId(...)
+          - pattern-not: $C.escapeLiteral(...)
+          - pattern-not: $C.escapeIdentifier(...)
+          - pattern-not: $A.join(...)
+          - pattern-not: '"...".repeat(...)'
+          - pattern-not: '$C ? $A : $B'
+          - pattern-not-inside: |
+              $X = Number(...)
+              ...
+          - pattern-not-inside: |
+              $X = parseInt(...)
+              ...
+          - pattern-not-inside: |
+              $X = $A.join(...)
+              ...
+          # Las plantillas etiquetadas (sql`...`, SQL`...`) parametrizan los valores.
+          - pattern-not-inside: $TAG`...`
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              # mysql, mysql2, pg, Sequelize, TypeORM y Knex.
+              - pattern: $DB.query($Q, ...)
+              - pattern: '$DB.query({..., sql: $Q, ...}, ...)'
+              - pattern: '$DB.query({..., text: $Q, ...}, ...)'
+              - pattern: '$DB.execute($Q, ...)'
+              - pattern: '$DB.execute({..., sql: $Q, ...}, ...)'
+              - pattern: $DB.$queryRawUnsafe($Q, ...)
+              - pattern: $DB.$executeRawUnsafe($Q, ...)
+              - patterns:
+                  - pattern: $K.$RAW($Q, ...)
+                  - metavariable-regex:
+                      metavariable: $RAW
+                      regex: ^(raw|whereRaw|orWhereRaw|andWhereRaw|havingRaw|orHavingRaw|orderByRaw|groupByRaw|joinRaw|fromRaw)$
+              - patterns:
+                  - pattern: $S.literal($Q)
+                  - metavariable-regex:
+                      metavariable: $S
+                      regex: (?i)^sequelize$
+          - focus-metavariable: $Q
+      # sqlite3, better-sqlite3 y sqlite: run, all, get o exec son nombres comunes (Map.get,
+      # RegExp.exec); solo cuentan sobre una base abierta en el mismo archivo.
+      - patterns:
+          - pattern-either:
+              - patterns:
+                  - pattern-inside: |
+                      $DB = new $CLS(...)
+                      ...
+                  - metavariable-regex:
+                      metavariable: $CLS
+                      regex: ^(.*\.)?Database$
+              - pattern-inside: |
+                  $DB = await open({..., driver: $DRV, ...})
+                  ...
+              - pattern-inside: |
+                  $DB = await $SQ.open({..., driver: $DRV, ...})
+                  ...
+          - pattern: $DB.$M($Q, ...)
+          - metavariable-regex:
+              metavariable: $M
+              regex: ^(run|all|get|each|exec|prepare)$
+          - focus-metavariable: $Q
+
+  - id: basalto.python.nosql-where
+    languages: [python]
+    severity: ERROR
+    message: Operador $where de MongoDB con JavaScript variable.
+    metadata:
+      cwe: CWE-943
+      mensaje:
+        es: Operador $where de MongoDB con un texto de JavaScript variable.
+        en: MongoDB $where operator with variable JavaScript text.
+      directriz:
+        es: >-
+          No uses $where con texto variable: expresa el filtro con operadores de consulta
+          ({"nombre": nombre}, {"edad": {"$gt": edad}}) o con $expr, que no ejecutan JavaScript.
+        en: >-
+          Do not use $where with variable text: express the filter with query operators
+          ({"name": name}, {"age": {"$gt": age}}) or $expr, which do not run JavaScript.
+    patterns:
+      - pattern: '{..., "$where": $W, ...}'
+      - metavariable-pattern:
+          metavariable: $W
+          patterns:
+            - pattern-not: '"..."'
+            - pattern-not: $CODE("...")
+      - focus-metavariable: $W
+
+  - id: basalto.javascript.nosql-where
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Operador $where de MongoDB con JavaScript variable.
+    metadata:
+      cwe: CWE-943
+      mensaje:
+        es: Operador $where de MongoDB o Mongoose con un texto de JavaScript variable.
+        en: MongoDB or Mongoose $where operator with variable JavaScript text.
+      directriz:
+        es: >-
+          No uses $where con texto variable: expresa el filtro con operadores de consulta
+          ({nombre: String(nombre)}, {edad: {$gt: Number(edad)}}) o con $expr, que no ejecutan
+          JavaScript.
+        en: >-
+          Do not use $where with variable text: express the filter with query operators
+          ({name: String(name)}, {age: {$gt: Number(age)}}) or $expr, which do not run
+          JavaScript.
+    patterns:
+      - pattern-either:
+          - pattern: '{..., $where: $W, ...}'
+          - pattern: '{..., "$where": $W, ...}'
+          - pattern: $Q.$where($W)
+      - metavariable-pattern:
+          metavariable: $W
+          patterns:
+            - pattern-not: '"..."'
+            - pattern-not: 'function (...) {...}'
+            - pattern-not: '($...P) => $B'
+      # Un template literal sin ${...} es constante.
+      - metavariable-regex:
+          metavariable: $W
+          regex: ^(?!`[^`$]*`$)
+      - focus-metavariable: $W
+
+  - id: basalto.python.nosql-filtro-de-peticion
+    languages: [python]
+    severity: WARNING
+    message: Filtro de MongoDB con un objeto de la petición.
+    metadata:
+      cwe: CWE-943
+      mensaje:
+        es: >-
+          Filtro de MongoDB con un objeto que viene de la petición: puede traer operadores como
+          $ne, $gt o $where.
+        en: >-
+          MongoDB filter with an object that comes from the request: it can carry operators such
+          as $ne, $gt or $where.
+      directriz:
+        es: >-
+          Arma el filtro con escalares validados (str(datos["nombre"]), ObjectId(id)) o valida el
+          cuerpo con un modelo de tipos fijos (Pydantic); no pases a find un dict de la petición.
+        en: >-
+          Build the filter from validated scalars (str(data["name"]), ObjectId(id)) or validate
+          the body with a fixed-type model (Pydantic); never pass a request dict to find.
+    mode: taint
+    pattern-sources:
+      # Flask: el cuerpo JSON y los formularios convertidos en dict.
+      - pattern: flask.request.json
+      - pattern: flask.request.get_json(...)
+      - pattern: flask.request.args.to_dict(...)
+      - pattern: flask.request.form.to_dict(...)
+      - pattern: flask.request.values.to_dict(...)
+      # Django: el cuerpo JSON de la vista.
+      - pattern: json.loads(request.body, ...)
+      - pattern: json.loads(request.body.decode(...), ...)
+      # FastAPI: el cuerpo JSON leído del Request y los parámetros de cuerpo tipados como dict.
+      - patterns:
+          - pattern-inside: |
+              def $H(..., $R: Request, ...):
+                ...
+          - pattern: await $R.json()
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  @$APP.$VERBO(...)
+                  def $H(..., $P: dict, ...):
+                    ...
+              - pattern-inside: |
+                  @$APP.$VERBO(...)
+                  def $H(..., $P: dict = $D, ...):
+                    ...
+              - pattern-inside: |
+                  @$APP.$VERBO(...)
+                  def $H(..., $P: dict[...], ...):
+                    ...
+              - pattern-inside: |
+                  @$APP.$VERBO(...)
+                  def $H(..., $P: dict[...] = $D, ...):
+                    ...
+              - pattern-inside: |
+                  @$APP.$VERBO(...)
+                  def $H(..., $P: typing.Dict[...], ...):
+                    ...
+              - pattern-inside: |
+                  @$APP.$VERBO(...)
+                  def $H(..., $P: typing.Dict[...] = $D, ...):
+                    ...
+          - metavariable-regex:
+              metavariable: $VERBO
+              regex: ^(get|post|put|patch|delete|api_route)$
+          - pattern: $P
+    pattern-sanitizers:
+      - pattern: str(...)
+      - pattern: int(...)
+      - pattern: float(...)
+      - pattern: bool(...)
+      - pattern: bson.ObjectId(...)
+      - pattern: bson.objectid.ObjectId(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $COL.$METODO($F, ...)
+              - pattern: $COL.$METODO(filter=$F, ...)
+          - metavariable-regex:
+              metavariable: $METODO
+              regex: ^(find|find_one|find_one_and_update|find_one_and_delete|find_one_and_replace|update_one|update_many|delete_one|delete_many|replace_one|count_documents)$
+          - focus-metavariable: $F
+      - patterns:
+          - pattern: $M.objects(..., __raw__=$F, ...)
+          - focus-metavariable: $F
+
+  - id: basalto.javascript.nosql-filtro-de-peticion
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Filtro de MongoDB con un objeto de la petición.
+    metadata:
+      cwe: CWE-943
+      mensaje:
+        es: >-
+          Filtro de MongoDB o Mongoose con un valor de req.body, req.query o un JSON de la
+          petición: puede traer operadores como $ne, $gt o $where.
+        en: >-
+          MongoDB or Mongoose filter with a value from req.body, req.query or request JSON: it can
+          carry operators such as $ne, $gt or $where.
+      directriz:
+        es: >-
+          Convierte cada valor del filtro a escalar (String(req.body.email), new ObjectId(id)) o
+          valídalo con un esquema; con Mongoose también sirve sanitizeFilter.
+        en: >-
+          Convert each filter value to a scalar (String(req.body.email), new ObjectId(id)) or
+          validate it with a schema; with Mongoose, sanitizeFilter also works.
+    mode: taint
+    pattern-sources:
+      - patterns:
+          - pattern-either:
+              - pattern: $REQ.body
+              - pattern: $REQ.query
+          - metavariable-regex:
+              metavariable: $REQ
+              regex: ^(req|request)$
+      # Node sin framework: el JSON del cuerpo, leído en el servidor.
+      - patterns:
+          - pattern-either:
+              - pattern-inside: http.createServer(...)
+              - pattern-inside: https.createServer(...)
+              - patterns:
+                  - pattern-inside: $REQ.on("end", ...)
+                  - metavariable-regex:
+                      metavariable: $REQ
+                      regex: ^(req|request)$
+          - pattern: JSON.parse(...)
+    pattern-sanitizers:
+      - pattern: String(...)
+      - pattern: Number(...)
+      - pattern: parseInt(...)
+      - pattern: parseFloat(...)
+      - pattern: Boolean(...)
+      - pattern: $X.toString()
+      - pattern: '`...`'
+      - pattern: new ObjectId(...)
+      - pattern: new $M.ObjectId(...)
+      - pattern: new $M.Types.ObjectId(...)
+      - pattern: $M.Types.ObjectId(...)
+      - pattern: $M.sanitizeFilter(...)
+      - pattern: sanitizeFilter(...)
+    pattern-sinks:
+      - patterns:
+          - pattern: $M.$METODO($F, ...)
+          - metavariable-regex:
+              metavariable: $METODO
+              regex: ^(find|findOne|findOneAndUpdate|findOneAndDelete|findOneAndReplace|findOneAndRemove|updateOne|updateMany|deleteOne|deleteMany|replaceOne|countDocuments|count|exists)$
+          # Array.prototype.find recibe una función.
+          - pattern-not: $M.$METODO(($...P) => $B, ...)
+          - pattern-not: $M.$METODO(function (...) {...}, ...)
+          # Mongoose con sanitizeFilter quita los operadores del filtro.
+          - pattern-not-inside: |
+              $MG.set("sanitizeFilter", true)
+              ...
+          - focus-metavariable: $F
+
+  # ---------------------------------------------------------------- shell (CWE-78)
+  - id: basalto.python.shell-con-entrada
+    languages: [python]
+    severity: ERROR
+    message: Comando de shell armado con un valor variable.
+    metadata:
+      cwe: CWE-78
+      mensaje:
+        es: Comando de shell armado con un valor variable.
+        en: Shell command built from a variable value.
+      directriz:
+        es: >-
+          Ejecuta el programa con una lista de argumentos y sin shell
+          (subprocess.run(["programa", "--", arg], check=True)); no uses shell=True, os.system,
+          os.popen, sh -c ni create_subprocess_shell con texto que incluya valores variables.
+        en: >-
+          Run the program with an argument list and no shell
+          (subprocess.run(["program", "--", arg], check=True)); do not use shell=True, os.system,
+          os.popen, sh -c or create_subprocess_shell with text that includes variable values.
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.$F($CMD, ..., shell=True, ...)
+          - pattern: subprocess.getoutput($CMD, ...)
+          - pattern: subprocess.getstatusoutput($CMD, ...)
+          - pattern: os.system($CMD)
+          - pattern: os.popen($CMD, ...)
+          - pattern: asyncio.create_subprocess_shell($CMD, ...)
+          - pattern: $LOOP.subprocess_shell($FABRICA, $CMD, ...)
+          # Un shell explícito con la orden en -c.
+          - patterns:
+              - pattern-either:
+                  - pattern: subprocess.$F([$SH, "-c", $CMD, ...], ...)
+                  - pattern: asyncio.create_subprocess_exec($SH, "-c", $CMD, ...)
+              - metavariable-regex:
+                  metavariable: $SH
+                  regex: ^["'](/usr)?(/bin/)?(sh|bash|zsh|dash|ksh)["']$
+      # Constantes, listas cuyo programa es literal (con shell=True, el resto no lo lee el shell)
+      # y valores citados con shlex.
+      - metavariable-pattern:
+          metavariable: $CMD
+          patterns:
+            - pattern-not: '"..."'
+            - pattern-not: '["...", ...]'
+            - pattern-not: <... shlex.quote(...) ...>
+            - pattern-not: <... shlex.join(...) ...>
+      - pattern-not-inside: |
+          $CMD = <... shlex.quote(...) ...>
+          ...
+      - pattern-not-inside: |
+          $CMD = <... shlex.join(...) ...>
+          ...
+
+  - id: basalto.javascript.shell-con-entrada
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Comando de shell armado con un valor variable.
+    metadata:
+      cwe: CWE-78
+      mensaje:
+        es: Comando de shell armado con un valor variable.
+        en: Shell command built from a variable value.
+      directriz:
+        es: >-
+          Usa execFile o spawn con el programa y un arreglo de argumentos, sin shell
+          (execFile("programa", ["--", arg])); no armes con valores variables el texto de exec,
+          execSync, shell.exec de shelljs ni de sh -c, ni pases shell: true con ellos.
+        en: >-
+          Use execFile or spawn with the program and an argument array, without a shell
+          (execFile("program", ["--", arg])); do not build the text of exec, execSync, shelljs
+          shell.exec or sh -c from variable values, or pass shell: true with them.
+    options:
+      # Resuelve los alias de una sola asignación: const correr = require("child_process").exec.
+      symbolic_propagation: true
+    pattern-either:
+      # exec y execSync pasan siempre la orden por el shell, también en sus versiones con promesas
+      # (util.promisify, mz/child_process).
+      - patterns:
+          - pattern-either:
+              - pattern: child_process.$F($CMD, ...)
+              - pattern: require("child_process").$F($CMD, ...)
+              - pattern: require("node:child_process").$F($CMD, ...)
+              - pattern: require("mz/child_process").$F($CMD, ...)
+              - pattern: $U.promisify(child_process.$F)($CMD, ...)
+              - pattern: $U.promisify(require("child_process").$F)($CMD, ...)
+              - pattern: $U.promisify(require("node:child_process").$F)($CMD, ...)
+              - pattern: promisify(child_process.$F)($CMD, ...)
+              - pattern: promisify(require("child_process").$F)($CMD, ...)
+              - pattern: promisify(require("node:child_process").$F)($CMD, ...)
+              # El módulo con el prefijo «node:» va con sus formas de importar escritas una a una:
+              # Opengrep lo resuelve a child_process en Windows, pero no en Linux.
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          $CP = require("node:child_process")
+                          ...
+                      - pattern-inside: |
+                          import * as $CP from "node:child_process"
+                          ...
+                      - pattern-inside: |
+                          import $CP from "node:child_process"
+                          ...
+                  - pattern: $CP.$F($CMD, ...)
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          const {..., $F, ...} = require("node:child_process")
+                          ...
+                      - pattern-inside: |
+                          import {..., $F, ...} from "node:child_process"
+                          ...
+                  - pattern-either:
+                      - pattern: $F($CMD, ...)
+                      - pattern: promisify($F)($CMD, ...)
+                      - pattern: $U.promisify($F)($CMD, ...)
+              - patterns:
+                  - pattern-inside: |
+                      import {..., $F as $ALIAS, ...} from "node:child_process"
+                      ...
+                  - pattern-either:
+                      - pattern: $ALIAS($CMD, ...)
+                      - pattern: promisify($ALIAS)($CMD, ...)
+                      - pattern: $U.promisify($ALIAS)($CMD, ...)
+          - metavariable-regex:
+              metavariable: $F
+              regex: ^(exec|execSync)$
+          - metavariable-pattern:
+              metavariable: $CMD
+              patterns:
+                - pattern-not: '"..."'
+          # Un template literal sin ${...} es constante.
+          - metavariable-regex:
+              metavariable: $CMD
+              regex: ^(?!`[^`$]*`$)
+      # spawn, spawnSync, execFile y execFileSync con la opción shell y un valor variable en
+      # la orden...
+      - patterns:
+          - pattern-either:
+              - pattern: 'child_process.$F($CMD, ..., {..., shell: $SH, ...})'
+              - pattern: 'require("child_process").$F($CMD, ..., {..., shell: $SH, ...})'
+              - pattern: 'require("node:child_process").$F($CMD, ..., {..., shell: $SH, ...})'
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          $CP = require("node:child_process")
+                          ...
+                      - pattern-inside: |
+                          import * as $CP from "node:child_process"
+                          ...
+                      - pattern-inside: |
+                          import $CP from "node:child_process"
+                          ...
+                  - pattern: '$CP.$F($CMD, ..., {..., shell: $SH, ...})'
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          const {..., $F, ...} = require("node:child_process")
+                          ...
+                      - pattern-inside: |
+                          import {..., $F, ...} from "node:child_process"
+                          ...
+                  - pattern: '$F($CMD, ..., {..., shell: $SH, ...})'
+              - patterns:
+                  - pattern-inside: |
+                      import {..., $F as $ALIAS, ...} from "node:child_process"
+                      ...
+                  - pattern: '$ALIAS($CMD, ..., {..., shell: $SH, ...})'
+          - metavariable-regex:
+              metavariable: $F
+              regex: ^(spawn|spawnSync|execFile|execFileSync)$
+          - metavariable-pattern:
+              metavariable: $SH
+              patterns:
+                - pattern-not: 'false'
+          - metavariable-pattern:
+              metavariable: $CMD
+              patterns:
+                - pattern-not: '"..."'
+          - metavariable-regex:
+              metavariable: $CMD
+              regex: ^(?!`[^`$]*`$)
+      # ... o en los argumentos, que el shell lee unidos a la orden.
+      - patterns:
+          - pattern-either:
+              - pattern: 'child_process.$F($PROG, [..., $ARG, ...], {..., shell: $SH, ...})'
+              - pattern: 'require("child_process").$F($PROG, [..., $ARG, ...], {..., shell: $SH, ...})'
+              - pattern: 'require("node:child_process").$F($PROG, [..., $ARG, ...], {..., shell: $SH, ...})'
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          $CP = require("node:child_process")
+                          ...
+                      - pattern-inside: |
+                          import * as $CP from "node:child_process"
+                          ...
+                      - pattern-inside: |
+                          import $CP from "node:child_process"
+                          ...
+                  - pattern: '$CP.$F($PROG, [..., $ARG, ...], {..., shell: $SH, ...})'
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          const {..., $F, ...} = require("node:child_process")
+                          ...
+                      - pattern-inside: |
+                          import {..., $F, ...} from "node:child_process"
+                          ...
+                  - pattern: '$F($PROG, [..., $ARG, ...], {..., shell: $SH, ...})'
+              - patterns:
+                  - pattern-inside: |
+                      import {..., $F as $ALIAS, ...} from "node:child_process"
+                      ...
+                  - pattern: '$ALIAS($PROG, [..., $ARG, ...], {..., shell: $SH, ...})'
+          - metavariable-regex:
+              metavariable: $F
+              regex: ^(spawn|spawnSync|execFile|execFileSync)$
+          - metavariable-pattern:
+              metavariable: $SH
+              patterns:
+                - pattern-not: 'false'
+          - metavariable-pattern:
+              metavariable: $ARG
+              patterns:
+                - pattern-not: '"..."'
+          - metavariable-regex:
+              metavariable: $ARG
+              regex: ^(?!`[^`$]*`$)
+
+  # La orden que llega al shell sin pasar por exec ni por la opción shell. Va aparte de la anterior
+  # porque, con todas las ramas en una regla, Opengrep tarda casi un segundo en prepararla en cada
+  # invocación (ADR-0012, punto 8).
+  - id: basalto.javascript.shell-indirecto
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Comando de shell armado con un valor variable.
+    metadata:
+      cwe: CWE-78
+      mensaje:
+        es: Comando de shell armado con un valor variable.
+        en: Shell command built from a variable value.
+      directriz:
+        es: >-
+          Usa execFile o spawn con el programa y un arreglo de argumentos, sin shell
+          (execFile("programa", ["--", arg])); no armes con valores variables el texto de exec,
+          execSync, shell.exec de shelljs ni de sh -c, ni pases shell: true con ellos.
+        en: >-
+          Use execFile or spawn with the program and an argument array, without a shell
+          (execFile("program", ["--", arg])); do not build the text of exec, execSync, shelljs
+          shell.exec or sh -c from variable values, or pass shell: true with them.
+    options:
+      symbolic_propagation: true
+    pattern-either:
+      # Bibliotecas que documentan que corren la orden con el shell: exec de shelljs, shell y
+      # shellSync de execa (hasta su versión 1) y shell-exec.
+      - patterns:
+          - pattern-either:
+              - patterns:
+                  - pattern-either:
+                      - pattern: require($M).$F($CMD, ...)
+                      - patterns:
+                          - pattern-either:
+                              - pattern-inside: |
+                                  $S = require($M)
+                                  ...
+                              - pattern-inside: |
+                                  import $S from $M
+                                  ...
+                              - pattern-inside: |
+                                  import * as $S from $M
+                                  ...
+                          - pattern: $S.$F($CMD, ...)
+                  # En import, $M queda sin comillas.
+                  - metavariable-regex:
+                      metavariable: $M
+                      regex: ^["']?(shelljs|execa)["']?$
+                  - metavariable-regex:
+                      metavariable: $F
+                      regex: ^(exec|shell|shellSync)$
+              - pattern: require("shell-exec")($CMD, ...)
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          $S = require("shell-exec")
+                          ...
+                      - pattern-inside: |
+                          import $S from "shell-exec"
+                          ...
+                  - pattern: $S($CMD, ...)
+          - metavariable-pattern:
+              metavariable: $CMD
+              patterns:
+                - pattern-not: '"..."'
+          - metavariable-regex:
+              metavariable: $CMD
+              regex: ^(?!`[^`$]*`$)
+      # Un shell explícito, aunque se lance sin la opción shell: sh y similares leen la orden que
+      # sigue a -c, y cmd.exe lee todo lo que sigue a /c.
+      - patterns:
+          - pattern-either:
+              - patterns:
+                  - pattern-either:
+                      - pattern: $O.$F($SH, [..., "-c", $CMD, ...], ...)
+                      - pattern: $F($SH, [..., "-c", $CMD, ...], ...)
+                      - pattern: $O.$F($SH, ["-c"].concat($CMD, ...), ...)
+                      - pattern: $F($SH, ["-c"].concat($CMD, ...), ...)
+                  - metavariable-regex:
+                      metavariable: $SH
+                      regex: ^["'](/usr)?(/bin/)?(sh|bash|zsh|dash|ksh)["']$
+              - patterns:
+                  - pattern-either:
+                      - pattern: $O.$F($SH, [..., $C, ..., $CMD, ...], ...)
+                      - pattern: $F($SH, [..., $C, ..., $CMD, ...], ...)
+                  - metavariable-regex:
+                      metavariable: $SH
+                      regex: (?i)^["']cmd(\.exe)?["']$
+                  - metavariable-regex:
+                      metavariable: $C
+                      regex: (?i)^["']/c["']$
+          - metavariable-regex:
+              metavariable: $F
+              regex: ^(spawn|spawnSync|execFile|execFileSync|execa|execaSync)$
+          - metavariable-pattern:
+              metavariable: $CMD
+              patterns:
+                - pattern-not: '"..."'
+          - metavariable-regex:
+              metavariable: $CMD
+              regex: ^(?!`[^`$]*`$)
+
+  # ---------------------------------------------------------------- eval y plantillas (CWE-95, 1336)
+  - id: basalto.python.eval-de-entrada
+    languages: [python]
+    severity: ERROR
+    message: eval, exec o compile sobre un valor variable.
+    metadata:
+      cwe: CWE-95
+      mensaje:
+        es: eval, exec o compile sobre un valor variable.
+        en: eval, exec or compile on a variable value.
+      directriz:
+        es: >-
+          No evalúes texto como código (eval, exec, compile). Para datos usa json.loads o
+          ast.literal_eval; para expresiones, un intérprete propio con una gramática cerrada.
+        en: >-
+          Do not evaluate text as code (eval, exec, compile). Use json.loads or ast.literal_eval
+          for data, and your own interpreter with a closed grammar for expressions.
+    patterns:
+      - pattern-either:
+          - pattern: eval($X, ...)
+          - pattern: exec($X, ...)
+          - pattern: compile($X, ...)
+      # compile importado de otro módulo (re, regex, py_compile) no es el de Python.
+      - pattern-not: $M.compile(...)
+      # exec(compile(texto, ...)) se marca una vez, en compile.
+      - metavariable-pattern:
+          metavariable: $X
+          patterns:
+            - pattern-not: '"..."'
+            - pattern-not: compile(...)
+
+  - id: basalto.python.plantilla-de-texto
+    languages: [python]
+    severity: ERROR
+    message: Plantilla armada con texto variable.
+    metadata:
+      cwe: CWE-1336
+      mensaje:
+        es: >-
+          Plantilla (Jinja2, Mako o Django) compilada desde un texto variable: quien controle el
+          texto ejecuta código en el servidor.
+        en: >-
+          Template (Jinja2, Mako or Django) compiled from variable text: whoever controls the text
+          runs code on the server.
+      directriz:
+        es: >-
+          Usa una plantilla fija (render_template("pagina.html", nombre=nombre) o una constante) y
+          pasa los valores como variables; si el usuario escribe plantillas, usa
+          jinja2.sandbox.SandboxedEnvironment.
+        en: >-
+          Use a fixed template (render_template("page.html", name=name) or a constant) and pass
+          the values as variables; if users write templates, use
+          jinja2.sandbox.SandboxedEnvironment.
+    patterns:
+      - pattern-either:
+          - pattern: flask.render_template_string($T, ...)
+          - pattern: flask.templating.render_template_string($T, ...)
+          - pattern: $APP.jinja_env.from_string($T, ...)
+          - pattern: jinja2.Template($T, ...)
+          - pattern: jinja2.Environment(...).from_string($T, ...)
+          - patterns:
+              - pattern-inside: |
+                  $ENV = jinja2.Environment(...)
+                  ...
+              - pattern: $ENV.from_string($T, ...)
+          - pattern: mako.template.Template($T, ...)
+          - pattern: mako.template.Template(..., text=$T, ...)
+          - pattern: django.template.Template($T, ...)
+          - pattern: django.template.Engine(...).from_string($T)
+          - pattern: django.template.Engine.get_default().from_string($T)
+          - pattern: django.template.engines[$E].from_string($T)
+          - patterns:
+              - pattern-inside: |
+                  $ENV = django.template.Engine(...)
+                  ...
+              - pattern: $ENV.from_string($T)
+      # Constantes y plantillas leídas de un archivo del proyecto.
+      - metavariable-pattern:
+          metavariable: $T
+          patterns:
+            - pattern-not: '"..."'
+            - pattern-not: open(...).read()
+            - pattern-not: $P.read_text(...)
+            - pattern-not: importlib.resources.read_text(...)
+      - pattern-not-inside: |
+          $T = open(...).read()
+          ...
+      - pattern-not-inside: |
+          $T = $P.read_text(...)
+          ...
+      - pattern-not-inside: |
+          with open(...) as $ARCH:
+            ...
+            $T = $ARCH.read()
+            ...
+      - pattern-not-inside: |
+          with open(...) as $ARCH:
+            ...
+            $T = $ARCH.read()
+          ...
+
+  - id: basalto.javascript.eval-de-entrada
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: eval, new Function o vm sobre un valor variable.
+    metadata:
+      cwe: CWE-95
+      mensaje:
+        es: eval, new Function, vm o un temporizador con texto, sobre un valor variable.
+        en: eval, new Function, vm or a timer with text, on a variable value.
+      directriz:
+        es: >-
+          No evalúes texto como código (eval, new Function, vm, setTimeout con texto). Para datos
+          usa JSON.parse; para expresiones, un intérprete propio con una gramática cerrada; a los
+          temporizadores pásales una función.
+        en: >-
+          Do not evaluate text as code (eval, new Function, vm, setTimeout with text). Use
+          JSON.parse for data, your own interpreter with a closed grammar for expressions, and
+          pass a function to timers.
+    pattern-either:
+      - patterns:
+          - pattern-either:
+              - pattern: eval($X)
+              - pattern: new Function(..., $X)
+              - pattern: Function(..., $X)
+              - pattern: new vm.Script($X, ...)
+              - patterns:
+                  - pattern-either:
+                      - pattern-inside: |
+                          $VM = require("node:vm")
+                          ...
+                      - pattern-inside: |
+                          $VM = require("vm")
+                          ...
+                  - pattern: new $VM.Script($X, ...)
+              - patterns:
+                  - pattern-either:
+                      - pattern: vm.$F($X, ...)
+                      - pattern: require("vm").$F($X, ...)
+                      - pattern: require("node:vm").$F($X, ...)
+                      - patterns:
+                          - pattern-either:
+                              - pattern-inside: |
+                                  $VM = require("node:vm")
+                                  ...
+                              - pattern-inside: |
+                                  $VM = require("vm")
+                                  ...
+                          - pattern: $VM.$F($X, ...)
+                  - metavariable-regex:
+                      metavariable: $F
+                      regex: ^(runInNewContext|runInThisContext|runInContext|compileFunction)$
+          - metavariable-pattern:
+              metavariable: $X
+              patterns:
+                - pattern-not: '"..."'
+          # Un template literal sin ${...} es constante.
+          - metavariable-regex:
+              metavariable: $X
+              regex: ^(?!`[^`$]*`$)
+      # Un temporizador solo evalúa texto: se marca cuando se ve que el argumento es texto
+      # armado (una variable puede ser una función).
+      - patterns:
+          - pattern-either:
+              - pattern: '$TIMER(`...${$Y}...`, ...)'
+              - pattern: $TIMER("..." + $Y, ...)
+              - pattern: $TIMER($Y + "...", ...)
+              - pattern: '$W.$TIMER(`...${$Y}...`, ...)'
+              - pattern: $W.$TIMER("..." + $Y, ...)
+              - pattern: $W.$TIMER($Y + "...", ...)
+          - metavariable-regex:
+              metavariable: $TIMER
+              regex: ^(setTimeout|setInterval)$
+
+  - id: basalto.javascript.plantilla-de-texto
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Plantilla armada con texto variable.
+    metadata:
+      cwe: CWE-1336
+      mensaje:
+        es: >-
+          Plantilla (EJS, Pug, Handlebars, Nunjucks o _.template) compilada desde un texto
+          variable: quien controle el texto ejecuta código en el servidor.
+        en: >-
+          Template (EJS, Pug, Handlebars, Nunjucks or _.template) compiled from variable text:
+          whoever controls the text runs code on the server.
+      directriz:
+        es: >-
+          Usa una plantilla fija (res.render("vista", {nombre}) o un archivo del proyecto) y pasa
+          los valores como datos; no armes el texto de la plantilla con valores variables.
+        en: >-
+          Use a fixed template (res.render("view", {name}) or a project file) and pass the values
+          as data; never build the template text from variable values.
+    patterns:
+      - pattern-either:
+          - pattern: ejs.render($T, ...)
+          - pattern: ejs.compile($T, ...)
+          - pattern: pug.render($T, ...)
+          - pattern: pug.compile($T, ...)
+          - pattern: handlebars.compile($T, ...)
+          - pattern: Handlebars.compile($T, ...)
+          - pattern: nunjucks.renderString($T, ...)
+          - pattern: lodash.template($T, ...)
+          - pattern: _.template($T, ...)
+      # Constantes y plantillas leídas de un archivo del proyecto.
+      - metavariable-pattern:
+          metavariable: $T
+          patterns:
+            - pattern-not: '"..."'
+            - pattern-not: fs.readFileSync(...)
+            - pattern-not: fs.readFileSync(...).toString()
+            - pattern-not: await fs.promises.readFile(...)
+            - pattern-not: await $FSP.readFile(...)
+      - metavariable-regex:
+          metavariable: $T
+          regex: ^(?!`[^`$]*`$)
+      - pattern-not-inside: |
+          $T = fs.readFileSync(...)
+          ...
+      - pattern-not-inside: |
+          $T = fs.readFileSync(...).toString()
+          ...
+      - pattern-not-inside: |
+          $T = await $FSP.readFile(...)
+          ...
+
+  # ---------------------------------------------------------------- deserialización (CWE-502)
+  - id: basalto.python.deserializacion-insegura
+    languages: [python]
+    severity: ERROR
+    message: Deserialización que puede crear objetos arbitrarios.
+    metadata:
+      cwe: CWE-502
+      mensaje:
+        es: >-
+          Deserialización con un formato que crea objetos arbitrarios (pickle, marshal, shelve,
+          jsonpickle, yaml.load sin cargador seguro): quien controle los datos ejecuta código.
+        en: >-
+          Deserialization with a format that creates arbitrary objects (pickle, marshal, shelve,
+          jsonpickle, yaml.load without a safe loader): whoever controls the data runs code.
+      directriz:
+        es: >-
+          Intercambia datos con json.loads o yaml.safe_load (o Loader=yaml.SafeLoader) y valida
+          su forma; para modelos de PyTorch usa torch.load(..., weights_only=True).
+        en: >-
+          Exchange data with json.loads or yaml.safe_load (or Loader=yaml.SafeLoader) and validate
+          its shape; for PyTorch models use torch.load(..., weights_only=True).
+    patterns:
+      - pattern-either:
+          - patterns:
+              - pattern-either:
+                  - pattern: pickle.$F($D, ...)
+                  - pattern: _pickle.$F($D, ...)
+                  - pattern: cPickle.$F($D, ...)
+                  - pattern: dill.$F($D, ...)
+              - metavariable-regex:
+                  metavariable: $F
+                  regex: ^(load|loads|Unpickler)$
+          - pattern: marshal.load($D, ...)
+          - pattern: marshal.loads($D, ...)
+          - pattern: shelve.open($D, ...)
+          - pattern: jsonpickle.decode($D, ...)
+          - pattern: pandas.read_pickle($D, ...)
+          - pattern: numpy.load($D, ..., allow_pickle=True, ...)
+          - pattern: torch.load($D, ..., weights_only=False, ...)
+          - pattern: yaml.unsafe_load($D, ...)
+          - pattern: yaml.unsafe_load_all($D, ...)
+          - pattern: yaml.full_load($D, ...)
+          - pattern: yaml.full_load_all($D, ...)
+          - pattern: yaml.load($D)
+          - pattern: yaml.load_all($D)
+          # yaml.load con un cargador que no es seguro.
+          - patterns:
+              - pattern-either:
+                  - pattern: yaml.$CARGA($D, Loader=$L, ...)
+                  - pattern: yaml.$CARGA($D, $L, ...)
+              - metavariable-regex:
+                  metavariable: $CARGA
+                  regex: ^(load|load_all)$
+              - metavariable-regex:
+                  metavariable: $L
+                  regex: ^(?!.*(SafeLoader|BaseLoader))
+              # Un cargador propio que hereda de uno seguro.
+              - pattern-not-inside: |
+                  class $L(..., yaml.SafeLoader, ...):
+                    ...
+                  ...
+              - pattern-not-inside: |
+                  class $L(..., yaml.CSafeLoader, ...):
+                    ...
+                  ...
+      - metavariable-pattern:
+          metavariable: $D
+          patterns:
+            - pattern-not: '"..."'
+
+  - id: basalto.javascript.deserializacion-insegura
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Deserialización que puede ejecutar código.
+    metadata:
+      cwe: CWE-502
+      mensaje:
+        es: >-
+          Deserialización con node-serialize, funcster o serialize-to-js: evalúan funciones del
+          texto, y quien controle los datos ejecuta código.
+        en: >-
+          Deserialization with node-serialize, funcster or serialize-to-js: they evaluate
+          functions in the text, and whoever controls the data runs code.
+      directriz:
+        es: >-
+          Intercambia datos con JSON.parse y valida su forma con un esquema; no deserialices con
+          bibliotecas que reconstruyen funciones.
+        en: >-
+          Exchange data with JSON.parse and validate its shape with a schema; never deserialize
+          with libraries that rebuild functions.
+    patterns:
+      - pattern-either:
+          - pattern: require("$MOD").$F($D, ...)
+          - patterns:
+              - pattern-either:
+                  - pattern-inside: |
+                      $S = require("$MOD")
+                      ...
+                  - pattern-inside: |
+                      import $S from "$MOD"
+                      ...
+                  - pattern-inside: |
+                      import * as $S from "$MOD"
+                      ...
+              - pattern: $S.$F($D, ...)
+          - patterns:
+              - pattern-either:
+                  - pattern-inside: |
+                      const {..., $F, ...} = require("$MOD")
+                      ...
+                  - pattern-inside: |
+                      import {..., $F, ...} from "$MOD"
+                      ...
+              - pattern: $F($D, ...)
+      - metavariable-regex:
+          metavariable: $MOD
+          regex: ^(node-serialize|funcster|serialize-to-js)$
+      - metavariable-regex:
+          metavariable: $F
+          regex: ^(unserialize|deserialize|deepDeserialize)$
+      - metavariable-pattern:
+          metavariable: $D
+          patterns:
+            - pattern-not: '"..."'

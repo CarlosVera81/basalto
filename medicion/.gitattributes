@@ -1,0 +1,4 @@
+# El sha256 del manifiesto congelado es de sus bytes: git no convierte sus finales de línea.
+manifiesto.yaml -text
+# Los resultados se guardan tal como los escribió la medición.
+resultados/** -text

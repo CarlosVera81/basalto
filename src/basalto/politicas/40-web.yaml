@@ -1,0 +1,137 @@
+# Web: CSRF, CORS, cookies y sesión, cabeceras, XSS en el DOM, contaminación de prototipo y los
+# campos que entran y salen de la petición. Por prioridad (ADR-0010, punto 10).
+version: 2
+politicas:
+  - id: basalto.web.csrf
+    titulo:
+      es: Peticiones forjadas entre sitios
+      en: Cross-site request forgery
+    directriz:
+      es: >-
+        Exige un token anti-CSRF en peticiones que cambian estado con sesión por cookie; no cambies
+        estado con GET ni desactives la protección.
+      en: >-
+        Require an anti-CSRF token on state-changing requests with cookie sessions; never change
+        state on GET or disable CSRF protection.
+    cwe: [CWE-352]
+    owasp: ["A01:2025"]
+    asvs: [V3.5.1, V3.5.3, V3.3.2]
+    reglas: [basalto.python.csrf-desactivado, basalto.python.get-cambia-estado, basalto.javascript.cookie-samesite-none, basalto.javascript.get-cambia-estado]
+    activa_si:
+      tipo: [app_web]
+    prioridad: alta
+
+  - id: basalto.config.cors
+    titulo:
+      es: CORS abierto a cualquier origen
+      en: CORS open to any origin
+    directriz:
+      es: >-
+        Permite en CORS solo orígenes de una lista fija; nunca reflejes el Origin recibido ni uses
+        comodines (*, .*) con credenciales.
+      en: >-
+        Allow only a fixed list of origins in CORS; never reflect the request's Origin or use
+        wildcards (*, .*) with credentials.
+    cwe: [CWE-942, CWE-346]
+    owasp: ["A02:2025", "A07:2025"]
+    asvs: [V3.4.2]
+    reglas: [basalto.python.cors-flask, basalto.python.cors-starlette, basalto.python.cors-django,
+             basalto.javascript.cors-opciones, basalto.javascript.cors-cabeceras]
+    activa_si:
+      tipo: [api_web, app_web]
+    prioridad: media
+
+  - id: basalto.sesion.cookies-y-sesion
+    titulo:
+      es: Cookies y ciclo de la sesión
+      en: Session cookies and lifecycle
+    directriz:
+      es: >-
+        Marca las cookies de sesión Secure, HttpOnly y SameSite; renueva el id al iniciar sesión e
+        invalídalo al cerrarla o por inactividad.
+      en: >-
+        Mark session cookies Secure, HttpOnly and SameSite; rotate the session id on login and
+        invalidate it on logout or idle timeout.
+    cwe: [CWE-614, CWE-1004, CWE-1275, CWE-384, CWE-613]
+    owasp: ["A02:2025", "A01:2025", "A07:2025"]
+    asvs: [V3.3.1, V3.3.2, V3.3.4, V7.2.4, V7.3.1, V7.4.1]
+    reglas: []
+    activa_si:
+      autenticacion: [propia, externa]
+    prioridad: media
+
+  - id: basalto.config.cabeceras-y-produccion
+    titulo:
+      es: Cabeceras de seguridad y producción
+      en: Security headers and production surface
+    directriz:
+      es: >-
+        Envía HSTS, CSP con frame-ancestors y nosniff (helmet, SecurityMiddleware); no expongas
+        X-Powered-By ni docs de la API no previstas.
+      en: >-
+        Send HSTS, CSP with frame-ancestors and nosniff (helmet, SecurityMiddleware); never expose
+        X-Powered-By or unplanned API docs.
+    cwe: [CWE-693, CWE-1021]
+    owasp: ["A06:2025"]
+    asvs: [V3.4.1, V3.4.3, V3.4.4, V3.4.6, V13.4.5, V13.4.6]
+    reglas: []
+    activa_si:
+      tipo: [app_web]
+      exposicion: [internet]
+    prioridad: baja
+
+  - id: basalto.web.xss-dom
+    titulo:
+      es: HTML insertado en el DOM
+      en: HTML inserted into the DOM
+    directriz:
+      es: >-
+        Inserta texto variable en el DOM con textContent; no uses innerHTML, v-html ni
+        dangerouslySetInnerHTML sin DOMPurify.
+      en: >-
+        Insert variable text into the DOM with textContent; never use innerHTML, v-html or
+        dangerouslySetInnerHTML without DOMPurify.
+    cwe: [CWE-79]
+    owasp: ["A05:2025"]
+    asvs: [V3.2.2, V1.3.1]
+    reglas: []
+    activa_si:
+      tipo: [app_web]
+    prioridad: media
+
+  - id: basalto.web.prototipo
+    titulo:
+      es: Contaminación de prototipo
+      en: Prototype pollution
+    directriz:
+      es: >-
+        No copies claves de la entrada a objetos sin rechazar __proto__, constructor y prototype;
+        para claves externas, usa Map.
+      en: >-
+        Never copy input keys onto objects without rejecting __proto__, constructor and prototype;
+        use Map for external keys.
+    cwe: [CWE-1321, CWE-915]
+    owasp: ["A08:2025"]
+    asvs: [V15.3.6]
+    reglas: []
+    activa_si: siempre
+    prioridad: baja
+
+  - id: basalto.web.campos-explicitos
+    titulo:
+      es: Campos explícitos de entrada y salida
+      en: Explicit input and output fields
+    directriz:
+      es: >-
+        Asigna desde la petición solo campos permitidos y responde con un esquema de salida
+        explícito, sin hashes, tokens ni campos internos.
+      en: >-
+        Assign only allowlisted request fields and respond through an explicit output schema,
+        without hashes, tokens or internal fields.
+    cwe: [CWE-915, CWE-213, CWE-200, CWE-359]
+    owasp: ["A08:2025", "A01:2025"]
+    asvs: [V15.3.3, V8.2.3, V15.3.1]
+    reglas: []
+    activa_si:
+      tipo: [api_web, app_web]
+    prioridad: media

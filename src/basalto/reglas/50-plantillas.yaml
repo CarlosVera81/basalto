@@ -1,0 +1,118 @@
+# Reglas de las plantillas (ADR-0021; ADR-0010, punto 11): Opengrep en modo generic, que lee el
+# texto sin entender el lenguaje. Son de la política basalto.inyeccion.xss-respuesta de
+# `politicas/10-inyeccion.yaml` y marcan dónde se apaga el escape de la plantilla. Todas son
+# WARNING (decisión de Carlos): si eso es un XSS depende de dónde viene el dato, que una regla de
+# texto no ve. Cada una se limita a sus tipos de archivo con paths.include. Escritas desde la
+# documentación de cada motor, no desde reglas de Semgrep (ADR-0010, punto 6).
+rules:
+  - id: basalto.plantillas.filtro-safe
+    languages: [generic]
+    severity: WARNING
+    message: Filtro safe en una plantilla.
+    paths:
+      include: ["*.html", "*.htm", "*.jinja", "*.jinja2", "*.j2"]
+    pattern: "{{ ... | safe ... }}"
+    metadata:
+      cwe: CWE-79
+      mensaje:
+        es: El filtro safe apaga el escape de la plantilla; si el valor trae texto del usuario, es un XSS.
+        en: The safe filter turns off the template escaping; if the value carries user text, it is an XSS.
+      directriz:
+        es: Deja que la plantilla escape el valor; si tiene que llevar HTML, límpialo antes con un sanitizador de lista blanca.
+        en: Let the template escape the value; if it must carry HTML, clean it first with an allowlist sanitizer.
+
+  - id: basalto.plantillas.autoescape-apagado
+    languages: [generic]
+    severity: WARNING
+    message: Autoescape apagado en una plantilla.
+    paths:
+      include: ["*.html", "*.htm", "*.jinja", "*.jinja2", "*.j2"]
+    pattern-either:
+      - pattern: "{% ... autoescape false ... %}"
+      - pattern: "{% ... autoescape off ... %}"
+    metadata:
+      cwe: CWE-79
+      mensaje:
+        es: El bloque apaga el autoescape; si alguno de sus valores trae texto del usuario, es un XSS.
+        en: The block turns autoescape off; if any of its values carries user text, it is an XSS.
+      directriz:
+        es: Deja el autoescape encendido y marca como seguro solo el HTML que generaste o limpiaste.
+        en: Keep autoescape on and mark as safe only HTML you generated or cleaned.
+
+  - id: basalto.plantillas.ejs-sin-escapar
+    languages: [generic]
+    severity: WARNING
+    message: Salida sin escapar en EJS.
+    paths:
+      include: ["*.ejs"]
+    patterns:
+      - pattern: "<%- ... %>"
+      - pattern-not: "<%- include(...) %>"
+    metadata:
+      cwe: CWE-79
+      mensaje:
+        es: <%- imprime el valor sin escapar; si trae texto del usuario, es un XSS.
+        en: <%- prints the value unescaped; if it carries user text, it is an XSS.
+      directriz:
+        es: Usa <%= %>, que escapa; deja <%- %> para include y para el HTML que generaste o limpiaste.
+        en: Use <%= %>, which escapes; keep <%- %> for include and for HTML you generated or cleaned.
+
+  - id: basalto.plantillas.handlebars-sin-escapar
+    languages: [generic]
+    severity: WARNING
+    message: Salida sin escapar en Handlebars o Mustache.
+    paths:
+      include: ["*.hbs", "*.handlebars", "*.mustache", "*.html", "*.htm"]
+    pattern-either:
+      - pattern: "{{{ ... }}}"
+      - pattern: "{{& ... }}"
+    metadata:
+      cwe: CWE-79
+      mensaje:
+        es: La triple llave (o {{& }}) imprime el valor sin escapar; si trae texto del usuario, es un XSS.
+        en: The triple brace (or {{& }}) prints the value unescaped; if it carries user text, it is an XSS.
+      directriz:
+        es: Usa la doble llave, que escapa; deja la triple para el HTML que generaste o limpiaste.
+        en: Use the double brace, which escapes; keep the triple one for HTML you generated or cleaned.
+
+  - id: basalto.plantillas.vue-v-html
+    languages: [generic]
+    severity: WARNING
+    message: v-html en una plantilla de Vue.
+    paths:
+      include: ["*.vue", "*.html", "*.htm"]
+    pattern-either:
+      - pattern: v-html="..."
+      - pattern: v-html='...'
+    metadata:
+      cwe: CWE-79
+      mensaje:
+        es: v-html inserta el valor como HTML sin escapar; si trae texto del usuario, es un XSS.
+        en: v-html inserts the value as unescaped HTML; if it carries user text, it is an XSS.
+      directriz:
+        es: Muestra el texto con {{ }} o v-text, que escapan; si tiene que ser HTML, límpialo antes con un sanitizador.
+        en: Show the text with {{ }} or v-text, which escape; if it must be HTML, clean it first with a sanitizer.
+
+  - id: basalto.plantillas.pug-sin-escapar
+    languages: [generic]
+    severity: WARNING
+    message: Salida sin escapar en Pug.
+    paths:
+      include: ["*.pug", "*.jade"]
+    # Con expresiones regulares y no con patrones: en modo generic, `!=` pegado a una etiqueta
+    # (p!= x) no se distingue de la desigualdad de JavaScript (if a != b).
+    pattern-either:
+      # Código con buffer sin escapar: `p!= x`, `p.clase(href=u)!= x` o `!= x` al inicio.
+      - pattern-regex: '(?m)^[ \t]*(?:[A-Za-z][\w:-]*)?(?:[.#][\w-]+)*(?:\([^)\n]*\))?!='
+      # Atributo sin escapar: `a(class!=x)`.
+      - pattern-regex: '\([^)\n]*?[\w:@-]+!='
+      # Interpolación sin escapar: `!{x}`.
+      - pattern-regex: '!\{'
+    metadata:
+      cwe: CWE-79
+      mensaje:
+        es: '!= y !{} imprimen el valor sin escapar; si trae texto del usuario, es un XSS.'
+        en: '!= and !{} print the value unescaped; if it carries user text, it is an XSS.'
+      directriz:
+        es: 'Usa = y #{}, que escapan; deja != y !{} para el HTML que generaste o limpiaste.'
+        en: 'Use = and #{}, which escape; keep != and !{} for HTML you generated or cleaned.'

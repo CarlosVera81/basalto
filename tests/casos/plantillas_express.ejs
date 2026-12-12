@@ -1,0 +1,10 @@
+<%# ok: basalto.plantillas.ejs-sin-escapar %>
+<%- include('cabecera', { titulo: titulo }) %>
+<%# ok: basalto.plantillas.ejs-sin-escapar %>
+<h1><%= titulo %></h1>
+<%# ruleid: basalto.plantillas.ejs-sin-escapar %>
+<p><%- comentario %></p>
+<%# ruleid: basalto.plantillas.ejs-sin-escapar %>
+<div><%- usuario.firma -%></div>
+<%# ok: basalto.plantillas.ejs-sin-escapar %>
+<%-include("pie")%>
